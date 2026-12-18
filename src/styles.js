@@ -53,9 +53,14 @@ export const cardStyles = css`
   }
   .hints ha-icon { --mdc-icon-size: 18px; color: var(--mn-accent, #00dcc8); }
 
-  .warnings { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px; }
+  .topbar { --mn-banner-h: 36px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; align-items: stretch; margin: 4px 0 10px; }
+  .topbar:not(:has(.toolbar)) { grid-template-columns: minmax(0, 1fr); }
+  .warnings { display: contents; }
+  .warnings > * { grid-column: -2 / -1; }
+  ha-card.compact .topbar { grid-template-columns: minmax(0, 1fr); }
+  ha-card.compact .toolbar { grid-column: 1 / -1; grid-row: auto; }
   .warning {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 10px; min-height: var(--mn-banner-h, 36px); box-sizing: border-box;
     border-radius: 8px; border-left: 4px solid rgba(0, 0, 0, 0.35); cursor: pointer; font-size: 14px;
   }
   .warning ha-icon { --mdc-icon-size: 20px; color: inherit; }
@@ -67,9 +72,9 @@ export const cardStyles = css`
   .warning.level-4 { background: #8e0000; color: #fff; }
   .warning-more { font-size: 12px; color: var(--secondary-text-color); }
 
-  .toolbar { display: flex; gap: 6px; margin: 2px 0 6px; }
+  .toolbar { display: flex; gap: 6px; grid-column: 1; grid-row: 1; align-items: stretch; }
   .chip {
-    font: inherit; font-size: 13px; padding: 3px 12px; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 13px; padding: 0 14px; min-height: var(--mn-banner-h, 36px); box-sizing: border-box; border-radius: 8px; cursor: pointer;
     color: var(--primary-text-color); background: transparent; border: 1px solid var(--divider-color, #888);
   }
   .chip[aria-pressed='true'] { background: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); color: #0b1220; }

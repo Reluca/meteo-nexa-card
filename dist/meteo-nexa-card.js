@@ -235,9 +235,14 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
   }
   .hints ha-icon { --mdc-icon-size: 18px; color: var(--mn-accent, #00dcc8); }
 
-  .warnings { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px; }
+  .topbar { --mn-banner-h: 36px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; align-items: stretch; margin: 4px 0 10px; }
+  .topbar:not(:has(.toolbar)) { grid-template-columns: minmax(0, 1fr); }
+  .warnings { display: contents; }
+  .warnings > * { grid-column: -2 / -1; }
+  ha-card.compact .topbar { grid-template-columns: minmax(0, 1fr); }
+  ha-card.compact .toolbar { grid-column: 1 / -1; grid-row: auto; }
   .warning {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 10px; min-height: var(--mn-banner-h, 36px); box-sizing: border-box;
     border-radius: 8px; border-left: 4px solid rgba(0, 0, 0, 0.35); cursor: pointer; font-size: 14px;
   }
   .warning ha-icon { --mdc-icon-size: 20px; color: inherit; }
@@ -249,9 +254,9 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
   .warning.level-4 { background: #8e0000; color: #fff; }
   .warning-more { font-size: 12px; color: var(--secondary-text-color); }
 
-  .toolbar { display: flex; gap: 6px; margin: 2px 0 6px; }
+  .toolbar { display: flex; gap: 6px; grid-column: 1; grid-row: 1; align-items: stretch; }
   .chip {
-    font: inherit; font-size: 13px; padding: 3px 12px; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 13px; padding: 0 14px; min-height: var(--mn-banner-h, 36px); box-sizing: border-box; border-radius: 8px; cursor: pointer;
     color: var(--primary-text-color); background: transparent; border: 1px solid var(--divider-color, #888);
   }
   .chip[aria-pressed='true'] { background: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); color: #0b1220; }
@@ -286,11 +291,10 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
       `;const n=this.ef,a=[`--mn-icon-size:${t.icons_size}px`,`--mn-temp-size:${t.current_temp_size}px`,`--mn-time-size:${t.time_size}px`,`--mn-day-size:${t.day_date_size}px`,`--mn-chart-height:${n.chart_height}px`,`--mn-accent:${this.accent}`,`--mn-label-size:${Number(n.labels_font_size)||11}px`].join(";");return q`
       <ha-card header=${gt(t.title)} class=${this.compact?"compact":""}>
         <div class="card" style=${a}>
-          ${this.renderWarnings()}
+          ${this.renderTopbar()}
           ${this.renderMain()}
           ${this.renderHints()}
           ${this.renderAttributes()}
-          ${this.renderToolbar()}
           ${this.forecastError||!this.visibleForecasts.length?q`
             <div class="forecast-status" role="status">${this.forecastError||"No forecast data available."}</div>
           `:""}
@@ -312,7 +316,7 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
           <span class="warning-meta">${this.ll(`warningLevel${t.level}`)}${Number.isFinite(Date.parse(t.end))?q` · ${this.text("warningUntil",{time:this.formatWarningTime(t.end)})}`:""}</span>
         </div>`)}
       ${i>0?q`<div class="warning-more">${this.text("warningsMore",{count:i})}</div>`:""}
-    </div>`}formatWarningTime(t){const e=new Date(t);return(new Date).toDateString()===e.toDateString()?this.formatTime(e):`${e.toLocaleDateString(this.language,{weekday:"short",timeZone:this.timeZone})} ${this.formatTime(e)}`}get hints(){if(!this.config.show_hints)return[];const t=function({hourly:t=[],now:e=Date.now(),speedUnit:i="km/h",sun:n,options:a={}}){const o=[],s=t.filter(t=>Number.isFinite(Date.parse(t.datetime))&&Date.parse(t.datetime)>=e-Kl),r=(a.rain_lookahead_hours??12)*Kl,l=s.filter(t=>Date.parse(t.datetime)<=e+r);if(l.length){const t=Yl(l[0]);if(t){const e=l.find(t=>!Yl(t));e&&o.push({id:"snow"===t?"hintSnowEnds":"hintRainEnds",params:{time:Date.parse(e.datetime)}})}else{const t=l.find(t=>Yl(t));t&&o.push({id:"snow"===Yl(t)?"hintSnowStarts":"hintRainStarts",params:{time:Date.parse(t.datetime)}})}}const h=a.temperature_drop??4,c=s.filter(t=>Date.parse(t.datetime)<=e+3*Kl&&Number.isFinite(Number(t.temperature)));if(c.length>=2){const t=Number(c[0].temperature),e=c.slice(1).map(t=>Number(t.temperature)),i=Math.min(...e),n=Math.max(...e);t-i>=h?o.push({id:"hintTempDrop",params:{delta:Math.round(t-i),hours:3}}):n-t>=h&&o.push({id:"hintTempRise",params:{delta:Math.round(n-t),hours:3}})}const d=a.gust_kmh??50,m=new Date(e);let u;m.setHours(23,59,59,999);for(const t of s){if(Date.parse(t.datetime)>m.getTime())break;const e=$l(t.wind_gust_speed??t.wind_speed,i);void 0!==e&&(!u||e>u.kmh)&&(u={kmh:e,time:Date.parse(t.datetime)})}u&&u.kmh>=d&&o.push({id:"hintGusts",params:{kmh:Math.round(u.kmh),time:u.time}});const p=Date.parse(n?.attributes?.next_rising),f=Date.parse(n?.attributes?.next_setting);return Number.isFinite(f)&&Number.isFinite(p)&&(p>f&&f-e<=6*Kl&&f>e?o.push({id:"hintSunset",params:{time:f}}):f>p&&p-e<=3*Kl&&p>e&&o.push({id:"hintSunrise",params:{time:p}})),o}({hourly:this.hourlyForecasts?.length?this.hourlyForecasts:"hourly"===this.forecastType?this.forecasts:[],speedUnit:this.entitySpeedUnit||"km/h",sun:this.sun,options:this.config.hint_options||{}}),e={hintRainStarts:"mdi:weather-rainy",hintRainEnds:"mdi:weather-partly-rainy",hintSnowStarts:"mdi:weather-snowy",hintSnowEnds:"mdi:weather-snowy",hintTempDrop:"mdi:thermometer-chevron-down",hintTempRise:"mdi:thermometer-chevron-up",hintGusts:"mdi:weather-windy",hintSunset:"mdi:weather-sunset-down",hintSunrise:"mdi:weather-sunset-up"};return t.map(t=>({icon:e[t.id],text:this.text(t.id,{time:t.params.time?this.formatTime(t.params.time):"",delta:null!=t.params.delta?`${t.params.delta} ${this.temperatureUnit}`:"",hours:t.params.hours,speed:null!=t.params.kmh?Vl(t.params.kmh,"km/h",this.unitSpeed):"",unit:this.speedLabel()})}))}renderHints(){const t=this.hints.slice(0,this.compact?2:4);return t.length?q`<ul class="hints">${t.map(t=>q`<li><ha-icon icon=${t.icon}></ha-icon>${t.text}</li>`)}</ul>`:X}renderToolbar(){return!0===this.config.forecast.show_toggle&&this.canToggle?q`
+    </div>`}formatWarningTime(t){const e=new Date(t);return(new Date).toDateString()===e.toDateString()?this.formatTime(e):`${e.toLocaleDateString(this.language,{weekday:"short",timeZone:this.timeZone})} ${this.formatTime(e)}`}get hints(){if(!this.config.show_hints)return[];const t=function({hourly:t=[],now:e=Date.now(),speedUnit:i="km/h",sun:n,options:a={}}){const o=[],s=t.filter(t=>Number.isFinite(Date.parse(t.datetime))&&Date.parse(t.datetime)>=e-Kl),r=(a.rain_lookahead_hours??12)*Kl,l=s.filter(t=>Date.parse(t.datetime)<=e+r);if(l.length){const t=Yl(l[0]);if(t){const e=l.find(t=>!Yl(t));e&&o.push({id:"snow"===t?"hintSnowEnds":"hintRainEnds",params:{time:Date.parse(e.datetime)}})}else{const t=l.find(t=>Yl(t));t&&o.push({id:"snow"===Yl(t)?"hintSnowStarts":"hintRainStarts",params:{time:Date.parse(t.datetime)}})}}const h=a.temperature_drop??4,c=s.filter(t=>Date.parse(t.datetime)<=e+3*Kl&&Number.isFinite(Number(t.temperature)));if(c.length>=2){const t=Number(c[0].temperature),e=c.slice(1).map(t=>Number(t.temperature)),i=Math.min(...e),n=Math.max(...e);t-i>=h?o.push({id:"hintTempDrop",params:{delta:Math.round(t-i),hours:3}}):n-t>=h&&o.push({id:"hintTempRise",params:{delta:Math.round(n-t),hours:3}})}const d=a.gust_kmh??50,m=new Date(e);let u;m.setHours(23,59,59,999);for(const t of s){if(Date.parse(t.datetime)>m.getTime())break;const e=$l(t.wind_gust_speed??t.wind_speed,i);void 0!==e&&(!u||e>u.kmh)&&(u={kmh:e,time:Date.parse(t.datetime)})}u&&u.kmh>=d&&o.push({id:"hintGusts",params:{kmh:Math.round(u.kmh),time:u.time}});const p=Date.parse(n?.attributes?.next_rising),f=Date.parse(n?.attributes?.next_setting);return Number.isFinite(f)&&Number.isFinite(p)&&(p>f&&f-e<=6*Kl&&f>e?o.push({id:"hintSunset",params:{time:f}}):f>p&&p-e<=3*Kl&&p>e&&o.push({id:"hintSunrise",params:{time:p}})),o}({hourly:this.hourlyForecasts?.length?this.hourlyForecasts:"hourly"===this.forecastType?this.forecasts:[],speedUnit:this.entitySpeedUnit||"km/h",sun:this.sun,options:this.config.hint_options||{}}),e={hintRainStarts:"mdi:weather-rainy",hintRainEnds:"mdi:weather-partly-rainy",hintSnowStarts:"mdi:weather-snowy",hintSnowEnds:"mdi:weather-snowy",hintTempDrop:"mdi:thermometer-chevron-down",hintTempRise:"mdi:thermometer-chevron-up",hintGusts:"mdi:weather-windy",hintSunset:"mdi:weather-sunset-down",hintSunrise:"mdi:weather-sunset-up"};return t.map(t=>({icon:e[t.id],text:this.text(t.id,{time:t.params.time?this.formatTime(t.params.time):"",delta:null!=t.params.delta?`${t.params.delta} ${this.temperatureUnit}`:"",hours:t.params.hours,speed:null!=t.params.kmh?Vl(t.params.kmh,"km/h",this.unitSpeed):"",unit:this.speedLabel()})}))}renderHints(){const t=this.hints.slice(0,this.compact?2:4);return t.length?q`<ul class="hints">${t.map(t=>q`<li><ha-icon icon=${t.icon}></ha-icon>${t.text}</li>`)}</ul>`:X}renderTopbar(){const t=this.renderToolbar(),e=this.renderWarnings();return t===X&&e===X?X:q`<div class="topbar">${t}${e}</div>`}renderToolbar(){return!0===this.config.forecast.show_toggle&&this.canToggle?q`
     <div class="toolbar" role="group" aria-label=${this.ll("toggleLabel")}>
       ${["daily","hourly"].map(t=>q`
         <button type="button" class="chip" aria-pressed=${this.forecastType===t}
