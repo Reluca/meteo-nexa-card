@@ -19,7 +19,7 @@ function rainKind(item) {
 export function computeHints({ hourly = [], now = Date.now(), speedUnit = 'km/h', sun, options = {} }) {
   const hints = [];
   const items = hourly.filter(item => Number.isFinite(Date.parse(item.datetime)) && Date.parse(item.datetime) >= now - HOUR);
-  const lookahead = (options.rain_lookahead_hours ?? 12) * HOUR;
+  const lookahead = (options.rain_lookahead_hours ?? 24) * HOUR;
   const upcoming = items.filter(item => Date.parse(item.datetime) <= now + lookahead);
 
   if (upcoming.length) {

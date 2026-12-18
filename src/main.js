@@ -1069,7 +1069,7 @@ get hints() {
   return hints.map(hint => ({
     icon: icons[hint.id],
     text: this.text(hint.id, {
-      time: hint.params.time ? this.formatTime(hint.params.time) : '',
+      time: hint.params.time ? this.formatWarningTime(hint.params.time) : '',
       delta: hint.params.delta != null ? `${hint.params.delta} ${this.temperatureUnit}` : '',
       hours: hint.params.hours,
       speed: hint.params.kmh != null ? convertSpeed(hint.params.kmh, 'km/h', this.unitSpeed) : '',

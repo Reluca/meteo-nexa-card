@@ -29,9 +29,9 @@ test('snow is reported as snow and tiny amounts are ignored', () => {
 });
 
 test('rain beyond the look-ahead window is ignored', () => {
-  const hourly = [hour(0), hour(20, { precipitation: 3 })];
+  const hourly = [hour(0), hour(30, { precipitation: 3 })];
   assert.deepEqual(ids(computeHints({ hourly, now: NOW })), []);
-  assert.deepEqual(ids(computeHints({ hourly, now: NOW, options: { rain_lookahead_hours: 24 } })), ['hintRainStarts']);
+  assert.deepEqual(ids(computeHints({ hourly, now: NOW, options: { rain_lookahead_hours: 36 } })), ['hintRainStarts']);
 });
 
 test('temperature drop and rise within three hours', () => {
@@ -66,4 +66,14 @@ test('sunset and sunrise hints', () => {
 test('no data gives no hints and bad items are skipped', () => {
   assert.deepEqual(computeHints({}), []);
   assert.deepEqual(computeHints({ hourly: [{ datetime: 'x' }, { temperature: 5 }], now: NOW }), []);
+});
+
+test('rain 21 hours ahead is found with the default look-ahead and ignored with 12 hours', () => {
+  const now = Date.parse('2026-12-18T17:30:00Z');
+  const hourly = Array.from({ length: 30 }, (_, index) => ({
+    datetime: new Date(Date.parse('2026-12-18T17:00:00Z') + index * 3600000).toISOString(),
+    condition: index >= 21 ? 'rainy' : 'cloudy', precipitation: index >= 21 ? 0.1 : 0, temperature: 3, wind_speed: 7, wind_gust_speed: 15,
+  }));
+  assert.ok(computeHints({ hourly, now }).some(hint => hint.id === 'hintRainStarts'));
+  assert.ok(!computeHints({ hourly, now, options: { rain_lookahead_hours: 12 } }).some(hint => hint.id === 'hintRainStarts'));
 });

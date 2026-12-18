@@ -12,7 +12,7 @@ option can be set. Options of the original card are unchanged.
 | `compact_width` | number | `400` | yes | Card width in px below which `mode: auto` switches to compact. |
 | `accent_color` | string | `#00dcc8` | yes | Accent colour (now marker, active toggle chip). |
 | `show_hints` | boolean | `false` | yes | Automatic hints (rain, snow, temperature, gusts, sun) from the hourly forecast. |
-| `hint_options` | object | none | yes | `temperature_drop` (default 4 °, within 3 h), `gust_kmh` (default 50), `rain_lookahead_hours` (default 12). |
+| `hint_options` | object | none | yes | `temperature_drop` (default 4 °, within 3 h), `gust_kmh` (default 50), `rain_lookahead_hours` (default 24). |
 | `warning_entities` | list of entity ids | none | yes | Entities that provide warnings (for example DWD). Shown as banners. |
 | `warnings_max` | number | `3` | yes | Maximum number of banners (compact: 1 plus a counter). |
 | `show_uv` | boolean | `true` | yes | Show the UV index (only if the weather entity or the `uv` sensor provides it; hidden in compact mode). |
