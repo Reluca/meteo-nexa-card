@@ -43,6 +43,12 @@ Please do not post personal data (addresses, tokens) in issues.
 |---|---|---|
 | <img src="images/screenshots/mobile-auto-light.png" width="200"> | <img src="images/screenshots/warnings-hints-light.png" width="260"> | <img src="images/screenshots/hours48-light.png" width="260"> |
 
+## Credits and licences
+
+- **weather-chart-card** by Marc Lamberts (MIT) and the compatibility fork by Vaclav Adamec (MIT), the base of this card.
+- **Animated icons:** style 1 are the [Meteocons](https://github.com/basmilius/meteocons) by Bas Milius (MIT); style 2 are the [free animated SVG weather icons](https://www.amcharts.com/free-animated-svg-weather-icons/) by amCharts (CC BY 4.0).
+- Chart.js, chartjs-plugin-datalabels and Lit. Details in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
 ## Installation
 
 ### HACS (custom repository)

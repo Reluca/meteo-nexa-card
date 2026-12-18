@@ -13,3 +13,5 @@ MeteoNexa Card is MIT-licensed (see `LICENSE`). It contains the following third-
 
 The W4MHI weather card served only as a source of ideas; no code and no icons were taken from it.
 The full licence texts are in the respective packages in `node_modules` and in the upstream repositories.
+
+The icon sets were inherited unchanged from weather-chart-card. The assignment of the two sets is based on the files (style 2 carries the note "(c) ammap.com | SVG weather icons") and on the credits of the related fork w4mhi/weather-chart-card-ha, which names Bas Milius and amCharts.

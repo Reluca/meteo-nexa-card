@@ -3,8 +3,8 @@
 Nothing here is done automatically. The owner decides when.
 
 1. User test task passed (real Home Assistant, phone, own theme, a warning entity).
-2. Trademark check for the name "MeteoNexa" (search engines, EUIPO/DPMA/USPTO, GitHub, HACS). Rename if needed.
-3. Clarify the origin and licence of the inherited animated icons (see `THIRD_PARTY_LICENSES.md`).
+2. Trademark check (a first web search found no existing mark or product named "MeteoNexa"; the official registers EUIPO, DPMA and USPTO still have to be searched by the owner) for the name "MeteoNexa" (search engines, EUIPO/DPMA/USPTO, GitHub, HACS). Rename if needed.
+3. ~~Clarify the origin and licence of the inherited animated icons~~ Done: style 1 Meteocons (MIT), style 2 amCharts (CC BY 4.0, credit given in README and `THIRD_PARTY_LICENSES.md`).
 4. Review README and screenshots for personal data (entity names, locations).
 5. Make the repository public (`gh repo edit --visibility public`); check Actions are green, including the HACS action.
 6. Tag `v1.0.0` (the workflow `release.yml` builds and attaches `meteo-nexa-card.js`); check the release assets.

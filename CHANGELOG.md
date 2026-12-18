@@ -20,6 +20,7 @@
 - The date under the clock is shown as DD.MM.YYYY and centred below the time.
 - Rain and snow hints look 24 hours ahead by default (was 12) and name the weekday when the time is not today.
 - Tests: 26 unit tests and 128 browser tests (including a matrix of 67 settings); screenshot tooling against a local Home Assistant.
+- Credits for the animated icons (Meteocons, MIT; amCharts, CC BY 4.0).
 - Documentation: options, modes, audit, third-party licences, release checklist.
 
 ## 0.1.0 (unreleased)
