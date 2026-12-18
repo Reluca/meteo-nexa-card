@@ -1,7 +1,6 @@
 # Compatibility refactor
 
-Target: Home Assistant 2026.10. [Live validation on 2026.10.2](live-validation-2026-10-18.md) completed on 2026-10-18. Existing `custom:weather-chart-card` YAML remains
-valid. This is a maintained fork of the abandoned upstream project. The card keeps its two chart styles, translations, alternate sensors and
+Target: Home Assistant 2026.10. The compatibility refactor was done upstream by VAdamec (weather-chart-card v2.5.0, validated there on Home Assistant 2026.10.2). MeteoNexa Card has its own validation still pending. The old `custom:weather-chart-card` type is now `custom:meteo-nexa-card`; all options are unchanged. This is a continuation of the abandoned upstream project. The card keeps its two chart styles, translations, alternate sensors and
 weather forecast WebSocket interface.
 
 ## Changes
