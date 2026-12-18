@@ -15,7 +15,7 @@
 - Fix: in sections dashboards the card no longer overlaps the cards below it (automatic grid height; `getCardSize` follows the real height in masonry layouts).
 - Optional values that are switched on but missing in the weather entity (feels like, description, dew point, visibility, gusts) now show a dash instead of nothing.
 - New option `show_uv` (default on) to hide the UV index.
-- Daily/hourly chips sit in one row with the warning banners (left chips, right banners) and are as tall as the first banner.
+- Daily/hourly chips sit in front of the weather hints in the same row and have the height of the hint chips; warnings stay at the top.
 - Tests: 25 unit tests and 59 browser tests; screenshot tooling against a local Home Assistant.
 - Documentation: options, modes, audit, third-party licences, release checklist.
 

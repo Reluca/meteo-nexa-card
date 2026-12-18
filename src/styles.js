@@ -47,20 +47,15 @@ export const cardStyles = css`
   .hints { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .hints li {
     display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; font-size: 13px;
-    border-radius: 999px; color: var(--primary-text-color);
+    border-radius: 999px; color: var(--primary-text-color); min-height: 30px; box-sizing: border-box;
     background: var(--secondary-background-color, rgba(128, 128, 128, 0.14));
     border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.3));
   }
   .hints ha-icon { --mdc-icon-size: 18px; color: var(--mn-accent, #00dcc8); }
 
-  .topbar { --mn-banner-h: 36px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; align-items: stretch; margin: 4px 0 10px; }
-  .topbar:not(:has(.toolbar)) { grid-template-columns: minmax(0, 1fr); }
-  .warnings { display: contents; }
-  .warnings > * { grid-column: -2 / -1; }
-  ha-card.compact .topbar { grid-template-columns: minmax(0, 1fr); }
-  ha-card.compact .toolbar { grid-column: 1 / -1; grid-row: auto; }
+  .warnings { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px; }
   .warning {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 10px; min-height: var(--mn-banner-h, 36px); box-sizing: border-box;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 10px;
     border-radius: 8px; border-left: 4px solid rgba(0, 0, 0, 0.35); cursor: pointer; font-size: 14px;
   }
   .warning ha-icon { --mdc-icon-size: 20px; color: inherit; }
@@ -72,9 +67,11 @@ export const cardStyles = css`
   .warning.level-4 { background: #8e0000; color: #fff; }
   .warning-more { font-size: 12px; color: var(--secondary-text-color); }
 
-  .toolbar { display: flex; gap: 6px; grid-column: 1; grid-row: 1; align-items: stretch; }
+  .hints-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 0 0 8px; }
+  .hints-row .hints { display: contents; }
+  .toolbar { display: flex; gap: 6px; align-items: stretch; }
   .chip {
-    font: inherit; font-size: 13px; padding: 0 14px; min-height: var(--mn-banner-h, 36px); box-sizing: border-box; border-radius: 8px; cursor: pointer;
+    font: inherit; font-size: 13px; padding: 3px 12px; min-height: 30px; box-sizing: border-box; border-radius: 999px; cursor: pointer;
     color: var(--primary-text-color); background: transparent; border: 1px solid var(--divider-color, #888);
   }
   .chip[aria-pressed='true'] { background: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); color: #0b1220; }

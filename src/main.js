@@ -1010,9 +1010,9 @@ computeForecastData({ config } = this) {
     return html`
       <ha-card header=${ifDefined(config.title)} class=${this.compact ? 'compact' : ''}>
         <div class="card" style=${style}>
-          ${this.renderTopbar()}
+          ${this.renderWarnings()}
           ${this.renderMain()}
-          ${this.renderHints()}
+          ${this.renderHintsRow()}
           ${this.renderAttributes()}
           ${this.forecastError || !this.visibleForecasts.length ? html`
             <div class="forecast-status" role="status">${this.forecastError || 'No forecast data available.'}</div>
@@ -1084,11 +1084,11 @@ renderHints() {
   return html`<ul class="hints">${hints.map(hint => html`<li><ha-icon icon=${hint.icon}></ha-icon>${hint.text}</li>`)}</ul>`;
 }
 
-renderTopbar() {
+renderHintsRow() {
   const toolbar = this.renderToolbar();
-  const warnings = this.renderWarnings();
-  if (toolbar === nothing && warnings === nothing) return nothing;
-  return html`<div class="topbar">${toolbar}${warnings}</div>`;
+  const hints = this.renderHints();
+  if (toolbar === nothing && hints === nothing) return nothing;
+  return html`<div class="hints-row">${toolbar}${hints}</div>`;
 }
 
 renderToolbar() {
