@@ -57,6 +57,7 @@ the descriptions.
 
 - Explicit options always win over the defaults of compact mode (for example `show_wind_forecast: true`).
 - The new texts are translated into all 23 supported languages. The translations are machine-made and not reviewed by native speakers; corrections are welcome as issues.
+- The date under the clock (`show_date`) is always shown as DD.MM.YYYY and centred under the time.
 - The visual editor follows the Home Assistant language (not the `locale` option of the card).
 - The browser console shows `MeteoNexa Card <version>` when the card file is loaded (check the version in use).
 - If the Home Assistant profile uses the server time zone, the card uses it for weekday names and hours.

@@ -412,7 +412,7 @@ updateClock() {
   const day = this.shadowRoot?.querySelector('.date-text.day');
   if (day) day.textContent = now.toLocaleDateString(this.language, { weekday: 'long', timeZone: this.timeZone }).toUpperCase();
   const date = this.shadowRoot?.querySelector('.date-text.date');
-  if (date) date.textContent = now.toLocaleDateString(this.language, { month: 'long', day: 'numeric', timeZone: this.timeZone });
+  if (date) date.textContent = now.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: this.timeZone });
 }
 
 /** Runtime switch between daily and hourly. A user click restarts the auto-rotation timer. */

@@ -32,6 +32,7 @@ const CASES = [
   ['show_last_changed true', { show_last_changed: true }, { has: ['.updated'] }],
   ['show_time true shows the clock', { show_time: true }, { has: ['.current-time #digital-clock'] }],
   ['show_time with show_day and show_date', { show_time: true, show_day: true, show_date: true }, { has: ['.date-text.day', '.date-text.date'] }],
+  ['show_date shows DD.MM.YYYY centred under the clock', { show_time: true, show_date: true }, { text: ['\\d{2}\\.\\d{2}\\.\\d{4}'], js: "getComputedStyle(card.shadowRoot.querySelector('.current-time')).textAlign === 'center'" }],
   ['show_time false hides the clock', { show_time: false }, { hasNot: ['.current-time'] }],
   ['use_12hour_format true uses AM/PM', { show_time: true, use_12hour_format: true }, { text: ['AM|PM'] }],
   ['show_sun_elevation true', { show_sun_elevation: true }, { attrs: {}, sun: { elevation: 31.4 }, has: ['ha-icon[icon="mdi:angle-acute"]'], text: ['31°'] }],

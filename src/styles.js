@@ -34,7 +34,7 @@ export const cardStyles = css`
 
   .current-time {
     position: absolute; top: 20px; right: 16px; inset-inline-start: initial; inset-inline-end: 16px;
-    font-size: var(--mn-time-size, 26px);
+    font-size: var(--mn-time-size, 26px); text-align: center;
   }
   .date-text { font-size: var(--mn-day-size, 15px); color: var(--secondary-text-color); }
 
