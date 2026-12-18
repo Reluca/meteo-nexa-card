@@ -1131,10 +1131,10 @@ renderMain({ config, sun, weather, temperature, feels_like, description } = this
       <div>
         <div>
           ${showTemperature ? html`${Number.isFinite(roundedTemperature) ? roundedTemperature : '—'}<span>${this.temperatureUnit}</span>` : ''}
-          ${showFeelsLike && Number.isFinite(roundedFeelsLike) ? html`
+          ${showFeelsLike ? html`
             <div class="feels-like">
               ${this.ll('feelsLike')}
-              ${roundedFeelsLike}${this.temperatureUnit}
+              ${Number.isFinite(roundedFeelsLike) ? html`${roundedFeelsLike}${this.temperatureUnit}` : '—'}
             </div>
           ` : ''}
           ${showCurrentCondition ? html`
@@ -1144,7 +1144,7 @@ renderMain({ config, sun, weather, temperature, feels_like, description } = this
           ` : ''}
           ${showDescription ? html`
             <div class="description">
-              ${description}
+              ${description ?? '—'}
             </div>
           ` : ''}
         </div>
@@ -1182,7 +1182,7 @@ renderAttributes({ config, humidity, pressure, windSpeed, windDirection, sun, uv
 
 return html`
     <div class="attributes">
-      ${((showHumidity && humidity !== undefined) || (showPressure && dPressure !== undefined) || (showDewpoint && dew_point !== undefined) || (showVisibility && visibility !== undefined)) ? html`
+      ${((showHumidity && humidity !== undefined) || (showPressure && dPressure !== undefined) || showDewpoint || showVisibility) ? html`
         <div>
           ${showHumidity && humidity !== undefined ? html`
             <ha-icon icon="hass:water-percent"></ha-icon> ${humidity} %<br>
@@ -1190,11 +1190,11 @@ return html`
           ${showPressure && dPressure !== undefined ? html`
             <ha-icon icon="hass:gauge"></ha-icon> ${dPressure} ${this.ll('units')[this.unitPressure]} <br>
           ` : ''}
-          ${showDewpoint && dew_point !== undefined ? html`
-            <ha-icon icon="hass:thermometer-water"></ha-icon> ${dew_point} ${this.temperatureUnit} <br>
+          ${showDewpoint ? html`
+            <ha-icon icon="hass:thermometer-water"></ha-icon> ${dew_point !== undefined ? html`${dew_point} ${this.temperatureUnit}` : '—'} <br>
           ` : ''}
-          ${showVisibility && visibility !== undefined ? html`
-            <ha-icon icon="hass:eye"></ha-icon> ${visibility} ${this.weather.attributes.visibility_unit}
+          ${showVisibility ? html`
+            <ha-icon icon="hass:eye"></ha-icon> ${visibility !== undefined ? html`${visibility} ${this.weather.attributes.visibility_unit}` : '—'}
           ` : ''}
         </div>
       ` : ''}
@@ -1217,7 +1217,7 @@ return html`
           ` : ''}
         </div>
       ` : ''}
-      ${((showWindDirection && windDirection !== undefined) || (showWindSpeed && dWindSpeed !== undefined)) ? html`
+      ${((showWindDirection && windDirection !== undefined) || (showWindSpeed && dWindSpeed !== undefined) || showWindgustspeed) ? html`
         <div>
           ${showWindDirection && windDirection !== undefined ? html`
             <ha-icon icon="hass:${this.getWindDirIcon(windDirection) ?? 'help'}"></ha-icon> ${this.getWindDir(windDirection) ?? '—'} <br>
@@ -1226,9 +1226,9 @@ return html`
             <ha-icon icon="hass:weather-windy"></ha-icon>
             ${Number.isFinite(dWindSpeed) ? dWindSpeed : '—'} ${this.speedLabel()} <br>
           ` : ''}
-          ${showWindgustspeed && dGust !== undefined ? html`
+          ${showWindgustspeed ? html`
             <ha-icon icon="hass:weather-windy-variant"></ha-icon>
-            ${dGust} ${this.speedLabel()}
+            ${dGust !== undefined ? html`${dGust} ${this.speedLabel()}` : '—'}
           ` : ''}
         </div>
       ` : ''}

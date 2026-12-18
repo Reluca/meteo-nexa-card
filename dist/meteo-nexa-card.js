@@ -326,10 +326,10 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
       <div>
         <div>
           ${m?q`${Number.isFinite(u)?u:"—"}<span>${this.temperatureUnit}</span>`:""}
-          ${h&&Number.isFinite(p)?q`
+          ${h?q`
             <div class="feels-like">
               ${this.ll("feelsLike")}
-              ${p}${this.temperatureUnit}
+              ${Number.isFinite(p)?q`${p}${this.temperatureUnit}`:"—"}
             </div>
           `:""}
           ${d?q`
@@ -339,7 +339,7 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
           `:""}
           ${c?q`
             <div class="description">
-              ${o}
+              ${o??"—"}
             </div>
           `:""}
         </div>
@@ -355,7 +355,7 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
     </div>
   `}renderAttributes({config:t,humidity:e,pressure:i,windSpeed:n,windDirection:a,sun:o,uv_index:s,dew_point:r,wind_gust_speed:l,visibility:h}=this){if(0==t.show_attributes)return q``;const c=this.compact,d=this.speed(n),m=function(t,e,i){const n=Number(t);if(null==t||""===t||!Number.isFinite(n))return;const a=i||e,o=Nl[e]?n*Nl[e]:void 0;let s=n;return a!==e&&void 0!==o&&Nl[a]&&(s=o/Nl[a]),"inHg"===a?Number(s.toFixed(2)):Math.round(s)}(i,this.weather.attributes.pressure_unit,this.unitPressure),u=this.speed(l),p=!1!==t.show_humidity,f=!1!==t.show_pressure&&!c,g=!1!==t.show_wind_direction&&!c,D=!1!==t.show_wind_speed,A=!1!==t.show_sun,b=1==t.show_dew_point&&!c,y=1==t.show_wind_gust_speed&&!c,x=1==t.show_visibility&&!c,w=Number(o?.attributes?.elevation);return q`
     <div class="attributes">
-      ${p&&void 0!==e||f&&void 0!==m||b&&void 0!==r||x&&void 0!==h?q`
+      ${p&&void 0!==e||f&&void 0!==m||b||x?q`
         <div>
           ${p&&void 0!==e?q`
             <ha-icon icon="hass:water-percent"></ha-icon> ${e} %<br>
@@ -363,11 +363,11 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
           ${f&&void 0!==m?q`
             <ha-icon icon="hass:gauge"></ha-icon> ${m} ${this.ll("units")[this.unitPressure]} <br>
           `:""}
-          ${b&&void 0!==r?q`
-            <ha-icon icon="hass:thermometer-water"></ha-icon> ${r} ${this.temperatureUnit} <br>
+          ${b?q`
+            <ha-icon icon="hass:thermometer-water"></ha-icon> ${void 0!==r?q`${r} ${this.temperatureUnit}`:"—"} <br>
           `:""}
-          ${x&&void 0!==h?q`
-            <ha-icon icon="hass:eye"></ha-icon> ${h} ${this.weather.attributes.visibility_unit}
+          ${x?q`
+            <ha-icon icon="hass:eye"></ha-icon> ${void 0!==h?q`${h} ${this.weather.attributes.visibility_unit}`:"—"}
           `:""}
         </div>
       `:""}
@@ -390,7 +390,7 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
           `:""}
         </div>
       `:""}
-      ${g&&void 0!==a||D&&void 0!==d?q`
+      ${g&&void 0!==a||D&&void 0!==d||y?q`
         <div>
           ${g&&void 0!==a?q`
             <ha-icon icon="hass:${this.getWindDirIcon(a)??"help"}"></ha-icon> ${this.getWindDir(a)??"—"} <br>
@@ -399,9 +399,9 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
             <ha-icon icon="hass:weather-windy"></ha-icon>
             ${Number.isFinite(d)?d:"—"} ${this.speedLabel()} <br>
           `:""}
-          ${y&&void 0!==u?q`
+          ${y?q`
             <ha-icon icon="hass:weather-windy-variant"></ha-icon>
-            ${u} ${this.speedLabel()}
+            ${void 0!==u?q`${u} ${this.speedLabel()}`:"—"}
           `:""}
         </div>
       `:""}

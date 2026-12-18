@@ -13,6 +13,7 @@
 - All new texts translated into every supported language (machine translation, feedback welcome); version banner in the browser console.
 - Visual editor follows the Home Assistant language (all 23 languages, machine translation).
 - Fix: in sections dashboards the card no longer overlaps the cards below it (automatic grid height; `getCardSize` follows the real height in masonry layouts).
+- Optional values that are switched on but missing in the weather entity (feels like, description, dew point, visibility, gusts) now show a dash instead of nothing.
 - Tests: 25 unit tests and 59 browser tests; screenshot tooling against a local Home Assistant.
 - Documentation: options, modes, audit, third-party licences, release checklist.
 
