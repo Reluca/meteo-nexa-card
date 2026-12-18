@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0 (unreleased)
+- Modes `detailed`, `compact`, `auto` (by card width), responsive sizes.
+- Interactive chart: crosshair, enriched tooltip, "now" line, optional night shading.
+- Daily/hourly toggle, auto-rotation, `hours` / `days` ranges.
+- Chart options: comfort colours, dashed lines, high/low fill, probability line, wind and gust lines.
+- Wind: compass names, gusts, Beaufort colouring; unit conversion module (km/h, m/s, mph, Bft; hPa, mmHg, inHg).
+- Automatic hints from the hourly forecast; weather warning banners (DWD style entities).
+- Tap, hold and double tap actions.
+- Editor: new pages "Chart", "Hints and warnings", "Actions".
+- Fixes: server time zone for weekday names and hours; compass names for WNW and NNW; dense 24 to 48 hour charts.
+- Tests: 19 unit tests and 59 browser tests; screenshot tooling against a local Home Assistant.
+- Documentation: options, modes, audit, third-party licences, release checklist.
+
 ## 0.1.0 (unreleased)
 - First MeteoNexa Card build, based on VAdamec/weather-chart-card v2.5.0 (itself a fork of mlamberts78/weather-chart-card V2.4.11).
 - Renamed card type and elements to `meteo-nexa-card`; output file `dist/meteo-nexa-card.js`.

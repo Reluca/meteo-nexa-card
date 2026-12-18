@@ -2,33 +2,101 @@
 
 <h1 align="center">MeteoNexa Card</h1>
 
-Modern weather charts for Home Assistant: a modern and customizable weather visualization card with temperature, precipitation and forecast charts.
+<p align="center">A modern and customizable weather visualization card for Home Assistant.<br>
+Interactive charts, compact layout for phones, hints and weather warnings.</p>
 
-> **Status:** early development, not yet published. The version below is a local test build.
+<p align="center"><img src="images/screenshots/daily-light.png" alt="Daily forecast, light" width="360">
+<img src="images/screenshots/hourly-comfort-dark.png" alt="Hourly forecast with hints, dark" width="360"></p>
 
-## Origin
+## Where this card comes from
 
-MeteoNexa Card is an independent continuation of [mlamberts78/weather-chart-card](https://github.com/mlamberts78/weather-chart-card)
-(MIT, no longer maintained). It is based on the maintained compatibility fork
-[VAdamec/weather-chart-card](https://github.com/VAdamec/weather-chart-card) v2.5.0, which refactors the card for
-Home Assistant 2026.10: forecast subscription cleanup and reconnection, clock and autoscroll timers, unavailable
-entities, forecast alignment, the visual editor, and embedded animated icons. See the
-[compatibility notes](docs/compatibility.md). Original copyright notices are retained in [LICENSE.md](LICENSE).
+MeteoNexa Card is the continuation of **[weather-chart-card](https://github.com/mlamberts78/weather-chart-card)** by
+Marc Lamberts (mlamberts78), which is no longer maintained. It builds on the maintained compatibility fork
+[VAdamec/weather-chart-card](https://github.com/VAdamec/weather-chart-card) v2.5.0 and is **not a GitHub fork** but an
+independent project under the same MIT licence. The original copyright notices are kept in [LICENSE](LICENSE).
 
-![weather-chart-card](https://github.com/mlamberts78/weather-chart-card/assets/93537082/bd5b9f6e-4125-4a19-9773-463e6d054bce)
-![15-days](https://github.com/mlamberts78/weather-chart-card/assets/93537082/f4de6060-7005-4a6d-b1f3-3aa17c856c73)
+**Thank you, Marc Lamberts, for the great foundation.** We hope to develop the card further in the spirit of your
+work. Thanks also to Vaclav Adamec for the compatibility work.
+
+## Feedback is welcome, and quickly
+
+The card is young and I am happy to take feedback in the short term: bugs, ideas, screenshots of odd behaviour, or
+simply "works for me with provider X". Please open an [issue](https://github.com/Reluca/meteo-nexa-card/issues).
+Please do not post personal data (addresses, tokens) in issues.
+
+## What is new compared with weather-chart-card
+
+- **Modes**: `detailed`, `compact` or `auto` by card width ([details](docs/modes.md)); responsive sizes.
+- **Interactive chart**: crosshair and tooltip with temperature, rain, wind, gusts, humidity and condition, "now" line,
+  optional night shading.
+- **Daily/hourly toggle** at runtime and optional automatic rotation; limits by `hours` / `days`.
+- **More chart options**: comfort colours, dashed lines, high/low range fill, probability line, wind lines.
+- **Wind**: compass names, gusts, Beaufort colouring, all speed units (km/h, m/s, mph, Bft).
+- **Hints**: "Rain starts around 18:00", temperature drop, strong gusts, sunset (computed from the hourly forecast).
+- **Warnings**: banners for weather warnings (for example DWD) with level colour and end time.
+- **Actions**: tap, hold and double tap (more-info, navigate, url, toggle, service call).
+- **Fixes**: server time zone for weekday names and hours, wrong compass names (WNW/NNW), dense 24 to 48 hour charts,
+  see the [audit](docs/audit-w4mhi.md) and the [changelog](CHANGELOG.md).
+- All options of the original card still work. The complete list is in [docs/options.md](docs/options.md).
+
+| Compact on a phone (auto) | Warnings and hints | 48 hours |
+|---|---|---|
+| <img src="images/screenshots/mobile-auto-light.png" width="200"> | <img src="images/screenshots/warnings-hints-light.png" width="260"> | <img src="images/screenshots/hours48-light.png" width="260"> |
+
+## Installation
+
+### HACS (custom repository)
+
+1. HACS, three-dot menu, **Custom repositories**.
+2. Repository `https://github.com/Reluca/meteo-nexa-card`, type **Dashboard** (Lovelace), add.
+3. Install **MeteoNexa Card** and reload the browser.
+
+HACS adds the resource automatically. Manually: copy `meteo-nexa-card.js` from the release to
+`/config/www/community/meteo-nexa-card/` and add the resource `/local/community/meteo-nexa-card/meteo-nexa-card.js`
+(type JavaScript module).
+
+> Until the first public release the repository may be private; then use the manual way.
+
+### Minimal configuration
+
+```yaml
+type: custom:meteo-nexa-card
+entity: weather.home
+```
+
+### Example with the new features
+
+```yaml
+type: custom:meteo-nexa-card
+entity: weather.home
+mode: auto
+show_hints: true
+warning_entities:
+  - sensor.dwd_warnings
+forecast:
+  type: hourly
+  show_toggle: true
+  hours: 24
+  temperature_colors: comfort
+  show_wind_gust: true
+tap_action:
+  action: more-info
+```
 
 ## Migrating from weather-chart-card
 
-The card type and element names changed, so it can run next to the old card:
+The card type and element names changed, so both cards can run side by side:
 
-- `type: custom:meteo-nexa-card` becomes `type: custom:meteo-nexa-card`.
-- All options stay the same.
-- Add the resource `/local/community/meteo-nexa-card/meteo-nexa-card.js` (or the HACS path once published).
+- `type: custom:weather-chart-card` becomes `type: custom:meteo-nexa-card`.
+- All options stay the same; the new ones are optional and off or neutral by default.
+- Add the resource of the new card; remove the old one when you no longer need it.
 
-## Build
+## Build and test
 
-Node.js 22.13+ required: `npm ci`, `npx playwright install chromium`, `npm test`. Output: `dist/meteo-nexa-card.js`.
+Node.js 22.13+ required: `npm ci`, `npx playwright install chromium`, `npm test`
+(lint, build, unit tests, browser tests). Output: `dist/meteo-nexa-card.js`.
+More: [compatibility notes](docs/compatibility.md), [validation report](docs/validation-2026-12-18.md),
+[third-party licences](THIRD_PARTY_LICENSES.md), [release checklist](docs/release-checklist.md).
 
 #### Configuration variables:
 
@@ -36,7 +104,7 @@ Node.js 22.13+ required: `npm ci`, `npx playwright install chromium`, `npm test`
 
 | Name                  | Type    | Default                  | Description                                                                                        |
 | ----------------------| ------- | -------------------------|--------------------------------------------------------------------------------------------------- |
-| type                  | string  | **Required**             | Should be `custom:meteo-nexa-card`.                                                             |
+| type                  | string  | **Required**             | Should be `custom:meteo-nexa-card`.                                                                |
 | entity                | string  | **Required**             | An entity_id with the `weather` domain.                                                            |
 | temp                  | string  | none                     | An entity_id for a custom temperature sensor.                                                      |
 | press                 | string  | none                     | An entity_id for a custom pressure sensor.                                                         |
@@ -113,11 +181,9 @@ Node.js 22.13+ required: `npm ci`, `npx playwright install chromium`, `npm test`
 
 ###### What custom icons can I use?
 Icons should be in svg format. Icons should have names as shown [here](https://github.com/mlamberts78/weather-chart-card/blob/master/src/const.js#L24). Example:
-![130360372-76d70c42-986c-46e3-b9b5-810f0317f94f](https://github.com/mlamberts78/weather-chart-card/assets/93537082/d3ee55a2-e64f-4354-b36d-9faf6ea37361)
 
 #### Example usage:
 ###### Card with current time, date and day
-![date-time](https://github.com/mlamberts78/weather-chart-card/assets/93537082/ab2c32f7-8c6a-4a7e-84fc-f857a519a725)
 ```yaml
 type: custom:meteo-nexa-card
 entity: weather.weather_home
@@ -129,7 +195,6 @@ icon_style: style1
 
 ```
 ###### Style2 chart
-![style2](https://github.com/mlamberts78/weather-chart-card/assets/93537082/3067cc43-0e80-492c-b4a5-771b1e44ea17)
 ```yaml
 type: custom:meteo-nexa-card
 entity: weather.my_home
@@ -137,7 +202,6 @@ forecast:
   style: style2
 ```
 ###### Chart only
-![Chart-only](https://github.com/mlamberts78/weather-chart-card/assets/93537082/c99d85a4-30d1-4fd9-90ff-877421b39e9b)
 ```yaml
 type: custom:meteo-nexa-card
 entity: weather.my_home
@@ -149,7 +213,6 @@ forecast:
 ```
 
 ###### Custom units
-![Units](https://github.com/mlamberts78/weather-chart-card/assets/93537082/e72862ee-9bb7-4f97-9a3c-b17663c458aa)
 ```yaml
 type: custom:meteo-nexa-card
 entity: weather.my_home

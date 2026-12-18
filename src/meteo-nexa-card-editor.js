@@ -20,6 +20,7 @@ const MAIN_SWITCHES = [
   ['use_12hour_format', 'Use 12-hour format', false],
   ['autoscroll', 'Autoscroll', false],
   ['show_time', 'Show current time', false],
+  ['show_sun_elevation', 'Show sun elevation', false],
 ];
 const ALTERNATE_SENSORS = [
   ['temp', 'Temperature'], ['feels_like', 'Feels like temperature'],
@@ -83,6 +84,7 @@ class MeteoNexaCardEditor extends LitElement {
     const target = child ? (config[parent] = { ...config[parent] }) : config;
     if (value === '') delete target[child || parent];
     else target[child || parent] = value;
+    if (child && Object.keys(config[parent]).length === 0) delete config[parent];
     this._config = config;
     this.dispatchEvent(new CustomEvent('config-changed', {
       detail: { config }, bubbles: true, composed: true,
@@ -131,6 +133,8 @@ class MeteoNexaCardEditor extends LitElement {
       ${this.value('animated_icons', false) ? this.select('icon_style', 'Icon style',
         [['style1', 'Style 1'], ['style2', 'Style 2']], 'style1') : ''}
       <div class="fields">
+        ${this.field('accent_color', 'Accent colour (default #00dcc8)')}
+        ${this.value('mode', 'detailed') === 'auto' ? this.field('compact_width', 'Compact below width (px)', 400, 'number', 100) : ''}
         ${this.field('icons_size', 'Icon size', 25, 'number', 1)}
         ${this.field('current_temp_size', 'Current temperature font size', 28, 'number', 1)}
         ${this.field('icons', 'Custom icon path')}
@@ -140,8 +144,18 @@ class MeteoNexaCardEditor extends LitElement {
 
   renderForecast() {
     return html`
+      ${this.toggle('forecast.show_toggle', 'Show daily/hourly switch')}
+      ${this.value('forecast.show_toggle', false) ? this.field('forecast.auto_rotate_seconds', 'Auto-rotate every (seconds, 0 = off)', 0, 'number') : ''}
+      <div class="fields">
+        ${this.select('forecast.hours', 'Hourly range', [['', 'Automatic (card width)'], ['12', '12 hours'], ['24', '24 hours'], ['48', '48 hours']], '')}
+        ${this.field('forecast.days', 'Daily range (days, 0 = automatic)', 0, 'number')}
+      </div>
       ${this.toggle('forecast.condition_icons', 'Show condition icons', true)}
       ${this.toggle('forecast.show_wind_forecast', 'Show wind forecast', true)}
+      ${this.toggle('forecast.wind_warning', 'Colour wind by Beaufort force')}
+      ${this.toggle('forecast.show_wind_direction_label', 'Show wind direction names')}
+      ${this.toggle('forecast.show_wind_gust', 'Show wind gusts in forecast')}
+      ${this.toggle('forecast.compact_precipitation_labels', 'Compact precipitation labels')}
       ${this.toggle('forecast.round_temp', 'Round temperatures')}
       ${this.toggle('forecast.disable_animation', 'Disable chart animation')}
       ${this.select('forecast.precipitation_type', 'Precipitation type',
@@ -154,6 +168,70 @@ class MeteoNexaCardEditor extends LitElement {
         ${this.field('forecast.chart_height', 'Chart height', 180, 'number', 1)}
         ${this.field('forecast.number_of_forecasts', 'Number of forecasts (0 = automatic)', 0, 'number')}
       </div>`;
+  }
+
+  renderChart() {
+    return html`
+      ${this.toggle('forecast.interactive', 'Interactive chart (touch and hover)', true)}
+      ${this.toggle('forecast.show_now_marker', 'Mark the current time (hourly)', true)}
+      ${this.toggle('forecast.night_shading', 'Shade the night (hourly)')}
+      ${this.toggle('forecast.fill_temperature_range', 'Fill between high and low temperature')}
+      ${this.toggle('forecast.show_probability_line', 'Show precipitation probability as a line')}
+      ${this.toggle('forecast.show_wind_in_chart', 'Show wind speed and gusts in the chart')}
+      <div class="fields">
+        ${this.select('forecast.temperature_colors', 'Temperature colours', [['classic', 'Classic (two colours)'], ['comfort', 'Comfort scale (6 steps)']], 'classic')}
+        ${this.select('forecast.temperature_line', 'Temperature line', [['solid', 'Solid'], ['dashed', 'Dashed']], 'solid')}
+        ${this.field('forecast.temperature1_color', 'High temperature colour', 'rgba(255, 152, 0, 1.0)')}
+        ${this.field('forecast.temperature2_color', 'Low temperature colour', 'rgba(68, 115, 158, 1.0)')}
+        ${this.field('forecast.precipitation_color', 'Precipitation colour', 'rgba(132, 209, 253, 1.0)')}
+      </div>`;
+  }
+
+  changeList(event, key) {
+    const list = event.currentTarget.value.split(',').map(item => item.trim()).filter(Boolean);
+    const config = { ...this._config };
+    if (list.length) config[key] = list; else delete config[key];
+    this._config = config;
+    this.dispatchEvent(new CustomEvent('config-changed', { detail: { config }, bubbles: true, composed: true }));
+  }
+
+  renderHints() {
+    const sensors = Object.keys(this.hass?.states || {}).filter(id => /^(sensor|binary_sensor)\./.test(id)).sort();
+    return html`
+      ${this.toggle('show_hints', 'Show automatic weather hints')}
+      <div class="fields">
+        ${this.field('hint_options.temperature_drop', 'Hint: temperature change (degrees in 3 h)', 4, 'number', 1)}
+        ${this.field('hint_options.gust_kmh', 'Hint: gusts from (km/h)', 50, 'number', 1)}
+        ${this.field('hint_options.rain_lookahead_hours', 'Hint: rain look-ahead (hours)', 12, 'number', 1)}
+      </div>
+      <p>Weather warnings (for example from the German Weather Service integration): enter one or more entity IDs, separated by commas.</p>
+      <datalist id="warning-sensors">${sensors.map(id => html`<option value=${id}></option>`)}</datalist>
+      <label class="field">Warning entities
+        <input name="warning_entities" aria-label="Warning entities" list="warning-sensors"
+          .value=${(this.value('warning_entities', []) || []).join(', ')}
+          @change=${event => this.changeList(event, 'warning_entities')}>
+      </label>
+      ${this.field('warnings_max', 'Maximum warnings shown', 3, 'number', 1)}`;
+  }
+
+  actionBlock(key, label) {
+    const type = this.value(`${key}.action`, '');
+    return html`
+      <div class="fields">
+        ${this.select(`${key}.action`, label, [['', 'Default'], ['none', 'None'], ['more-info', 'More info'], ['navigate', 'Navigate'],
+          ['url', 'Open URL'], ['toggle', 'Toggle'], ['perform-action', 'Perform action']], '')}
+        ${type === 'navigate' ? this.field(`${key}.navigation_path`, `${label}: path`) : ''}
+        ${type === 'url' ? this.field(`${key}.url_path`, `${label}: URL`) : ''}
+        ${type === 'perform-action' ? this.field(`${key}.perform_action`, `${label}: action (domain.service)`) : ''}
+      </div>`;
+  }
+
+  renderActions() {
+    return html`
+      <p>Actions apply to the current weather section and the forecast icon row. Default: tap opens more info.</p>
+      ${this.actionBlock('tap_action', 'Tap action')}
+      ${this.actionBlock('hold_action', 'Hold action')}
+      ${this.actionBlock('double_tap_action', 'Double tap action')}`;
   }
 
   renderAlternate() {
@@ -173,11 +251,13 @@ class MeteoNexaCardEditor extends LitElement {
     const entities = Object.keys(this.hass?.states || {}).filter(id => id.startsWith('weather.')).sort();
     const selected = this.value('entity');
     if (selected && !entities.includes(selected)) entities.unshift(selected);
-    const pages = [['card', 'Main'], ['forecast', 'Forecast'], ['units', 'Units'], ['alternate', 'Alternate entities']];
+    const pages = [['card', 'Main'], ['forecast', 'Forecast'], ['chart', 'Chart'], ['hints', 'Hints and warnings'],
+      ['actions', 'Actions'], ['units', 'Units'], ['alternate', 'Alternate entities']];
     return html`
       <div class="fields">
         ${this.select('entity', 'Weather entity', [['', 'Select a weather entity'], ...entities])}
         ${this.field('title', 'Title')}
+        ${this.select('mode', 'Layout', [['detailed', 'Detailed'], ['compact', 'Compact'], ['auto', 'Automatic (by card width)']], 'detailed')}
         ${this.select('forecast.type', 'Forecast type', [['daily', 'Daily'], ['hourly', 'Hourly']], 'daily')}
         ${this.select('forecast.style', 'Chart style', [['style1', 'Style 1'], ['style2', 'Style 2']], 'style1')}
       </div>
@@ -186,6 +266,9 @@ class MeteoNexaCardEditor extends LitElement {
           @click=${() => { this.currentPage = page; }}>${label}</button>`)}</nav>
       ${this.currentPage === 'card' ? this.renderMain() : ''}
       ${this.currentPage === 'forecast' ? this.renderForecast() : ''}
+      ${this.currentPage === 'chart' ? this.renderChart() : ''}
+      ${this.currentPage === 'hints' ? this.renderHints() : ''}
+      ${this.currentPage === 'actions' ? this.renderActions() : ''}
       ${this.currentPage === 'units' ? html`<div class="fields">
         ${this.select('units.pressure', 'Pressure unit', ['hPa', 'mmHg', 'inHg'], 'hPa')}
         ${this.select('units.speed', 'Wind speed unit', [['', 'Weather entity default'], 'km/h', 'm/s', 'Bft', 'mph'])}

@@ -39,7 +39,8 @@
     condition: index % 2 ? 'partlycloudy' : 'sunny', wind_speed: 12 + index, wind_bearing: 220,
   }));
   window.makeHass = connection => ({
-    connection, language: 'en', locale: { language: 'en' },
+    connection, language: 'en', locale: { language: 'en' }, calls: [],
+    callService(domain, service, data, target) { this.calls.push({ domain, service, data, target }); },
     config: { unit_system: { temperature: '°C', length: 'km' } },
     states: {
       'weather.home': { state: 'sunny', last_changed: new Date().toISOString(), attributes: {

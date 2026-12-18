@@ -1,6 +1,6 @@
 {
   "name": "meteo-nexa-card",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Modern weather charts for Home Assistant",
   "keywords": [
     "home-assistant",
@@ -36,8 +36,9 @@
     "build": "npm run lint && npm run rollup",
     "lint": "eslint src tests playwright.config.js eslint.config.js rollup.config.mjs",
     "rollup": "rollup -c",
-    "test": "npm run build && playwright test",
-    "test:browser": "playwright test"
+    "test": "npm run build && npm run test:unit && playwright test",
+    "test:browser": "playwright test",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\""
   },
   "engines": {
     "node": ">=22.13.0"
