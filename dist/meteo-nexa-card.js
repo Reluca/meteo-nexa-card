@@ -253,10 +253,15 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
   .hints-row .hints { display: contents; }
   .toolbar { display: flex; gap: 6px; align-items: stretch; }
   .chip {
-    font: inherit; font-size: 13px; padding: 3px 12px; min-height: 30px; box-sizing: border-box; border-radius: 999px; cursor: pointer;
-    color: var(--primary-text-color); background: transparent; border: 1px solid var(--divider-color, #888);
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; min-height: 30px; box-sizing: border-box;
+    font: inherit; font-size: 13px; border-radius: 999px; cursor: pointer; color: var(--primary-text-color);
+    background: var(--secondary-background-color, rgba(128, 128, 128, 0.14));
+    border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.3));
   }
-  .chip[aria-pressed='true'] { background: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); color: #0b1220; }
+  .chip ha-icon { --mdc-icon-size: 18px; color: var(--mn-accent, #00dcc8); }
+  .chip:hover { border-color: var(--mn-accent, #00dcc8); }
+  .chip[aria-pressed='true'] { background: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); color: #0b1220; font-weight: 600; }
+  .chip[aria-pressed='true'] ha-icon { color: #0b1220; }
   .chip:focus-visible { outline: 2px solid var(--mn-accent, #00dcc8); outline-offset: 2px; }
 
   .forecast-status { color: var(--secondary-text-color); padding: 8px 0; }
@@ -317,7 +322,8 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
     <div class="toolbar" role="group" aria-label=${this.ll("toggleLabel")}>
       ${["daily","hourly"].map(t=>q`
         <button type="button" class="chip" aria-pressed=${this.forecastType===t}
-          @click=${()=>this.selectType(t,!0)}>${this.ll(t)}</button>`)}
+          @click=${()=>this.selectType(t,!0)}>
+          <ha-icon icon=${"daily"===t?"mdi:calendar-today":"mdi:clock-outline"}></ha-icon>${this.ll(t)}</button>`)}
     </div>`:X}renderMain({config:t,sun:e,weather:i,temperature:n,feels_like:a,description:o}=this){if(!1===t.show_main)return q``;const s=t.show_time,r=t.show_day,l=t.show_date,h=t.show_feels_like,c=t.show_description,d=!1!==t.show_current_condition,m=!1!==t.show_temperature;let u=parseFloat(n);isNaN(u)||u%1==0||(u=Math.round(10*u)/10);let p=parseFloat(a);isNaN(p)||p%1==0||(p=Math.round(10*p)/10);const f=t.animated_icons||t.icons?q`<img src="${this.getWeatherIcon(i.state,e?.state)}" alt="">`:q`<ha-icon icon="${this.getWeatherIcon(i.state,e?.state)}"></ha-icon>`,g=this._mainActions;return q`
     <div class="main" tabindex="0" role="button"
       @click=${g.click} @pointerdown=${g.pointerdown} @pointerup=${g.pointerup} @pointercancel=${g.pointercancel}

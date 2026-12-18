@@ -1097,7 +1097,8 @@ renderToolbar() {
     <div class="toolbar" role="group" aria-label=${this.ll('toggleLabel')}>
       ${['daily', 'hourly'].map(type => html`
         <button type="button" class="chip" aria-pressed=${this.forecastType === type}
-          @click=${() => this.selectType(type, true)}>${this.ll(type)}</button>`)}
+          @click=${() => this.selectType(type, true)}>
+          <ha-icon icon=${type === 'daily' ? 'mdi:calendar-today' : 'mdi:clock-outline'}></ha-icon>${this.ll(type)}</button>`)}
     </div>`;
 }
 

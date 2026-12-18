@@ -71,10 +71,15 @@ export const cardStyles = css`
   .hints-row .hints { display: contents; }
   .toolbar { display: flex; gap: 6px; align-items: stretch; }
   .chip {
-    font: inherit; font-size: 13px; padding: 3px 12px; min-height: 30px; box-sizing: border-box; border-radius: 999px; cursor: pointer;
-    color: var(--primary-text-color); background: transparent; border: 1px solid var(--divider-color, #888);
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; min-height: 30px; box-sizing: border-box;
+    font: inherit; font-size: 13px; border-radius: 999px; cursor: pointer; color: var(--primary-text-color);
+    background: var(--secondary-background-color, rgba(128, 128, 128, 0.14));
+    border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.3));
   }
-  .chip[aria-pressed='true'] { background: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); color: #0b1220; }
+  .chip ha-icon { --mdc-icon-size: 18px; color: var(--mn-accent, #00dcc8); }
+  .chip:hover { border-color: var(--mn-accent, #00dcc8); }
+  .chip[aria-pressed='true'] { background: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); color: #0b1220; font-weight: 600; }
+  .chip[aria-pressed='true'] ha-icon { color: #0b1220; }
   .chip:focus-visible { outline: 2px solid var(--mn-accent, #00dcc8); outline-offset: 2px; }
 
   .forecast-status { color: var(--secondary-text-color); padding: 8px 0; }
