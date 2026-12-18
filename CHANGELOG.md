@@ -11,7 +11,9 @@
 - Editor: new pages "Chart", "Hints and warnings", "Actions".
 - Fixes: server time zone for weekday names and hours; compass names for WNW and NNW; dense 24 to 48 hour charts.
 - All new texts translated into every supported language (machine translation, feedback welcome); version banner in the browser console.
-- Tests: 21 unit tests and 59 browser tests; screenshot tooling against a local Home Assistant.
+- Visual editor follows the Home Assistant language (all 23 languages, machine translation).
+- Fix: in sections dashboards the card no longer overlaps the cards below it (automatic grid height; `getCardSize` follows the real height in masonry layouts).
+- Tests: 25 unit tests and 59 browser tests; screenshot tooling against a local Home Assistant.
 - Documentation: options, modes, audit, third-party licences, release checklist.
 
 ## 0.1.0 (unreleased)

@@ -83,3 +83,23 @@ test('updates native selection when HA supplies a new config and preserves zero 
   await expect(page.getByLabel('Precipitation bar size (%)', { exact: true })).toHaveValue('0');
   await page.screenshot({ path: test.info().outputPath('editor.png'), fullPage: true });
 });
+
+test('editor follows the Home Assistant language and falls back to English', async ({ page }) => {
+  const labels = await page.evaluate(async () => {
+    const editor = document.createElement('meteo-nexa-card-editor');
+    document.body.append(editor);
+    editor.hass = { states: {}, language: 'de', locale: { language: 'de' } };
+    editor.setConfig({ entity: 'weather.home' });
+    await editor.updateComplete;
+    const german = editor.shadowRoot.querySelector('[name="show_humidity"]')?.getAttribute('aria-label');
+    const pages = [...editor.shadowRoot.querySelectorAll('nav button')].map(button => button.textContent.trim());
+    editor.hass = { states: {}, language: 'xx', locale: { language: 'xx' } };
+    await editor.updateComplete;
+    const fallback = editor.shadowRoot.querySelector('[name="show_humidity"]')?.getAttribute('aria-label');
+    editor.remove();
+    return { german, pages, fallback };
+  });
+  expect(labels.german).toBe('Luftfeuchtigkeit anzeigen');
+  expect(labels.pages).toContain('Hinweise und Warnungen');
+  expect(labels.fallback).toBe('Show humidity');
+});

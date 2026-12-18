@@ -1,5 +1,6 @@
 import { LitElement, html, css } from 'lit';
 import locale from './locale.js';
+import { translateEditor } from './editor-texts.js';
 
 const MAIN_SWITCHES = [
   ['show_main', 'Show main section', true],
@@ -69,6 +70,15 @@ class MeteoNexaCardEditor extends LitElement {
     this._config = config;
   }
 
+  /** HA language of the editor UI (not the card's `locale` option). */
+  get uiLanguage() {
+    return this.hass?.locale?.language || this.hass?.language || 'en';
+  }
+
+  t(text) {
+    return translateEditor(text, this.uiLanguage);
+  }
+
   value(key, fallback = '') {
     const value = key.split('.').reduce((object, part) => object?.[part], this._config);
     return value ?? fallback;
@@ -91,7 +101,8 @@ class MeteoNexaCardEditor extends LitElement {
     }));
   }
 
-  field(key, label, fallback = '', type = 'text', min = 0, max = undefined) {
+  field(key, rawLabel, fallback = '', type = 'text', min = 0, max = undefined) {
+    const label = this.t(rawLabel);
     return html`<label class="field">${label}
       <input name=${key} aria-label=${label} type=${type} .value=${String(this.value(key, fallback))}
         min=${min} max=${max ?? ''} step=${type === 'number' ? '1' : 'any'}
@@ -99,19 +110,21 @@ class MeteoNexaCardEditor extends LitElement {
     </label>`;
   }
 
-  select(key, label, options, fallback = '') {
+  select(key, rawLabel, options, fallback = '') {
+    const label = this.t(rawLabel);
     const selected = String(this.value(key, fallback));
     return html`<label class="field">${label}
       <select name=${key} aria-label=${label} @change=${event => this.change(event, key)}>
         ${options.map(option => {
           const [value, text] = Array.isArray(option) ? option : [option, option];
-          return html`<option value=${value} .selected=${String(value) === selected}>${text}</option>`;
+          return html`<option value=${value} .selected=${String(value) === selected}>${this.t(text)}</option>`;
         })}
       </select>
     </label>`;
   }
 
-  toggle(key, label, fallback = false) {
+  toggle(key, rawLabel, fallback = false) {
+    const label = this.t(rawLabel);
     return html`<label class="toggle">
       <input name=${key} aria-label=${label} type="checkbox" .checked=${Boolean(this.value(key, fallback))}
         @change=${event => this.change(event, key)}>${label}
@@ -204,10 +217,10 @@ class MeteoNexaCardEditor extends LitElement {
         ${this.field('hint_options.gust_kmh', 'Hint: gusts from (km/h)', 50, 'number', 1)}
         ${this.field('hint_options.rain_lookahead_hours', 'Hint: rain look-ahead (hours)', 12, 'number', 1)}
       </div>
-      <p>Weather warnings (for example from the German Weather Service integration): enter one or more entity IDs, separated by commas.</p>
+      <p>${this.t('Weather warnings (for example from the German Weather Service integration): enter one or more entity IDs, separated by commas.')}</p>
       <datalist id="warning-sensors">${sensors.map(id => html`<option value=${id}></option>`)}</datalist>
-      <label class="field">Warning entities
-        <input name="warning_entities" aria-label="Warning entities" list="warning-sensors"
+      <label class="field">${this.t('Warning entities')}
+        <input name="warning_entities" aria-label=${this.t('Warning entities')} list="warning-sensors"
           .value=${(this.value('warning_entities', []) || []).join(', ')}
           @change=${event => this.changeList(event, 'warning_entities')}>
       </label>
@@ -220,15 +233,15 @@ class MeteoNexaCardEditor extends LitElement {
       <div class="fields">
         ${this.select(`${key}.action`, label, [['', 'Default'], ['none', 'None'], ['more-info', 'More info'], ['navigate', 'Navigate'],
           ['url', 'Open URL'], ['toggle', 'Toggle'], ['perform-action', 'Perform action']], '')}
-        ${type === 'navigate' ? this.field(`${key}.navigation_path`, `${label}: path`) : ''}
-        ${type === 'url' ? this.field(`${key}.url_path`, `${label}: URL`) : ''}
-        ${type === 'perform-action' ? this.field(`${key}.perform_action`, `${label}: action (domain.service)`) : ''}
+        ${type === 'navigate' ? this.field(`${key}.navigation_path`, `${this.t(label)}: ${this.t('path')}`) : ''}
+        ${type === 'url' ? this.field(`${key}.url_path`, `${this.t(label)}: ${this.t('URL')}`) : ''}
+        ${type === 'perform-action' ? this.field(`${key}.perform_action`, `${this.t(label)}: ${this.t('action (domain.service)')}`) : ''}
       </div>`;
   }
 
   renderActions() {
     return html`
-      <p>Actions apply to the current weather section and the forecast icon row. Default: tap opens more info.</p>
+      <p>${this.t('Actions apply to the current weather section and the forecast icon row. Default: tap opens more info.')}</p>
       ${this.actionBlock('tap_action', 'Tap action')}
       ${this.actionBlock('hold_action', 'Hold action')}
       ${this.actionBlock('double_tap_action', 'Double tap action')}`;
@@ -237,11 +250,11 @@ class MeteoNexaCardEditor extends LitElement {
   renderAlternate() {
     const sensors = Object.keys(this.hass?.states || {}).filter(id => id.startsWith('sensor.')).sort();
     return html`
-      <p>Leave a field empty to use the weather entity. Enter a sensor entity ID or select a suggestion.</p>
+      <p>${this.t('Leave a field empty to use the weather entity. Enter a sensor entity ID or select a suggestion.')}</p>
       <datalist id="sensors">${sensors.map(id => html`<option value=${id}></option>`)}</datalist>
       <div class="fields">${ALTERNATE_SENSORS.map(([key, label]) => html`
-        <label class="field">${label}
-          <input name=${key} aria-label=${label} list="sensors" .value=${this.value(key)}
+        <label class="field">${this.t(label)}
+          <input name=${key} aria-label=${this.t(label)} list="sensors" .value=${this.value(key)}
             @change=${event => this.change(event, key)}>
         </label>`)}</div>`;
   }
@@ -261,9 +274,9 @@ class MeteoNexaCardEditor extends LitElement {
         ${this.select('forecast.type', 'Forecast type', [['daily', 'Daily'], ['hourly', 'Hourly']], 'daily')}
         ${this.select('forecast.style', 'Chart style', [['style1', 'Style 1'], ['style2', 'Style 2']], 'style1')}
       </div>
-      <nav aria-label="Settings pages">${pages.map(([page, label]) => html`
+      <nav aria-label=${this.t('Settings pages')}>${pages.map(([page, label]) => html`
         <button type="button" aria-pressed=${this.currentPage === page}
-          @click=${() => { this.currentPage = page; }}>${label}</button>`)}</nav>
+          @click=${() => { this.currentPage = page; }}>${this.t(label)}</button>`)}</nav>
       ${this.currentPage === 'card' ? this.renderMain() : ''}
       ${this.currentPage === 'forecast' ? this.renderForecast() : ''}
       ${this.currentPage === 'chart' ? this.renderChart() : ''}

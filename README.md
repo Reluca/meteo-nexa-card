@@ -56,6 +56,7 @@ HACS adds the resource automatically. Manually: copy `meteo-nexa-card.js` from t
 (type JavaScript module).
 
 > Until the first public release the repository may be private; then use the manual way.
+> With a manual resource, raise the version suffix after every update (`...meteo-nexa-card.js?v=3`), otherwise the browser keeps showing the old file.
 
 ### Minimal configuration
 

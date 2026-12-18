@@ -419,3 +419,18 @@ test.describe('robustness', () => {
     await expect.poll(() => page.evaluate(() => harness.subscriptions.filter(item => item.active).length)).toBe(0);
   });
 });
+
+test.describe('layout sizing', () => {
+  test('card asks for automatic grid height and reports a card size that matches its height', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForFunction(() => window.ready);
+    await page.evaluate(() => window.mount());
+    const result = await page.evaluate(() => {
+      const card = document.querySelector('meteo-nexa-card');
+      return { grid: card.getGridOptions(), size: card.getCardSize(), height: card.getBoundingClientRect().height };
+    });
+    expect(result.grid.rows).toBe('auto');
+    expect(result.size * 50).toBeGreaterThanOrEqual(result.height);
+    expect(result.size * 50).toBeLessThan(result.height + 100);
+  });
+});

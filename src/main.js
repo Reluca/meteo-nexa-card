@@ -494,12 +494,23 @@ text(id, params = {}) {
   return this.ll(id).replace(/\{(\w+)\}/g, (_match, key) => params[key] ?? '');
 }
 
+  // Masonry layouts size the card with this value (units of 50 px). Use the real height when
+  // the card is rendered, otherwise estimate it from the visible parts.
   getCardSize() {
-    return this.compact ? 3 : 4;
+    const measured = this.getBoundingClientRect?.().height || 0;
+    if (measured > 0) return Math.max(3, Math.ceil(measured / 50));
+    const config = this.config || {};
+    const chart = Number(this.ef?.chart_height) || 180;
+    let size = 1 + Math.ceil(chart / 50) + 2;
+    if (config.show_main !== false) size += this.compact ? 2 : 2;
+    if (config.show_attributes !== false) size += this.compact ? 1 : 2;
+    return size;
   }
 
+  // Sections layouts: the height follows the content, a fixed row count made the card overflow
+  // and overlap the cards below it.
   getGridOptions() {
-    return { columns: 12, min_columns: 4, rows: 4, min_rows: 3 };
+    return { columns: 12, min_columns: 4, rows: 'auto' };
   }
 
   getUnit(unit) {
