@@ -10,7 +10,8 @@
 - Tap, hold and double tap actions.
 - Editor: new pages "Chart", "Hints and warnings", "Actions".
 - Fixes: server time zone for weekday names and hours; compass names for WNW and NNW; dense 24 to 48 hour charts.
-- Tests: 19 unit tests and 59 browser tests; screenshot tooling against a local Home Assistant.
+- All new texts translated into every supported language (machine translation, feedback welcome); version banner in the browser console.
+- Tests: 21 unit tests and 59 browser tests; screenshot tooling against a local Home Assistant.
 - Documentation: options, modes, audit, third-party licences, release checklist.
 
 ## 0.1.0 (unreleased)

@@ -1,5 +1,6 @@
 import animatedIcons from 'virtual:weather-icons';
 import locale from './locale.js';
+import CARD_VERSION from 'virtual:card-version';
 import {
   weatherIcons,
   weatherIconsDay,
@@ -1351,6 +1352,8 @@ renderLastUpdated() {
 }
 
 customElements.define('meteo-nexa-card', MeteoNexaCard);
+
+console.info(`%c MeteoNexa Card %c ${CARD_VERSION} `, 'color:#101827;background:#00dcc8;font-weight:bold', 'color:#00dcc8;background:#101827');
 
 window.customCards = window.customCards || [];
 window.customCards.push({

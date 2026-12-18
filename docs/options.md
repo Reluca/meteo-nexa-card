@@ -55,5 +55,6 @@ the descriptions.
 ## Behaviour worth knowing
 
 - Explicit options always win over the defaults of compact mode (for example `show_wind_forecast: true`).
-- Translations of the new texts exist in English and German; other languages fall back to English.
+- The new texts are translated into all 23 supported languages. The translations are machine-made and not reviewed by native speakers; corrections are welcome as issues.
+- The browser console shows `MeteoNexa Card <version>` when the card file is loaded (check the version in use).
 - If the Home Assistant profile uses the server time zone, the card uses it for weekday names and hours.

@@ -7,6 +7,15 @@ export default {
   output: { file: 'dist/meteo-nexa-card.js', format: 'es', sourcemap: false },
   plugins: [
     {
+      name: 'card-version',
+      resolveId(id) { if (id === 'virtual:card-version') return '\0card-version'; },
+      async load(id) {
+        if (id !== '\0card-version') return;
+        const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+        return `export default ${JSON.stringify(pkg.version)};`;
+      },
+    },
+    {
       name: 'embedded-weather-icons',
       resolveId(id) { if (id === 'virtual:weather-icons') return '\0weather-icons'; },
       async load(id) {
