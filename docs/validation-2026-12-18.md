@@ -69,7 +69,7 @@ checks are done.
 
 ## Update for 1.0.0 (automated)
 
-- `npm test`: lint and build clean, 19 unit tests and 126 browser tests pass (20 inherited, 39 for the new features).
+- `npm test`: lint and build clean, 26 unit tests and 128 browser tests pass (20 inherited, the rest for the new features and a matrix of 67 settings).
 - Real Home Assistant frontend (Docker test instance, version 2026.11.3, own dashboard, template weather entity with
   49 hourly and 7 daily entries, fictional warning entity): 10 screenshots (daily, style 2, hourly, comfort dark,
   warnings, 48 hours, auto/compact on a phone width, light and dark) with 0 console errors and 0 page errors.

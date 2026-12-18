@@ -29,7 +29,7 @@ Please do not post personal data (addresses, tokens) in issues.
 - **Modes**: `detailed`, `compact` or `auto` by card width ([details](docs/modes.md)); responsive sizes.
 - **Interactive chart**: crosshair and tooltip with temperature, rain, wind, gusts, humidity and condition, "now" line,
   optional night shading.
-- **Daily/hourly toggle** at runtime and optional automatic rotation; limits by `hours` / `days`.
+- **Daily/hourly toggle** (chips next to the hints) at runtime and optional automatic rotation; limits by `hours` / `days`.
 - **More chart options**: comfort colours, dashed lines, high/low range fill, probability line, wind lines.
 - **Wind**: compass names, gusts, Beaufort colouring, all speed units (km/h, m/s, mph, Bft).
 - **Hints**: "Rain starts around 18:00", temperature drop, strong gusts, sunset (computed from the hourly forecast).
@@ -95,7 +95,7 @@ The card type and element names changed, so both cards can run side by side:
 ## Build and test
 
 Node.js 22.13+ required: `npm ci`, `npx playwright install chromium`, `npm test`
-(lint, build, unit tests, browser tests). Output: `dist/meteo-nexa-card.js`.
+(lint, build, unit tests, browser tests). The settings are checked one by one in `tests/options-matrix.spec.js`; the manual checklist is in [docs/test-checklist.md](docs/test-checklist.md). Output: `dist/meteo-nexa-card.js`.
 More: [compatibility notes](docs/compatibility.md), [validation report](docs/validation-2026-12-18.md),
 [third-party licences](THIRD_PARTY_LICENSES.md), [release checklist](docs/release-checklist.md).
 
