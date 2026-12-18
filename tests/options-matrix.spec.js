@@ -28,6 +28,7 @@ const CASES = [
   ['show_wind_gust_speed true', { show_wind_gust_speed: true }, { text: ['33'] }],
   ['show_wind_gust_speed true without data shows a dash', { show_wind_gust_speed: true }, { attrs: { wind_gust_speed: undefined }, text: ['—'] }],
   ['UV index is shown when the entity provides it', {}, { text: ['UV: 5'] }],
+  ['show_uv false hides the UV index', { show_uv: false }, { noText: ['UV: 5'] }],
   ['show_last_changed true', { show_last_changed: true }, { has: ['.updated'] }],
   ['show_time true shows the clock', { show_time: true }, { has: ['.current-time #digital-clock'] }],
   ['show_time with show_day and show_date', { show_time: true, show_day: true, show_date: true }, { has: ['.date-text.day', '.date-text.date'] }],

@@ -1198,9 +1198,9 @@ return html`
           ` : ''}
         </div>
       ` : ''}
-      ${((showSun && sun !== undefined) || (!compact && typeof uv_index !== 'undefined' && uv_index !== undefined)) ? html`
+      ${((showSun && sun !== undefined) || (!compact && typeof uv_index !== 'undefined' && uv_index !== undefined && config.show_uv !== false)) ? html`
         <div>
-          ${!compact && typeof uv_index !== 'undefined' && uv_index !== undefined ? html`
+          ${!compact && typeof uv_index !== 'undefined' && uv_index !== undefined && config.show_uv !== false ? html`
             <div>
               <ha-icon icon="hass:white-balance-sunny"></ha-icon> UV: ${Math.round(uv_index * 10) / 10}
             </div>

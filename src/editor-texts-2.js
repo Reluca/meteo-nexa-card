@@ -30,6 +30,7 @@ export default {
     'Стиль графика', 'Страницы настроек', 'Основное', 'Прогноз', 'График',
     'Подсказки и предупреждения', 'Действия', 'Единицы', 'Альтернативные сущности', 'Единица давления',
     'Единица скорости ветра', 'По умолчанию из сущности погоды',
+    'Показывать УФ-индекс',
   ],
   sv: [
     'Visa huvuddel', 'Visa temperatur', 'Visa aktuellt väder', 'Visa attribut', 'Visa luftfuktighet',
@@ -61,6 +62,7 @@ export default {
     'Diagramstil', 'Inställningssidor', 'Huvud', 'Prognos', 'Diagram',
     'Tips och varningar', 'Åtgärder', 'Enheter', 'Alternativa entiteter', 'Tryckenhet',
     'Enhet för vindhastighet', 'Väderentitetens standard',
+    'Visa UV-index',
   ],
   fr: [
     'Afficher la section principale', 'Afficher la température', 'Afficher la condition actuelle', 'Afficher les attributs', 'Afficher l\'humidité',
@@ -92,6 +94,7 @@ export default {
     'Style du graphique', 'Pages de réglages', 'Principal', 'Prévisions', 'Graphique',
     'Conseils et alertes', 'Actions', 'Unités', 'Entités alternatives', 'Unité de pression',
     'Unité de vitesse du vent', 'Par défaut de l\'entité météo',
+    'Afficher l\'indice UV',
   ],
   pl: [
     'Pokaż sekcję główną', 'Pokaż temperaturę', 'Pokaż aktualne warunki', 'Pokaż atrybuty', 'Pokaż wilgotność',
@@ -123,6 +126,7 @@ export default {
     'Styl wykresu', 'Strony ustawień', 'Główne', 'Prognoza', 'Wykres',
     'Wskazówki i ostrzeżenia', 'Akcje', 'Jednostki', 'Encje alternatywne', 'Jednostka ciśnienia',
     'Jednostka prędkości wiatru', 'Domyślna z encji pogody',
+    'Pokaż indeks UV',
   ],
   nb: [
     'Vis hoveddel', 'Vis temperatur', 'Vis gjeldende vær', 'Vis attributter', 'Vis luftfuktighet',
@@ -154,6 +158,7 @@ export default {
     'Diagramstil', 'Innstillingssider', 'Hoved', 'Varsel', 'Diagram',
     'Tips og varsler', 'Handlinger', 'Enheter', 'Alternative enheter', 'Trykkenhet',
     'Enhet for vindhastighet', 'Standard fra værenheten',
+    'Vis UV-indeks',
   ],
   da: [
     'Vis hovedafsnit', 'Vis temperatur', 'Vis aktuelt vejr', 'Vis attributter', 'Vis luftfugtighed',
@@ -185,6 +190,7 @@ export default {
     'Diagramstil', 'Indstillingssider', 'Hoved', 'Prognose', 'Diagram',
     'Tips og varsler', 'Handlinger', 'Enheder', 'Alternative enheder', 'Trykenhed',
     'Enhed for vindhastighed', 'Standard fra vejrenheden',
+    'Vis UV-indeks',
   ],
   it: [
     'Mostra sezione principale', 'Mostra temperatura', 'Mostra condizione attuale', 'Mostra attributi', 'Mostra umidità',
@@ -216,5 +222,6 @@ export default {
     'Stile del grafico', 'Pagine delle impostazioni', 'Principale', 'Previsioni', 'Grafico',
     'Suggerimenti e allerte', 'Azioni', 'Unità', 'Entità alternative', 'Unità di pressione',
     'Unità della velocità del vento', 'Predefinito dell\'entità meteo',
+    'Mostra indice UV',
   ],
 };

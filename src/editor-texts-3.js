@@ -30,6 +30,7 @@ export default {
     'Estilo do gráfico', 'Páginas de definições', 'Principal', 'Previsão', 'Gráfico',
     'Dicas e avisos', 'Ações', 'Unidades', 'Entidades alternativas', 'Unidade de pressão',
     'Unidade da velocidade do vento', 'Predefinição da entidade do tempo',
+    'Mostrar índice UV',
   ],
   el: [
     'Εμφάνιση κύριας ενότητας', 'Εμφάνιση θερμοκρασίας', 'Εμφάνιση τρέχουσας κατάστασης', 'Εμφάνιση χαρακτηριστικών', 'Εμφάνιση υγρασίας',
@@ -61,6 +62,7 @@ export default {
     'Στυλ διαγράμματος', 'Σελίδες ρυθμίσεων', 'Κύρια', 'Πρόγνωση', 'Διάγραμμα',
     'Υποδείξεις και προειδοποιήσεις', 'Ενέργειες', 'Μονάδες', 'Εναλλακτικές οντότητες', 'Μονάδα πίεσης',
     'Μονάδα ταχύτητας ανέμου', 'Προεπιλογή οντότητας καιρού',
+    'Εμφάνιση δείκτη UV',
   ],
   bg: [
     'Показване на основната секция', 'Показване на температурата', 'Показване на текущото състояние', 'Показване на атрибутите', 'Показване на влажността',
@@ -92,6 +94,7 @@ export default {
     'Стил на диаграмата', 'Страници с настройки', 'Основни', 'Прогноза', 'Диаграма',
     'Съвети и предупреждения', 'Действия', 'Единици', 'Алтернативни обекти', 'Единица за налягане',
     'Единица за скорост на вятъра', 'По подразбиране от обекта за времето',
+    'Показване на UV индекса',
   ],
   lt: [
     'Rodyti pagrindinę dalį', 'Rodyti temperatūrą', 'Rodyti dabartinę būseną', 'Rodyti atributus', 'Rodyti drėgmę',
@@ -123,6 +126,7 @@ export default {
     'Diagramos stilius', 'Nustatymų puslapiai', 'Pagrindinis', 'Prognozė', 'Diagrama',
     'Patarimai ir perspėjimai', 'Veiksmai', 'Vienetai', 'Alternatyvūs objektai', 'Slėgio vienetas',
     'Vėjo greičio vienetas', 'Orų objekto numatytasis',
+    'Rodyti UV indeksą',
   ],
   ca: [
     'Mostra la secció principal', 'Mostra la temperatura', 'Mostra la condició actual', 'Mostra els atributs', 'Mostra la humitat',
@@ -154,6 +158,7 @@ export default {
     'Estil del gràfic', 'Pàgines de configuració', 'Principal', 'Previsió', 'Gràfic',
     'Consells i avisos', 'Accions', 'Unitats', 'Entitats alternatives', 'Unitat de pressió',
     'Unitat de velocitat del vent', 'Per defecte de l\'entitat del temps',
+    'Mostra l\'índex UV',
   ],
   ro: [
     'Afișează secțiunea principală', 'Afișează temperatura', 'Afișează starea curentă', 'Afișează atributele', 'Afișează umiditatea',
@@ -185,6 +190,7 @@ export default {
     'Stilul graficului', 'Pagini de setări', 'Principal', 'Prognoză', 'Grafic',
     'Sugestii și avertizări', 'Acțiuni', 'Unități', 'Entități alternative', 'Unitate de presiune',
     'Unitate de viteză a vântului', 'Implicit din entitatea de vreme',
+    'Afișează indicele UV',
   ],
   uk: [
     'Показувати основний розділ', 'Показувати температуру', 'Показувати поточну погоду', 'Показувати атрибути', 'Показувати вологість',
@@ -216,6 +222,7 @@ export default {
     'Стиль графіка', 'Сторінки налаштувань', 'Основне', 'Прогноз', 'Графік',
     'Підказки та попередження', 'Дії', 'Одиниці', 'Альтернативні сутності', 'Одиниця тиску',
     'Одиниця швидкості вітру', 'За замовчуванням із сутності погоди',
+    'Показувати УФ-індекс',
   ],
   ko: [
     '기본 섹션 표시', '온도 표시', '현재 상태 표시', '속성 표시', '습도 표시',
@@ -247,5 +254,6 @@ export default {
     '차트 스타일', '설정 페이지', '기본', '예보', '차트',
     '안내 및 경보', '동작', '단위', '대체 엔티티', '기압 단위',
     '풍속 단위', '날씨 엔티티 기본값',
+    'UV 지수 표시',
   ],
 };

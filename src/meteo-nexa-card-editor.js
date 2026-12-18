@@ -10,6 +10,7 @@ const MAIN_SWITCHES = [
   ['show_humidity', 'Show humidity', true],
   ['show_pressure', 'Show pressure', true],
   ['show_sun', 'Show sun', true],
+  ['show_uv', 'Show UV index', true],
   ['show_wind_direction', 'Show wind direction', true],
   ['show_wind_speed', 'Show wind speed', true],
   ['show_feels_like', 'Show feels like temperature', false],

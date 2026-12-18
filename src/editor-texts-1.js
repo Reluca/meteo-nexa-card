@@ -30,6 +30,7 @@ export default {
     'Diagrammstil', 'Einstellungsseiten', 'Hauptbereich', 'Vorhersage', 'Diagramm',
     'Hinweise und Warnungen', 'Aktionen', 'Einheiten', 'Alternative Entities', 'Druckeinheit',
     'Einheit der Windgeschwindigkeit', 'Standard der Wetter-Entity',
+    'UV-Index anzeigen',
   ],
   cs: [
     'Zobrazit hlavní část', 'Zobrazit teplotu', 'Zobrazit aktuální stav', 'Zobrazit atributy', 'Zobrazit vlhkost',
@@ -61,6 +62,7 @@ export default {
     'Styl grafu', 'Stránky nastavení', 'Hlavní', 'Předpověď', 'Graf',
     'Upozornění a výstrahy', 'Akce', 'Jednotky', 'Alternativní entity', 'Jednotka tlaku',
     'Jednotka rychlosti větru', 'Výchozí z entity počasí',
+    'Zobrazit UV index',
   ],
   sk: [
     'Zobraziť hlavnú časť', 'Zobraziť teplotu', 'Zobraziť aktuálny stav', 'Zobraziť atribúty', 'Zobraziť vlhkosť',
@@ -92,6 +94,7 @@ export default {
     'Štýl grafu', 'Stránky nastavení', 'Hlavné', 'Predpoveď', 'Graf',
     'Upozornenia a výstrahy', 'Akcie', 'Jednotky', 'Alternatívne entity', 'Jednotka tlaku',
     'Jednotka rýchlosti vetra', 'Predvolené z entity počasia',
+    'Zobraziť UV index',
   ],
   nl: [
     'Hoofdgedeelte tonen', 'Temperatuur tonen', 'Huidige weersituatie tonen', 'Attributen tonen', 'Luchtvochtigheid tonen',
@@ -123,6 +126,7 @@ export default {
     'Grafiekstijl', 'Instellingenpagina\'s', 'Hoofd', 'Voorspelling', 'Grafiek',
     'Tips en waarschuwingen', 'Acties', 'Eenheden', 'Alternatieve entiteiten', 'Drukeenheid',
     'Eenheid windsnelheid', 'Standaard van weerentiteit',
+    'UV-index tonen',
   ],
   es: [
     'Mostrar sección principal', 'Mostrar temperatura', 'Mostrar condición actual', 'Mostrar atributos', 'Mostrar humedad',
@@ -154,6 +158,7 @@ export default {
     'Estilo del gráfico', 'Páginas de ajustes', 'Principal', 'Pronóstico', 'Gráfico',
     'Avisos y alertas', 'Acciones', 'Unidades', 'Entidades alternativas', 'Unidad de presión',
     'Unidad de velocidad del viento', 'Predeterminado de la entidad del tiempo',
+    'Mostrar índice UV',
   ],
   fi: [
     'Näytä pääosio', 'Näytä lämpötila', 'Näytä nykyinen sää', 'Näytä attribuutit', 'Näytä kosteus',
@@ -185,6 +190,7 @@ export default {
     'Kaavion tyyli', 'Asetussivut', 'Pääosio', 'Ennuste', 'Kaavio',
     'Vihjeet ja varoitukset', 'Toiminnot', 'Yksiköt', 'Vaihtoehtoiset entiteetit', 'Paineen yksikkö',
     'Tuulen nopeuden yksikkö', 'Sääentiteetin oletus',
+    'Näytä UV-indeksi',
   ],
   hu: [
     'Fő szakasz megjelenítése', 'Hőmérséklet megjelenítése', 'Aktuális állapot megjelenítése', 'Attribútumok megjelenítése', 'Páratartalom megjelenítése',
@@ -216,5 +222,6 @@ export default {
     'Diagramstílus', 'Beállítási oldalak', 'Fő', 'Előrejelzés', 'Diagram',
     'Tippek és figyelmeztetések', 'Műveletek', 'Mértékegységek', 'Alternatív entitások', 'Nyomás mértékegysége',
     'Szélsebesség mértékegysége', 'Az időjárás-entitás alapértelmezése',
+    'UV-index megjelenítése',
   ],
 };

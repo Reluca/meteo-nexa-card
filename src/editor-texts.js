@@ -35,7 +35,7 @@ export const EN = [
   'Compact', 'Automatic (by card width)', 'Forecast type', 'Daily', 'Hourly',
   'Chart style', 'Settings pages', 'Main', 'Forecast', 'Chart',
   'Hints and warnings', 'Actions', 'Units', 'Alternate entities', 'Pressure unit',
-  'Wind speed unit', 'Weather entity default',
+  'Wind speed unit', 'Weather entity default', 'Show UV index',
 ];
 
 const TRANSLATIONS = { ...group1, ...group2, ...group3 };

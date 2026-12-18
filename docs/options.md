@@ -15,6 +15,7 @@ option can be set. Options of the original card are unchanged.
 | `hint_options` | object | none | yes | `temperature_drop` (default 4 °, within 3 h), `gust_kmh` (default 50), `rain_lookahead_hours` (default 12). |
 | `warning_entities` | list of entity ids | none | yes | Entities that provide warnings (for example DWD). Shown as banners. |
 | `warnings_max` | number | `3` | yes | Maximum number of banners (compact: 1 plus a counter). |
+| `show_uv` | boolean | `true` | yes | Show the UV index (only if the weather entity or the `uv` sensor provides it; hidden in compact mode). |
 | `show_sun_elevation` | boolean | `false` | yes | Show the sun elevation in the sun row. |
 | `tap_action`, `hold_action`, `double_tap_action` | action object | tap: `more-info` | yes | Actions of the main block. `action`: `more-info`, `navigate`, `url`, `toggle`, `perform-action` (`call-service` also accepted), `none`. |
 
