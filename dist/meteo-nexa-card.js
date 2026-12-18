@@ -254,14 +254,20 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
   .toolbar { display: flex; gap: 6px; align-items: stretch; }
   .chip {
     display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; min-height: 30px; box-sizing: border-box;
-    font: inherit; font-size: 13px; border-radius: 999px; cursor: pointer; color: var(--primary-text-color);
-    background: var(--secondary-background-color, rgba(128, 128, 128, 0.14));
+    font: inherit; font-size: 13px; border-radius: 999px; cursor: pointer;
+    /* inactive: greyed out */
+    color: var(--disabled-text-color, var(--secondary-text-color));
+    background: transparent;
     border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.3));
   }
-  .chip ha-icon { --mdc-icon-size: 18px; color: var(--mn-accent, #00dcc8); }
-  .chip:hover { border-color: var(--mn-accent, #00dcc8); }
-  .chip[aria-pressed='true'] { background: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); color: #0b1220; font-weight: 600; }
-  .chip[aria-pressed='true'] ha-icon { color: #0b1220; }
+  .chip ha-icon { --mdc-icon-size: 18px; color: inherit; }
+  .chip:hover { color: var(--primary-text-color); }
+  /* active: same look as the hint chips */
+  .chip[aria-pressed='true'] {
+    color: var(--primary-text-color); font-weight: 600; cursor: default;
+    background: var(--secondary-background-color, rgba(128, 128, 128, 0.14));
+  }
+  .chip[aria-pressed='true'] ha-icon { color: var(--mn-accent, #00dcc8); }
   .chip:focus-visible { outline: 2px solid var(--mn-accent, #00dcc8); outline-offset: 2px; }
 
   .forecast-status { color: var(--secondary-text-color); padding: 8px 0; }
