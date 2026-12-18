@@ -264,7 +264,7 @@ function vt(t){return t+.5|0}customElements.define("meteo-nexa-card-editor",wt);
   .chip:hover { color: var(--primary-text-color); }
   /* active: same look as the hint chips */
   .chip[aria-pressed='true'] {
-    color: var(--primary-text-color); font-weight: 600; cursor: default;
+    color: var(--primary-text-color); cursor: default;
     background: var(--secondary-background-color, rgba(128, 128, 128, 0.14));
   }
   .chip[aria-pressed='true'] ha-icon { color: var(--mn-accent, #00dcc8); }
