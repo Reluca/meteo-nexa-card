@@ -32,9 +32,9 @@
   window.clearInterval = id => { intervals.delete(id); originalClearInterval(id); };
 
   await import('/dist/meteo-nexa-card.js');
-  window.makeForecasts = (type = 'hourly') => Array.from({ length: 12 }, (_, index) => ({
+  window.makeForecasts = (type = 'hourly', entity = 'weather.home') => Array.from({ length: 12 }, (_, index) => ({
     datetime: new Date(Date.now() + index * (type === 'daily' ? 86400000 : 3600000)).toISOString(),
-    temperature: 18 + index / 2, templow: 10 + index / 3,
+    temperature: 18 + index / 2 + (entity === 'weather.other' ? 2 : 0), templow: 10 + index / 3,
     precipitation: index % 3 === 0 ? 1.2 : 0, precipitation_probability: index * 7,
     condition: index % 2 ? 'partlycloudy' : 'sunny', wind_speed: 12 + index, wind_bearing: 220,
   }));
@@ -49,6 +49,7 @@
         wind_speed: 12, wind_speed_unit: 'km/h', wind_bearing: 220, supported_features: 3,
       } },
       'weather.other': { state: 'cloudy', last_changed: new Date().toISOString(), attributes: {
+        friendly_name: 'Other',
         temperature: 12, temperature_unit: '°C', pressure_unit: 'hPa', pressure: 1000,
         wind_speed_unit: 'km/h', supported_features: 3,
       } },
@@ -56,6 +57,9 @@
         next_rising: new Date(new Date().setHours(6, 0, 0)).toISOString(),
         next_setting: new Date(new Date().setHours(18, 0, 0)).toISOString(),
       } },
+      'air_quality.home': { state: '37', attributes: { friendly_name: 'Air', particulate_matter_2_5: 13.5, particulate_matter_10: 14.9, ozone: 60 } },
+      'sensor.pollen_birch': { state: '12', attributes: { friendly_name: 'Birch', unit_of_measurement: 'grains/m³' } },
+      'sensor.moon': { state: 'full_moon', attributes: {} },
       'sensor.temperature': { state: '19.7', attributes: { unit_of_measurement: '°C' } },
     },
   });
@@ -69,7 +73,7 @@
         const unsubscribe = () => { subscription.active = false; subscription.unsubscribed++; };
         if (harness.reject) return Promise.reject(new Error('Provider unavailable'));
         if (harness.deferred) return new Promise(resolve => { subscription.resolve = () => resolve(unsubscribe); });
-        queueMicrotask(() => callback({ forecast: makeForecasts(message.forecast_type) }));
+        queueMicrotask(() => callback({ forecast: makeForecasts(message.forecast_type, message.entity_id) }));
         return Promise.resolve(unsubscribe);
       },
     };

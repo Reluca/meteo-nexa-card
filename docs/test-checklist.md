@@ -132,3 +132,55 @@ Vor jedem Test: Ressource auf neue `?v=`-Zahl, Strg+F5.
 | ☐ | Alternativer Sensor existiert nicht | Wert fehlt (Zeile ausgeblendet oder „—“), kein Absturz; er fällt **nicht** auf das Entity zurück |
 | ☐ | Wegnavigieren und zurück, Tab-Wechsel | Karte, Prognose und Uhr kommen zurück |
 | ☐ | Browser-Konsole (F12) | Keine Fehler mit „meteo-nexa“; Zeile „MeteoNexa Card 1.0.0“ |
+
+## 9. Große Ansicht (T-186)
+| ☐ | Prüfung | Erwartung |
+|---|---|---|
+| ☐ | Karte ohne `expanded:` | Kein Symbol oben rechts, Verhalten wie bisher |
+| ☐ | `expanded: {}` ergänzen | Symbol (Pfeile) oben rechts, Uhr und Warnbanner werden nicht überdeckt |
+| ☐ | Symbol anklicken | Große Ansicht öffnet sich mittig, Hintergrund abgedunkelt, Titel = Name der Entity |
+| ☐ | `expanded.forecast: {type: hourly, hours: 48}` | Große Ansicht zeigt 48 h stündlich, kleine Karte bleibt unverändert |
+| ☐ | In `expanded` z. B. `show_wind_in_chart: true`, `show_hints: true` | Nur in der großen Ansicht sichtbar |
+| ☐ | `expanded.inherit: false` | Große Ansicht startet mit Standardwerten (Optionen der kleinen Karte wirken dort nicht) |
+| ☐ | Schließen per Symbol, ESC, Klick neben den Dialog | Dialog verschwindet, Fokus zurück auf das Symbol |
+| ☐ | `trigger: [icon, double_tap]`, Doppelklick auf Diagramm | Öffnet; Doppelklick auf Hauptbereich öffnet **nicht** (dort gilt die Tap-Aktion) |
+| ☐ | `tap_action: {action: expand}` | Tippen auf den Hauptbereich öffnet die große Ansicht |
+| ☐ | In der großen Ansicht auf Hauptbereich tippen | Große Ansicht schließt, More-Info der Entity öffnet sich |
+| ☐ | Handy (schmal) | Große Ansicht füllt den Bildschirm, Diagramm per Tippen bedienbar |
+| ☐ | Dark Mode / anderes Theme | Dialog nutzt Hintergrund- und Textfarbe des Themes |
+| ☐ | Editor: Schalter „Kleine Karte / Große Ansicht“ | Unter „Große Ansicht“ alle Seiten bearbeitbar; Änderungen landen im YAML unter `expanded:`, die kleine Karte bleibt unverändert |
+| ☐ | Editor in anderer Sprache (z. B. HA auf Deutsch) | Neue Texte übersetzt |
+
+## 10. Mondphase, Luftqualität, Vergleichsquelle (T-188, T-189, T-190)
+| ☐ | Prüfung | Erwartung |
+|---|---|---|
+| ☐ | `show_moon: true` | In der Sonnenspalte: Mondsymbol, Name der Phase und Beleuchtung in %; plausibel zum echten Mond (Vergleich mit Kalender) |
+| ☐ | `show_moon_events: true` | Zwei Zeilen mit Datum: nächster Vollmond und Neumond (Vollmond-/Neumond-Symbol) |
+| ☐ | `moon: sensor.moon` (Moon-Integration) | Phase des Sensors statt der berechneten, ohne Prozentangabe |
+| ☐ | Kompakter Modus | Mondphase ausgeblendet |
+| ☐ | `air_quality: sensor.air_quality_eu_aqi` | Chip „Luftqualität 37 Ausreichend“ mit farbigem Punkt (Stufe zum Wert passend) |
+| ☐ | `aqi_scale: us` mit `sensor.air_quality_us_aqi` | Stufe nach US-Skala |
+| ☐ | `show_air_quality_details: true`, `pm25`, `pm10`, `ozone`, `no2`, `so2`, `pollen: [...]` | Werte mit Einheit neben dem Chip, Pollen mit Namen; fehlende Werte als „—“ |
+| ☐ | Chip antippen | More-Info des Sensors öffnet sich |
+| ☐ | Sensor auf `unavailable` | Chip zeigt „—“, kein Fehler |
+| ☐ | Große Ansicht (`expanded: {}`) mit Mond und Luftqualität | Mond-Ereignisse und Luftqualitäts-Details sind dort ohne Zusatzoption sichtbar |
+| ☐ | `forecast.compare_entity: weather.<zweite Quelle>` | Gestrichelte Linien in Lila, Legende mit Name der Quelle, Tooltip mit „Unterschied“ |
+| ☐ | Zwischen täglich und stündlich umschalten | Vergleichslinie folgt (auch in der großen Ansicht) |
+| ☐ | Zweite Quelle ohne Vorhersage des Typs oder nicht verfügbar | Hinweis „Vergleichsquelle nicht verfügbar“, Hauptkarte unverändert |
+| ☐ | Editor: Seite „Luftqualität“, Mond-Schalter, Vergleichs-Entity im Reiter Prognose | Alle Felder vorhanden, Texte in HA-Sprache, Änderungen im YAML |
+
+## 11. Hinweis, Tabelle, Zoom, Messwert gegen Vorhersage (T-192 bis T-194)
+| ☐ | Prüfung | Erwartung |
+|---|---|---|
+| ☐ | `forecast.days: 14` bei einer Quelle mit 7 Tagen | Unter dem Diagramm: „Die Quelle liefert nur 7 Tage“; bei `days: 5` kein Hinweis |
+| ☐ | Stündlich mit `hours: 72` bei kürzerer Quelle | Hinweis mit der Zahl gelieferter Stunden |
+| ☐ | Große Ansicht öffnen | Zoom-Schaltflächen über dem Diagramm und Tabelle darunter |
+| ☐ | Tabelle | Zeilen = sichtbare Einträge, Spalten nur mit Daten, Einheiten in der Kopfzeile, Kopfzeile und erste Spalte bleiben beim Scrollen stehen |
+| ☐ | Vergrößern, Verkleinern, Früher, Später, Alles anzeigen | Diagramm, Symbole, Windzeile und Tabelle zeigen denselben Ausschnitt; nicht kleiner als 3 Einträge; Pfeile an den Grenzen deaktiviert |
+| ☐ | Zwischen täglich und stündlich umschalten | Zoom wird zurückgesetzt |
+| ☐ | `expanded.forecast: {show_table: false, zoom: false}` | Tabelle und Zoom in der großen Ansicht aus |
+| ☐ | `measured_temperature: sensor.<Außentemperatur>` | Chip „Gemessen 14,2° Vorhersage 13,0° +1,2°“ passend zu den echten Werten |
+| ☐ | Chip antippen | More-Info des Sensors öffnet sich |
+| ☐ | Sensor nicht verfügbar | Chip verschwindet, kein Fehler |
+| ☐ | Editor (Reiter Prognose) | Felder „Vorhersagetabelle anzeigen“, „Zoom-Schaltflächen anzeigen“, Sensor für gemessene Temperatur; unter „Große Ansicht“ stehen Tabelle und Zoom als an |
+

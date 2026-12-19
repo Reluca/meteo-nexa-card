@@ -24,17 +24,44 @@ The card is young and I am happy to take feedback in the short term: bugs, ideas
 simply "works for me with provider X". Please open an [issue](https://github.com/Reluca/meteo-nexa-card/issues).
 Please do not post personal data (addresses, tokens) in issues.
 
-## What is new compared with weather-chart-card
+## New in 1.1.0
+
+<p align="center"><img src="images/screenshots/large-view-light.png" alt="Large view" width="560"></p>
+
+| | |
+|---|---|
+| 🔍 **Large view** | Expand icon opens a large dialog with **its own, fully independent settings** ([details](docs/large-view.md)). |
+| 🌙 **Moon phase** | Phase, illumination, next full and new moon, calculated in the card, no integration needed. |
+| 🍃 **Air quality and pollen** | Chip with level and colour (EAQI or US AQI), details for fine dust, gases and pollen. |
+| 📈 **Comparison line** | Temperature of a second weather source as dashed line, with the difference in the tooltip. |
+| 📋 **Forecast table and zoom** | Table of all values below the chart and zoom buttons (on by default in the large view). |
+| 🌡️ **Measured against forecast** | Your own outdoor sensor against the forecast for now, with the deviation. |
+| ℹ️ **Note on short forecasts** | A line under the chart when the source delivers fewer days or hours than configured. |
+| 📖 **Data source guide** | Step-by-step instructions and ready-to-use YAML for extra weather sensors, air quality and pollen (Open-Meteo, free, no API key): [docs/data-sources.md](docs/data-sources.md) and [`examples/`](examples/). |
+
+| Moon, air quality, comparison | Dark, zoomed large view | Note on short forecasts |
+|---|---|---|
+| <img src="images/screenshots/moon-air-light.png" width="260"> | <img src="images/screenshots/large-view-zoom-dark.png" width="300"> | <img src="images/screenshots/limit-note-light.png" width="300"> |
+
+Full list: [changelog](CHANGELOG.md).
+
+## What was new in 1.0.0 compared with weather-chart-card
 
 - **Modes**: `detailed`, `compact` or `auto` by card width ([details](docs/modes.md)); responsive sizes.
 - **Interactive chart**: crosshair and tooltip with temperature, rain, wind, gusts, humidity and condition, "now" line,
   optional night shading.
-- **Daily/hourly toggle** (chips next to the hints) at runtime and optional automatic rotation; limits by `hours` / `days`.
+- **Daily/hourly toggle** (chips next to the hints) at runtime and optional automatic rotation; limits by `hours` / `days` (the card never shows more than the weather entity delivers, see [large view](docs/large-view.md#how-many-days-or-hours-can-be-shown)).
 - **More chart options**: comfort colours, dashed lines, high/low range fill, probability line, wind lines.
 - **Wind**: compass names, gusts, Beaufort colouring, all speed units (km/h, m/s, mph, Bft).
 - **Hints**: "Rain starts around 18:00", temperature drop, strong gusts, sunset (computed from the hourly forecast).
 - **Warnings**: banners for weather warnings (for example DWD) with level colour and end time.
-- **Actions**: tap, hold and double tap (more-info, navigate, url, toggle, service call).
+- **Moon phase** (calculated, no integration needed), **air quality** chip with fine dust, gases and pollen, and a
+  **comparison line** from a second weather source ([options](docs/options.md), [data sources](docs/data-sources.md)).
+- **Large view extras**: forecast table, zoom buttons, a note when the source delivers fewer days or hours than
+  asked for, and the deviation of your own measured temperature from the forecast.
+- **Actions**: tap, hold and double tap (more-info, navigate, url, toggle, service call, open large view).
+- **Large view**: an expand icon opens a large dialog with its own, fully independent settings (longer period, more
+  series, other layout) without touching the small card ([details](docs/large-view.md)).
 - **Fixes**: server time zone for weekday names and hours, wrong compass names (WNW/NNW), dense 24 to 48 hour charts,
   see the [audit](docs/audit-w4mhi.md) and the [changelog](CHANGELOG.md).
 - All options of the original card still work. The complete list is in [docs/options.md](docs/options.md).
@@ -89,6 +116,12 @@ forecast:
 tap_action:
   action: more-info
 ```
+
+## Data sources and examples
+
+Which weather integration to use, how to get feels like, dew point, gusts, UV index, pressure and humidity as
+sensors, and how to get **air quality and pollen** (Open-Meteo, free, no API key) is described step by step in
+[docs/data-sources.md](docs/data-sources.md). Ready-to-use YAML files are in [`examples/`](examples/).
 
 ## Migrating from weather-chart-card
 

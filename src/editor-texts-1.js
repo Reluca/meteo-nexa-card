@@ -31,6 +31,9 @@ export default {
     'Hinweise und Warnungen', 'Aktionen', 'Einheiten', 'Alternative Entities', 'Druckeinheit',
     'Einheit der Windgeschwindigkeit', 'Standard der Wetter-Entity',
     'UV-Index anzeigen',
+    'Große Ansicht', 'Kleine Karte', 'Erweiterungssymbol anzeigen', 'Mit Doppelklick oder Doppeltippen öffnen', 'Nicht gesetzte Optionen von der kleinen Karte übernehmen', 'Die große Ansicht hat eigene Einstellungen. Leere Felder folgen der kleinen Karte, solange die Übernahme nicht abgeschaltet ist.', 'Große Ansicht öffnen',
+    'Mondphase anzeigen', 'Nächsten Voll- und Neumond anzeigen', 'Sensor für die Mondphase (optional, Moon-Integration)', 'Luftqualität', 'Luftqualitäts-Entity oder AQI-Sensor', 'Feinstaub-PM2,5-Sensor', 'Feinstaub-PM10-Sensor', 'Ozon-Sensor', 'Stickstoffdioxid-Sensor', 'Schwefeldioxid-Sensor', 'Pollen-Sensoren (durch Komma getrennt)', 'AQI-Skala', 'Europäisch (EAQI)', 'US (AQI)', 'Details zur Luftqualität anzeigen', 'Vergleichs-Wetterentity (zweite Quelle)',
+    'Sensor für die gemessene Temperatur (Vergleich mit der Vorhersage)', 'Vorhersagetabelle anzeigen', 'Zoom-Schaltflächen anzeigen',
   ],
   cs: [
     'Zobrazit hlavní část', 'Zobrazit teplotu', 'Zobrazit aktuální stav', 'Zobrazit atributy', 'Zobrazit vlhkost',
@@ -63,6 +66,9 @@ export default {
     'Upozornění a výstrahy', 'Akce', 'Jednotky', 'Alternativní entity', 'Jednotka tlaku',
     'Jednotka rychlosti větru', 'Výchozí z entity počasí',
     'Zobrazit UV index',
+    'Velké zobrazení', 'Malá karta', 'Zobrazit ikonu rozbalení', 'Otevřít dvojitým kliknutím nebo klepnutím', 'Nenastavené volby převzít z malé karty', 'Velké zobrazení má vlastní nastavení. Prázdná pole se řídí malou kartou, pokud není převzetí vypnuto.', 'Otevřít velké zobrazení',
+    'Zobrazit fázi měsíce', 'Zobrazit příští úplněk a nov', 'Senzor fáze měsíce (volitelný, integrace Moon)', 'Kvalita ovzduší', 'Entita kvality ovzduší nebo senzor AQI', 'Senzor jemného prachu PM2,5', 'Senzor jemného prachu PM10', 'Senzor ozonu', 'Senzor oxidu dusičitého', 'Senzor oxidu siřičitého', 'Senzory pylu (oddělené čárkami)', 'Škála AQI', 'Evropská (EAQI)', 'USA (AQI)', 'Zobrazit podrobnosti o kvalitě ovzduší', 'Srovnávací entita počasí (druhý zdroj)',
+    'Senzor naměřené teploty (porovnání s předpovědí)', 'Zobrazit tabulku předpovědi', 'Zobrazit tlačítka zoomu',
   ],
   sk: [
     'Zobraziť hlavnú časť', 'Zobraziť teplotu', 'Zobraziť aktuálny stav', 'Zobraziť atribúty', 'Zobraziť vlhkosť',
@@ -95,6 +101,9 @@ export default {
     'Upozornenia a výstrahy', 'Akcie', 'Jednotky', 'Alternatívne entity', 'Jednotka tlaku',
     'Jednotka rýchlosti vetra', 'Predvolené z entity počasia',
     'Zobraziť UV index',
+    'Veľké zobrazenie', 'Malá karta', 'Zobraziť ikonu rozbalenia', 'Otvoriť dvojitým kliknutím alebo ťuknutím', 'Nenastavené voľby prevziať z malej karty', 'Veľké zobrazenie má vlastné nastavenia. Prázdne polia sa riadia malou kartou, ak nie je preberanie vypnuté.', 'Otvoriť veľké zobrazenie',
+    'Zobraziť fázu mesiaca', 'Zobraziť najbližší spln a nov', 'Senzor fázy mesiaca (voliteľný, integrácia Moon)', 'Kvalita ovzdušia', 'Entita kvality ovzdušia alebo senzor AQI', 'Senzor jemného prachu PM2,5', 'Senzor jemného prachu PM10', 'Senzor ozónu', 'Senzor oxidu dusičitého', 'Senzor oxidu siričitého', 'Senzory peľu (oddelené čiarkami)', 'Škála AQI', 'Európska (EAQI)', 'USA (AQI)', 'Zobraziť podrobnosti o kvalite ovzdušia', 'Porovnávacia entita počasia (druhý zdroj)',
+    'Senzor nameranej teploty (porovnanie s predpoveďou)', 'Zobraziť tabuľku predpovede', 'Zobraziť tlačidlá priblíženia',
   ],
   nl: [
     'Hoofdgedeelte tonen', 'Temperatuur tonen', 'Huidige weersituatie tonen', 'Attributen tonen', 'Luchtvochtigheid tonen',
@@ -127,6 +136,9 @@ export default {
     'Tips en waarschuwingen', 'Acties', 'Eenheden', 'Alternatieve entiteiten', 'Drukeenheid',
     'Eenheid windsnelheid', 'Standaard van weerentiteit',
     'UV-index tonen',
+    'Grote weergave', 'Kleine kaart', 'Uitbreidingspictogram tonen', 'Openen met dubbelklik of dubbeltik', 'Niet ingestelde opties van de kleine kaart overnemen', 'De grote weergave heeft eigen instellingen. Lege velden volgen de kleine kaart, tenzij overnemen is uitgeschakeld.', 'Grote weergave openen',
+    'Maanstand tonen', 'Volgende volle en nieuwe maan tonen', 'Sensor voor de maanstand (optioneel, Moon-integratie)', 'Luchtkwaliteit', 'Luchtkwaliteitsentiteit of AQI-sensor', 'Fijnstofsensor PM2,5', 'Fijnstofsensor PM10', 'Ozonsensor', 'Stikstofdioxidesensor', 'Zwaveldioxidesensor', 'Pollensensoren (gescheiden door komma\'s)', 'AQI-schaal', 'Europees (EAQI)', 'VS (AQI)', 'Details over luchtkwaliteit tonen', 'Vergelijkende weerentiteit (tweede bron)',
+    'Sensor voor gemeten temperatuur (vergelijking met voorspelling)', 'Voorspellingstabel tonen', 'Zoomknoppen tonen',
   ],
   es: [
     'Mostrar sección principal', 'Mostrar temperatura', 'Mostrar condición actual', 'Mostrar atributos', 'Mostrar humedad',
@@ -159,6 +171,9 @@ export default {
     'Avisos y alertas', 'Acciones', 'Unidades', 'Entidades alternativas', 'Unidad de presión',
     'Unidad de velocidad del viento', 'Predeterminado de la entidad del tiempo',
     'Mostrar índice UV',
+    'Vista ampliada', 'Tarjeta pequeña', 'Mostrar icono de ampliar', 'Abrir con doble clic o doble toque', 'Heredar de la tarjeta pequeña las opciones sin definir', 'La vista ampliada tiene sus propios ajustes. Los campos vacíos siguen a la tarjeta pequeña mientras no se desactive la herencia.', 'Abrir vista ampliada',
+    'Mostrar fase lunar', 'Mostrar próxima luna llena y nueva', 'Sensor de fase lunar (opcional, integración Moon)', 'Calidad del aire', 'Entidad de calidad del aire o sensor AQI', 'Sensor de partículas PM2,5', 'Sensor de partículas PM10', 'Sensor de ozono', 'Sensor de dióxido de nitrógeno', 'Sensor de dióxido de azufre', 'Sensores de polen (separados por comas)', 'Escala AQI', 'Europea (EAQI)', 'EE. UU. (AQI)', 'Mostrar detalles de la calidad del aire', 'Entidad meteorológica de comparación (segunda fuente)',
+    'Sensor de temperatura medida (comparación con el pronóstico)', 'Mostrar tabla de pronóstico', 'Mostrar botones de zoom',
   ],
   fi: [
     'Näytä pääosio', 'Näytä lämpötila', 'Näytä nykyinen sää', 'Näytä attribuutit', 'Näytä kosteus',
@@ -191,6 +206,9 @@ export default {
     'Vihjeet ja varoitukset', 'Toiminnot', 'Yksiköt', 'Vaihtoehtoiset entiteetit', 'Paineen yksikkö',
     'Tuulen nopeuden yksikkö', 'Sääentiteetin oletus',
     'Näytä UV-indeksi',
+    'Suuri näkymä', 'Pieni kortti', 'Näytä laajennuskuvake', 'Avaa kaksoisnapsautuksella tai kaksoisnäpäytyksellä', 'Peri asettamattomat asetukset pieneltä kortilta', 'Suurella näkymällä on omat asetuksensa. Tyhjät kentät seuraavat pientä korttia, ellei perintää ole poistettu käytöstä.', 'Avaa suuri näkymä',
+    'Näytä kuun vaihe', 'Näytä seuraava täysikuu ja uusikuu', 'Kuun vaiheen anturi (valinnainen, Moon-integraatio)', 'Ilmanlaatu', 'Ilmanlaatuentiteetti tai AQI-anturi', 'Pienhiukkasanturi PM2,5', 'Pienhiukkasanturi PM10', 'Otsonianturi', 'Typpidioksidianturi', 'Rikkidioksidianturi', 'Siitepölyanturit (pilkulla erotettuina)', 'AQI-asteikko', 'Eurooppalainen (EAQI)', 'Yhdysvaltalainen (AQI)', 'Näytä ilmanlaadun tiedot', 'Vertailtava sääentiteetti (toinen lähde)',
+    'Mitatun lämpötilan anturi (vertailu ennusteeseen)', 'Näytä ennustetaulukko', 'Näytä zoomauspainikkeet',
   ],
   hu: [
     'Fő szakasz megjelenítése', 'Hőmérséklet megjelenítése', 'Aktuális állapot megjelenítése', 'Attribútumok megjelenítése', 'Páratartalom megjelenítése',
@@ -223,5 +241,8 @@ export default {
     'Tippek és figyelmeztetések', 'Műveletek', 'Mértékegységek', 'Alternatív entitások', 'Nyomás mértékegysége',
     'Szélsebesség mértékegysége', 'Az időjárás-entitás alapértelmezése',
     'UV-index megjelenítése',
+    'Nagy nézet', 'Kis kártya', 'Kibontás ikon megjelenítése', 'Megnyitás dupla kattintással vagy dupla koppintással', 'Be nem állított beállítások átvétele a kis kártyától', 'A nagy nézetnek saját beállításai vannak. Az üres mezők a kis kártyát követik, ha az átvétel nincs kikapcsolva.', 'Nagy nézet megnyitása',
+    'Holdfázis megjelenítése', 'Következő telihold és újhold megjelenítése', 'Holdfázis-szenzor (opcionális, Moon integráció)', 'Levegőminőség', 'Levegőminőség-entitás vagy AQI-szenzor', 'PM2,5 szálló por szenzor', 'PM10 szálló por szenzor', 'Ózonszenzor', 'Nitrogén-dioxid szenzor', 'Kén-dioxid szenzor', 'Pollenszenzorok (vesszővel elválasztva)', 'AQI-skála', 'Európai (EAQI)', 'USA (AQI)', 'Levegőminőség részleteinek megjelenítése', 'Összehasonlító időjárás-entitás (második forrás)',
+    'Mért hőmérséklet szenzor (összehasonlítás az előrejelzéssel)', 'Előrejelzési táblázat megjelenítése', 'Nagyítás gombok megjelenítése',
   ],
 };

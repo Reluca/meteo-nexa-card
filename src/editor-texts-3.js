@@ -31,6 +31,9 @@ export default {
     'Dicas e avisos', 'Ações', 'Unidades', 'Entidades alternativas', 'Unidade de pressão',
     'Unidade da velocidade do vento', 'Predefinição da entidade do tempo',
     'Mostrar índice UV',
+    'Vista ampliada', 'Cartão pequeno', 'Mostrar ícone de expandir', 'Abrir com duplo clique ou duplo toque', 'Herdar do cartão pequeno as opções não definidas', 'A vista ampliada tem definições próprias. Os campos vazios seguem o cartão pequeno enquanto a herança não estiver desativada.', 'Abrir vista ampliada',
+    'Mostrar fase da lua', 'Mostrar próxima lua cheia e lua nova', 'Sensor da fase da lua (opcional, integração Moon)', 'Qualidade do ar', 'Entidade de qualidade do ar ou sensor AQI', 'Sensor de partículas PM2,5', 'Sensor de partículas PM10', 'Sensor de ozono', 'Sensor de dióxido de azoto', 'Sensor de dióxido de enxofre', 'Sensores de pólen (separados por vírgulas)', 'Escala AQI', 'Europeia (EAQI)', 'EUA (AQI)', 'Mostrar detalhes da qualidade do ar', 'Entidade meteorológica de comparação (segunda fonte)',
+    'Sensor da temperatura medida (comparação com a previsão)', 'Mostrar tabela de previsão', 'Mostrar botões de zoom',
   ],
   el: [
     'Εμφάνιση κύριας ενότητας', 'Εμφάνιση θερμοκρασίας', 'Εμφάνιση τρέχουσας κατάστασης', 'Εμφάνιση χαρακτηριστικών', 'Εμφάνιση υγρασίας',
@@ -63,6 +66,9 @@ export default {
     'Υποδείξεις και προειδοποιήσεις', 'Ενέργειες', 'Μονάδες', 'Εναλλακτικές οντότητες', 'Μονάδα πίεσης',
     'Μονάδα ταχύτητας ανέμου', 'Προεπιλογή οντότητας καιρού',
     'Εμφάνιση δείκτη UV',
+    'Μεγάλη προβολή', 'Μικρή κάρτα', 'Εμφάνιση εικονιδίου επέκτασης', 'Άνοιγμα με διπλό κλικ ή διπλό άγγιγμα', 'Κληρονόμηση μη ορισμένων επιλογών από τη μικρή κάρτα', 'Η μεγάλη προβολή έχει δικές της ρυθμίσεις. Τα κενά πεδία ακολουθούν τη μικρή κάρτα, εφόσον η κληρονομιά δεν έχει απενεργοποιηθεί.', 'Άνοιγμα μεγάλης προβολής',
+    'Εμφάνιση φάσης σελήνης', 'Εμφάνιση επόμενης πανσελήνου και νέας σελήνης', 'Αισθητήρας φάσης σελήνης (προαιρετικός, ενσωμάτωση Moon)', 'Ποιότητα αέρα', 'Οντότητα ποιότητας αέρα ή αισθητήρας AQI', 'Αισθητήρας σωματιδίων PM2,5', 'Αισθητήρας σωματιδίων PM10', 'Αισθητήρας όζοντος', 'Αισθητήρας διοξειδίου του αζώτου', 'Αισθητήρας διοξειδίου του θείου', 'Αισθητήρες γύρης (χωρισμένοι με κόμμα)', 'Κλίμακα AQI', 'Ευρωπαϊκή (EAQI)', 'ΗΠΑ (AQI)', 'Εμφάνιση λεπτομερειών ποιότητας αέρα', 'Οντότητα καιρού σύγκρισης (δεύτερη πηγή)',
+    'Αισθητήρας μετρημένης θερμοκρασίας (σύγκριση με την πρόβλεψη)', 'Εμφάνιση πίνακα πρόβλεψης', 'Εμφάνιση κουμπιών μεγέθυνσης',
   ],
   bg: [
     'Показване на основната секция', 'Показване на температурата', 'Показване на текущото състояние', 'Показване на атрибутите', 'Показване на влажността',
@@ -95,6 +101,9 @@ export default {
     'Съвети и предупреждения', 'Действия', 'Единици', 'Алтернативни обекти', 'Единица за налягане',
     'Единица за скорост на вятъра', 'По подразбиране от обекта за времето',
     'Показване на UV индекса',
+    'Голям изглед', 'Малка карта', 'Показване на иконата за разширяване', 'Отваряне с двойно щракване или двойно докосване', 'Наследяване на незададените опции от малката карта', 'Големият изглед има собствени настройки. Празните полета следват малката карта, докато наследяването не е изключено.', 'Отваряне на голям изглед',
+    'Показване на фазата на луната', 'Показване на следващото пълнолуние и новолуние', 'Сензор за фазата на луната (по избор, интеграция Moon)', 'Качество на въздуха', 'Обект за качество на въздуха или AQI сензор', 'Сензор за фини прахови частици PM2,5', 'Сензор за фини прахови частици PM10', 'Сензор за озон', 'Сензор за азотен диоксид', 'Сензор за серен диоксид', 'Сензори за цветен прашец (разделени със запетая)', 'Скала AQI', 'Европейска (EAQI)', 'САЩ (AQI)', 'Показване на подробности за качеството на въздуха', 'Обект за времето за сравнение (втори източник)',
+    'Сензор за измерена температура (сравнение с прогнозата)', 'Показване на таблица с прогнозата', 'Показване на бутони за мащабиране',
   ],
   lt: [
     'Rodyti pagrindinę dalį', 'Rodyti temperatūrą', 'Rodyti dabartinę būseną', 'Rodyti atributus', 'Rodyti drėgmę',
@@ -127,6 +136,9 @@ export default {
     'Patarimai ir perspėjimai', 'Veiksmai', 'Vienetai', 'Alternatyvūs objektai', 'Slėgio vienetas',
     'Vėjo greičio vienetas', 'Orų objekto numatytasis',
     'Rodyti UV indeksą',
+    'Didelis vaizdas', 'Maža kortelė', 'Rodyti išplėtimo piktogramą', 'Atidaryti dukart spustelėjus arba dukart palietus', 'Nenustatytas parinktis perimti iš mažos kortelės', 'Didelis vaizdas turi savo nustatymus. Tušti laukai seka mažą kortelę, kol perėmimas neišjungtas.', 'Atidaryti didelį vaizdą',
+    'Rodyti mėnulio fazę', 'Rodyti kitą pilnatį ir jaunatį', 'Mėnulio fazės jutiklis (neprivalomas, Moon integracija)', 'Oro kokybė', 'Oro kokybės objektas arba AQI jutiklis', 'PM2,5 kietųjų dalelių jutiklis', 'PM10 kietųjų dalelių jutiklis', 'Ozono jutiklis', 'Azoto dioksido jutiklis', 'Sieros dioksido jutiklis', 'Žiedadulkių jutikliai (atskirti kableliais)', 'AQI skalė', 'Europos (EAQI)', 'JAV (AQI)', 'Rodyti oro kokybės informaciją', 'Palyginimo orų objektas (antras šaltinis)',
+    'Išmatuotos temperatūros jutiklis (palyginimas su prognoze)', 'Rodyti prognozės lentelę', 'Rodyti mastelio mygtukus',
   ],
   ca: [
     'Mostra la secció principal', 'Mostra la temperatura', 'Mostra la condició actual', 'Mostra els atributs', 'Mostra la humitat',
@@ -159,6 +171,9 @@ export default {
     'Consells i avisos', 'Accions', 'Unitats', 'Entitats alternatives', 'Unitat de pressió',
     'Unitat de velocitat del vent', 'Per defecte de l\'entitat del temps',
     'Mostra l\'índex UV',
+    'Vista ampliada', 'Targeta petita', 'Mostra la icona d’ampliar', 'Obre amb doble clic o doble toc', 'Hereta de la targeta petita les opcions sense definir', 'La vista ampliada té ajustos propis. Els camps buits segueixen la targeta petita mentre l’herència no estigui desactivada.', 'Obre la vista ampliada',
+    'Mostra la fase de la lluna', 'Mostra la propera lluna plena i lluna nova', 'Sensor de fase de la lluna (opcional, integració Moon)', 'Qualitat de l’aire', 'Entitat de qualitat de l’aire o sensor AQI', 'Sensor de partícules PM2,5', 'Sensor de partícules PM10', 'Sensor d’ozó', 'Sensor de diòxid de nitrogen', 'Sensor de diòxid de sofre', 'Sensors de pol·len (separats per comes)', 'Escala AQI', 'Europea (EAQI)', 'EUA (AQI)', 'Mostra els detalls de la qualitat de l’aire', 'Entitat meteorològica de comparació (segona font)',
+    'Sensor de temperatura mesurada (comparació amb la previsió)', 'Mostra la taula de previsió', 'Mostra els botons de zoom',
   ],
   ro: [
     'Afișează secțiunea principală', 'Afișează temperatura', 'Afișează starea curentă', 'Afișează atributele', 'Afișează umiditatea',
@@ -191,6 +206,9 @@ export default {
     'Sugestii și avertizări', 'Acțiuni', 'Unități', 'Entități alternative', 'Unitate de presiune',
     'Unitate de viteză a vântului', 'Implicit din entitatea de vreme',
     'Afișează indicele UV',
+    'Vizualizare mare', 'Card mic', 'Afișează pictograma de extindere', 'Deschide cu dublu clic sau dublă atingere', 'Preia opțiunile nesetate de la cardul mic', 'Vizualizarea mare are setări proprii. Câmpurile goale urmează cardul mic atât timp cât moștenirea nu este dezactivată.', 'Deschide vizualizarea mare',
+    'Afișează faza lunii', 'Afișează următoarea lună plină și lună nouă', 'Senzor pentru faza lunii (opțional, integrarea Moon)', 'Calitatea aerului', 'Entitate pentru calitatea aerului sau senzor AQI', 'Senzor de particule PM2,5', 'Senzor de particule PM10', 'Senzor de ozon', 'Senzor de dioxid de azot', 'Senzor de dioxid de sulf', 'Senzori de polen (separați prin virgulă)', 'Scala AQI', 'Europeană (EAQI)', 'SUA (AQI)', 'Afișează detaliile calității aerului', 'Entitate meteo de comparație (a doua sursă)',
+    'Senzor pentru temperatura măsurată (comparație cu prognoza)', 'Afișează tabelul prognozei', 'Afișează butoanele de zoom',
   ],
   uk: [
     'Показувати основний розділ', 'Показувати температуру', 'Показувати поточну погоду', 'Показувати атрибути', 'Показувати вологість',
@@ -223,6 +241,9 @@ export default {
     'Підказки та попередження', 'Дії', 'Одиниці', 'Альтернативні сутності', 'Одиниця тиску',
     'Одиниця швидкості вітру', 'За замовчуванням із сутності погоди',
     'Показувати УФ-індекс',
+    'Великий вигляд', 'Мала картка', 'Показувати значок збільшення', 'Відкривати подвійним клацанням або подвійним дотиком', 'Успадковувати незадані параметри від малої картки', 'Великий вигляд має власні налаштування. Порожні поля слідують малій картці, поки успадкування не вимкнено.', 'Відкрити великий вигляд',
+    'Показувати фазу місяця', 'Показувати найближчі повний місяць і новий місяць', 'Датчик фази місяця (необов’язково, інтеграція Moon)', 'Якість повітря', 'Сутність якості повітря або датчик AQI', 'Датчик дрібних частинок PM2,5', 'Датчик дрібних частинок PM10', 'Датчик озону', 'Датчик діоксиду азоту', 'Датчик діоксиду сірки', 'Датчики пилку (через кому)', 'Шкала AQI', 'Європейська (EAQI)', 'США (AQI)', 'Показувати подробиці якості повітря', 'Сутність погоди для порівняння (друге джерело)',
+    'Датчик виміряної температури (порівняння з прогнозом)', 'Показувати таблицю прогнозу', 'Показувати кнопки масштабування',
   ],
   ko: [
     '기본 섹션 표시', '온도 표시', '현재 상태 표시', '속성 표시', '습도 표시',
@@ -255,5 +276,8 @@ export default {
     '안내 및 경보', '동작', '단위', '대체 엔티티', '기압 단위',
     '풍속 단위', '날씨 엔티티 기본값',
     'UV 지수 표시',
+    '큰 화면', '작은 카드', '확대 아이콘 표시', '더블클릭 또는 두 번 탭으로 열기', '설정하지 않은 옵션을 작은 카드에서 상속', '큰 화면에는 자체 설정이 있습니다. 비어 있는 필드는 상속을 끄지 않는 한 작은 카드를 따릅니다.', '큰 화면 열기',
+    '달의 위상 표시', '다음 보름달과 삭 표시', '달 위상 센서(선택 사항, Moon 통합구성요소)', '대기질', '대기질 엔티티 또는 AQI 센서', '초미세먼지 PM2.5 센서', '미세먼지 PM10 센서', '오존 센서', '이산화질소 센서', '이산화황 센서', '꽃가루 센서(쉼표로 구분)', 'AQI 척도', '유럽(EAQI)', '미국(AQI)', '대기질 상세 정보 표시', '비교용 날씨 엔티티(두 번째 소스)',
+    '측정 온도 센서(예보와 비교)', '예보 표 표시', '확대/축소 버튼 표시',
   ],
 };

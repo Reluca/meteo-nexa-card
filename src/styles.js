@@ -3,7 +3,16 @@ import { css } from 'lit';
 // Layout über CSS-Variablen (Größen kommen aus der Konfiguration, Farben aus dem HA-Theme).
 export const cardStyles = css`
   :host { display: block; }
-  ha-card { overflow: hidden; }
+  ha-card { overflow: hidden; position: relative; }
+  .expand-button {
+    position: absolute; top: 6px; right: 6px; inset-inline-start: initial; inset-inline-end: 6px; z-index: 1;
+    width: 32px; height: 32px; padding: 0; display: grid; place-items: center; cursor: pointer;
+    color: var(--secondary-text-color); background: transparent; border: 1px solid transparent; border-radius: 8px;
+  }
+  .expand-button:hover { color: var(--mn-accent, #00dcc8); border-color: var(--divider-color, rgba(128, 128, 128, 0.3)); }
+  .expand-button:focus-visible { outline: 2px solid var(--mn-accent, #00dcc8); outline-offset: 2px; }
+  ha-card.has-expand .current-time { right: 48px; inset-inline-end: 48px; }
+  ha-card.has-expand .warnings { margin-right: 36px; }
   ha-icon { color: var(--paper-item-icon-color); }
   img { width: var(--mn-icon-size, 25px); height: var(--mn-icon-size, 25px); }
   .card { padding: 16px; }
@@ -88,6 +97,44 @@ export const cardStyles = css`
   .chip[aria-pressed='true'] ha-icon { color: var(--mn-accent, #00dcc8); }
   .chip:focus-visible { outline: 2px solid var(--mn-accent, #00dcc8); outline-offset: 2px; }
 
+  .moon-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 2px 18px; margin: 0 0 8px; font-weight: 300; direction: ltr; text-align: left; }
+  .moon, .moon-event { display: inline-flex; align-items: center; gap: 4px; }
+  .moon ha-icon, .moon-event ha-icon { --mdc-icon-size: 20px; }
+  .air { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; font-size: 13px; }
+  .air-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; min-height: 30px; box-sizing: border-box;
+    font: inherit; font-size: 13px; border-radius: 999px; cursor: pointer; color: var(--primary-text-color);
+    background: var(--secondary-background-color, rgba(128, 128, 128, 0.14));
+    border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.3));
+  }
+  .air-chip:focus-visible { outline: 2px solid var(--mn-accent, #00dcc8); outline-offset: 2px; }
+  .air-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--disabled-text-color, #999); }
+  .air-level { color: var(--secondary-text-color); }
+  .air-name { color: var(--secondary-text-color); }
+  .air-unit { color: var(--secondary-text-color); font-size: 11px; }
+  .air-group { color: var(--secondary-text-color); font-weight: 500; }
+  .measured-chip ha-icon { --mdc-icon-size: 18px; color: var(--mn-accent, #00dcc8); }
+  .forecast-note { font-size: 12px; color: var(--secondary-text-color); margin: 2px 0 6px; }
+  .zoom-bar { display: flex; justify-content: flex-end; gap: 4px; margin: 0 0 4px; }
+  .zoom-button {
+    width: 32px; height: 32px; padding: 0; display: grid; place-items: center; cursor: pointer;
+    color: var(--secondary-text-color); background: transparent;
+    border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.3)); border-radius: 8px;
+  }
+  .zoom-button ha-icon { --mdc-icon-size: 18px; color: inherit; }
+  .zoom-button:hover:not([disabled]) { color: var(--mn-accent, #00dcc8); border-color: var(--mn-accent, #00dcc8); }
+  .zoom-button[disabled] { opacity: 0.4; cursor: default; }
+  .zoom-button:focus-visible { outline: 2px solid var(--mn-accent, #00dcc8); outline-offset: 2px; }
+  .forecast-table { max-height: 280px; overflow: auto; margin: 8px 0 4px; border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.3)); border-radius: 8px; }
+  .forecast-table table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .forecast-table th, .forecast-table td { padding: 6px 10px; text-align: right; white-space: nowrap; }
+  .forecast-table thead th { position: sticky; top: 0; background: var(--card-background-color, #fff); color: var(--secondary-text-color); font-weight: 500; border-bottom: 1px solid var(--divider-color, rgba(128, 128, 128, 0.3)); z-index: 1; }
+  .forecast-table tbody th { position: sticky; left: 0; background: var(--card-background-color, #fff); text-align: left; font-weight: 500; }
+  .forecast-table td.condition { text-align: left; }
+  .forecast-table .unit { font-size: 11px; opacity: 0.8; }
+  .forecast-table tbody tr:nth-child(even) td { background: var(--secondary-background-color, rgba(128, 128, 128, 0.07)); }
+  .compare-legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--secondary-text-color); margin: 2px 0 6px; }
+  .compare-line { display: inline-block; width: 22px; border-top: 2px dashed; }
   .forecast-status { color: var(--secondary-text-color); padding: 8px 0; }
   .chart-container { position: relative; height: var(--mn-chart-height, 180px); width: 100%; direction: ltr; }
   .chart-container[hidden] { display: none; }

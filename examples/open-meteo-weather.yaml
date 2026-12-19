@@ -1,0 +1,62 @@
+# Additional weather values from Open-Meteo (free, no API key) as REST sensors.
+# Put this file into /config/rest_integrations/ and add this line to configuration.yaml (once):
+#   rest: !include_dir_merge_list rest_integrations/
+# The location comes from the zone "home". Open-Meteo updates every 15 minutes, 300 s is plenty.
+- resource_template: >-
+    https://api.open-meteo.com/v1/forecast?latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&current=apparent_temperature,dew_point_2m,relative_humidity_2m,pressure_msl,wind_gusts_10m,uv_index,shortwave_radiation,cloud_cover,precipitation&timezone=auto&wind_speed_unit=kmh
+  scan_interval: 300
+  sensor:
+    - name: "Weather Feels Like"
+      unique_id: "weather_feels_like"
+      value_template: "{{ value_json.current.apparent_temperature }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+    - name: "Weather Dew Point"
+      unique_id: "weather_dew_point"
+      value_template: "{{ value_json.current.dew_point_2m }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+    - name: "Weather Wind Gust"
+      unique_id: "weather_wind_gust"
+      value_template: "{{ value_json.current.wind_gusts_10m }}"
+      unit_of_measurement: "km/h"
+      device_class: wind_speed
+      state_class: measurement
+    - name: "Weather Pressure"
+      unique_id: "weather_pressure"
+      value_template: "{{ value_json.current.pressure_msl }}"
+      unit_of_measurement: "hPa"
+      device_class: pressure
+      state_class: measurement
+    - name: "Weather Humidity"
+      unique_id: "weather_humidity"
+      value_template: "{{ value_json.current.relative_humidity_2m }}"
+      unit_of_measurement: "%"
+      device_class: humidity
+      state_class: measurement
+    - name: "Weather UV Index"
+      unique_id: "weather_uv_index"
+      value_template: "{{ value_json.current.uv_index }}"
+      unit_of_measurement: "UV index"
+      icon: mdi:sun-wireless-outline
+      state_class: measurement
+    - name: "Weather Cloud Cover"
+      unique_id: "weather_cloud_cover"
+      value_template: "{{ value_json.current.cloud_cover }}"
+      unit_of_measurement: "%"
+      state_class: measurement
+    - name: "Weather Solar Radiation"
+      unique_id: "weather_solar_radiation"
+      value_template: "{{ value_json.current.shortwave_radiation }}"
+      unit_of_measurement: "W/m²"
+      device_class: irradiance
+      state_class: measurement
+    # current.precipitation is the sum of the last 15 minutes, times 4 gives mm/h.
+    - name: "Weather Precipitation Rate"
+      unique_id: "weather_precipitation_rate"
+      value_template: "{{ (value_json.current.precipitation | float(0) * 4) | round(1) }}"
+      unit_of_measurement: "mm/h"
+      device_class: precipitation_intensity
+      state_class: measurement

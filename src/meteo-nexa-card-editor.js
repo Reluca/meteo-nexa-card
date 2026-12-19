@@ -1,6 +1,22 @@
 import { LitElement, html, css } from 'lit';
 import locale from './locale.js';
 import { translateEditor } from './editor-texts.js';
+import { expandedTriggers, isViewOption, viewDefault } from './expanded.js';
+
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+/** Copy of `config` with the value at `parts` set (undefined removes it; empty parents are removed). */
+function updateAt(config, parts, value) {
+  const [head, ...rest] = parts;
+  const next = { ...config };
+  if (!rest.length) {
+    if (value === undefined) delete next[head]; else next[head] = value;
+  } else {
+    const child = updateAt(isObject(config?.[head]) ? config[head] : {}, rest, value);
+    if (Object.keys(child).length) next[head] = child; else delete next[head];
+  }
+  return next;
+}
 
 const MAIN_SWITCHES = [
   ['show_main', 'Show main section', true],
@@ -23,6 +39,7 @@ const MAIN_SWITCHES = [
   ['autoscroll', 'Autoscroll', false],
   ['show_time', 'Show current time', false],
   ['show_sun_elevation', 'Show sun elevation', false],
+  ['show_moon', 'Show moon phase', false],
 ];
 const ALTERNATE_SENSORS = [
   ['temp', 'Temperature'], ['feels_like', 'Feels like temperature'],
@@ -36,6 +53,7 @@ class MeteoNexaCardEditor extends LitElement {
     hass: { attribute: false },
     _config: { state: true },
     currentPage: { state: true },
+    scope: { state: true },
   };
 
   static styles = css`
@@ -64,6 +82,7 @@ class MeteoNexaCardEditor extends LitElement {
   constructor() {
     super();
     this.currentPage = 'card';
+    this.scope = 'card';
   }
 
   setConfig(config) {
@@ -80,9 +99,28 @@ class MeteoNexaCardEditor extends LitElement {
     return translateEditor(text, this.uiLanguage);
   }
 
+  /** Config path of an option: the large view keeps its own copy below `expanded`. */
+  path(key) {
+    return this.scope === 'expanded' ? `expanded.${key}` : key;
+  }
+
+  read(path) {
+    return path.split('.').reduce((object, part) => object?.[part], this._config);
+  }
+
+  /** Value shown in the editor. In the large view: own value, else view default, else inherited, else fallback. */
   value(key, fallback = '') {
-    const value = key.split('.').reduce((object, part) => object?.[part], this._config);
-    return value ?? fallback;
+    if (this.scope !== 'expanded') return this.read(key) ?? fallback;
+    const own = this.read(`expanded.${key}`);
+    if (own !== undefined) return own;
+    if (isViewOption(key)) return viewDefault(key) ?? fallback;
+    if (this.read('expanded.inherit') !== false) return this.read(key) ?? fallback;
+    return fallback;
+  }
+
+  emit(config) {
+    this._config = config;
+    this.dispatchEvent(new CustomEvent('config-changed', { detail: { config }, bubbles: true, composed: true }));
   }
 
   change(event, key) {
@@ -90,16 +128,7 @@ class MeteoNexaCardEditor extends LitElement {
     if (!input.checkValidity()) { input.reportValidity(); return; }
     let value = input.type === 'checkbox' ? input.checked : input.value;
     if (input.type === 'number' && value !== '') value = Number(value);
-    const config = { ...this._config };
-    const [parent, child] = key.split('.');
-    const target = child ? (config[parent] = { ...config[parent] }) : config;
-    if (value === '') delete target[child || parent];
-    else target[child || parent] = value;
-    if (child && Object.keys(config[parent]).length === 0) delete config[parent];
-    this._config = config;
-    this.dispatchEvent(new CustomEvent('config-changed', {
-      detail: { config }, bubbles: true, composed: true,
-    }));
+    this.emit(updateAt(this._config, this.path(key).split('.'), value === '' ? undefined : value));
   }
 
   field(key, rawLabel, fallback = '', type = 'text', min = 0, max = undefined) {
@@ -143,6 +172,9 @@ class MeteoNexaCardEditor extends LitElement {
           ${this.field('time_size', 'Time text size', 26, 'number', 1)}
           ${this.field('day_date_size', 'Day and date text size', 15, 'number', 1)}
         </div>` : ''}
+      ${this.value('show_moon', false) ? html`
+        ${this.toggle('show_moon_events', 'Show next full and new moon')}
+        ${this.sensorField('moon', 'Moon phase sensor (optional, Moon integration)', 'moon-sensors', 'sensor.')}` : ''}
       ${this.toggle('animated_icons', 'Use animated icons')}
       ${this.value('animated_icons', false) ? this.select('icon_style', 'Icon style',
         [['style1', 'Style 1'], ['style2', 'Style 2']], 'style1') : ''}
@@ -157,6 +189,7 @@ class MeteoNexaCardEditor extends LitElement {
   }
 
   renderForecast() {
+    const weather = Object.keys(this.hass?.states || {}).filter(id => id.startsWith('weather.')).sort();
     return html`
       ${this.toggle('forecast.show_toggle', 'Show daily/hourly switch')}
       ${this.value('forecast.show_toggle', false) ? this.field('forecast.auto_rotate_seconds', 'Auto-rotate every (seconds, 0 = off)', 0, 'number') : ''}
@@ -164,6 +197,11 @@ class MeteoNexaCardEditor extends LitElement {
         ${this.select('forecast.hours', 'Hourly range', [['', 'Automatic (card width)'], ['12', '12 hours'], ['24', '24 hours'], ['48', '48 hours']], '')}
         ${this.field('forecast.days', 'Daily range (days, 0 = automatic)', 0, 'number')}
       </div>
+      ${this.select('forecast.compare_entity', 'Comparison weather entity (second source)',
+        [['', 'Select a weather entity'], ...weather])}
+      ${this.sensorField('measured_temperature', 'Measured temperature sensor (compared with the forecast)', 'measured-sensors', 'sensor.')}
+      ${this.toggle('forecast.show_table', 'Show forecast table')}
+      ${this.toggle('forecast.zoom', 'Show zoom buttons')}
       ${this.toggle('forecast.condition_icons', 'Show condition icons', true)}
       ${this.toggle('forecast.show_wind_forecast', 'Show wind forecast', true)}
       ${this.toggle('forecast.wind_warning', 'Colour wind by Beaufort force')}
@@ -203,10 +241,7 @@ class MeteoNexaCardEditor extends LitElement {
 
   changeList(event, key) {
     const list = event.currentTarget.value.split(',').map(item => item.trim()).filter(Boolean);
-    const config = { ...this._config };
-    if (list.length) config[key] = list; else delete config[key];
-    this._config = config;
-    this.dispatchEvent(new CustomEvent('config-changed', { detail: { config }, bubbles: true, composed: true }));
+    this.emit(updateAt(this._config, this.path(key).split('.'), list.length ? list : undefined));
   }
 
   renderHints() {
@@ -232,7 +267,8 @@ class MeteoNexaCardEditor extends LitElement {
     const type = this.value(`${key}.action`, '');
     return html`
       <div class="fields">
-        ${this.select(`${key}.action`, label, [['', 'Default'], ['none', 'None'], ['more-info', 'More info'], ['navigate', 'Navigate'],
+        ${this.select(`${key}.action`, label, [['', 'Default'], ['none', 'None'], ['more-info', 'More info'],
+          ...(this.scope === 'card' ? [['expand', 'Open large view']] : []), ['navigate', 'Navigate'],
           ['url', 'Open URL'], ['toggle', 'Toggle'], ['perform-action', 'Perform action']], '')}
         ${type === 'navigate' ? this.field(`${key}.navigation_path`, `${this.t(label)}: ${this.t('path')}`) : ''}
         ${type === 'url' ? this.field(`${key}.url_path`, `${this.t(label)}: ${this.t('URL')}`) : ''}
@@ -248,6 +284,38 @@ class MeteoNexaCardEditor extends LitElement {
       ${this.actionBlock('double_tap_action', 'Double tap action')}`;
   }
 
+  /** Entity input with suggestions (datalist) for sensor-like entities. */
+  sensorField(key, rawLabel, listId, prefix) {
+    const label = this.t(rawLabel);
+    const ids = Object.keys(this.hass?.states || {}).filter(id => prefix.some?.(item => id.startsWith(item)) ?? id.startsWith(prefix)).sort();
+    return html`
+      <datalist id=${listId}>${ids.map(id => html`<option value=${id}></option>`)}</datalist>
+      <label class="field">${label}
+        <input name=${key} aria-label=${label} list=${listId} .value=${String(this.value(key, ''))}
+          @change=${event => this.change(event, key)}>
+      </label>`;
+  }
+
+  renderAir() {
+    const prefixes = ['sensor.', 'air_quality.'];
+    return html`
+      <div class="fields">
+        ${this.sensorField('air_quality', 'Air quality entity or AQI sensor', 'air-main', prefixes)}
+        ${this.select('aqi_scale', 'AQI scale', [['eu', 'European (EAQI)'], ['us', 'US (AQI)']], 'eu')}
+        ${this.sensorField('pm25', 'Fine dust PM2.5 sensor', 'air-pm25', 'sensor.')}
+        ${this.sensorField('pm10', 'Fine dust PM10 sensor', 'air-pm10', 'sensor.')}
+        ${this.sensorField('ozone', 'Ozone sensor', 'air-ozone', 'sensor.')}
+        ${this.sensorField('no2', 'Nitrogen dioxide sensor', 'air-no2', 'sensor.')}
+        ${this.sensorField('so2', 'Sulphur dioxide sensor', 'air-so2', 'sensor.')}
+      </div>
+      <label class="field">${this.t('Pollen sensors (separated by commas)')}
+        <input name="pollen" aria-label=${this.t('Pollen sensors (separated by commas)')}
+          .value=${(this.value('pollen', []) || []).join(', ')}
+          @change=${event => this.changeList(event, 'pollen')}>
+      </label>
+      ${this.toggle('show_air_quality_details', 'Show air quality details')}`;
+  }
+
   renderAlternate() {
     const sensors = Object.keys(this.hass?.states || {}).filter(id => id.startsWith('sensor.')).sort();
     return html`
@@ -260,16 +328,45 @@ class MeteoNexaCardEditor extends LitElement {
         </label>`)}</div>`;
   }
 
+  setTrigger(name, on) {
+    const current = expandedTriggers(this._config);
+    const list = ['icon', 'double_tap'].filter(item => item === name ? on : current.includes(item));
+    this.emit(updateAt(this._config, ['expanded', 'trigger'], list));
+  }
+
+  renderLargeViewControls() {
+    const triggers = expandedTriggers(this._config);
+    const label = text => this.t(text);
+    return html`
+      <p>${label('The large view has its own settings. Fields left empty follow the small card unless inheriting is switched off.')}</p>
+      <label class="toggle"><input name="expanded.icon" aria-label=${label('Show expand icon')} type="checkbox"
+        .checked=${triggers.includes('icon')}
+        @change=${event => this.setTrigger('icon', event.currentTarget.checked)}>${label('Show expand icon')}</label>
+      <label class="toggle"><input name="expanded.double_tap" aria-label=${label('Open on double click or double tap')} type="checkbox"
+        .checked=${triggers.includes('double_tap')}
+        @change=${event => this.setTrigger('double_tap', event.currentTarget.checked)}>${label('Open on double click or double tap')}</label>
+      <label class="toggle"><input name="expanded.inherit" aria-label=${label('Inherit unset options from the small card')} type="checkbox"
+        .checked=${this._config.expanded?.inherit !== false}
+        @change=${event => this.emit(updateAt(this._config, ['expanded', 'inherit'], event.currentTarget.checked ? undefined : false))}>${label('Inherit unset options from the small card')}</label>`;
+  }
+
   render() {
     if (!this._config) return html``;
     const entities = Object.keys(this.hass?.states || {}).filter(id => id.startsWith('weather.')).sort();
     const selected = this.value('entity');
     if (selected && !entities.includes(selected)) entities.unshift(selected);
-    const pages = [['card', 'Main'], ['forecast', 'Forecast'], ['chart', 'Chart'], ['hints', 'Hints and warnings'],
+    const pages = [['card', 'Main'], ['forecast', 'Forecast'], ['chart', 'Chart'], ['hints', 'Hints and warnings'], ['air', 'Air quality'],
       ['actions', 'Actions'], ['units', 'Units'], ['alternate', 'Alternate entities']];
+    const large = this.scope === 'expanded';
     return html`
+      <nav aria-label=${this.t('Large view')}>
+        ${[['card', 'Small card'], ['expanded', 'Large view']].map(([scope, text]) => html`
+          <button type="button" name=${`scope-${scope}`} aria-pressed=${this.scope === scope}
+            @click=${() => { this.scope = scope; }}>${this.t(text)}</button>`)}
+      </nav>
+      ${large ? this.renderLargeViewControls() : ''}
       <div class="fields">
-        ${this.select('entity', 'Weather entity', [['', 'Select a weather entity'], ...entities])}
+        ${large ? '' : this.select('entity', 'Weather entity', [['', 'Select a weather entity'], ...entities])}
         ${this.field('title', 'Title')}
         ${this.select('mode', 'Layout', [['detailed', 'Detailed'], ['compact', 'Compact'], ['auto', 'Automatic (by card width)']], 'detailed')}
         ${this.select('forecast.type', 'Forecast type', [['daily', 'Daily'], ['hourly', 'Hourly']], 'daily')}
@@ -282,6 +379,7 @@ class MeteoNexaCardEditor extends LitElement {
       ${this.currentPage === 'forecast' ? this.renderForecast() : ''}
       ${this.currentPage === 'chart' ? this.renderChart() : ''}
       ${this.currentPage === 'hints' ? this.renderHints() : ''}
+      ${this.currentPage === 'air' ? this.renderAir() : ''}
       ${this.currentPage === 'actions' ? this.renderActions() : ''}
       ${this.currentPage === 'units' ? html`<div class="fields">
         ${this.select('units.pressure', 'Pressure unit', ['hPa', 'mmHg', 'inHg'], 'hPa')}

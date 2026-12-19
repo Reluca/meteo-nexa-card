@@ -10,4 +10,12 @@ Nothing here is done automatically. The owner decides when.
 6. Tag `v1.0.0` (the workflow `release.yml` builds and attaches `meteo-nexa-card.js`); check the release assets.
 7. Test as HACS custom repository on a clean Home Assistant.
 8. Optional: icon for the Home Assistant brands repository; submission to the HACS default list.
-9. Close milestone v1.0.0 in the backlog with the release link.
+9. Release notes (GitHub release, blog post, changelog) point to the **examples and instructions**: `docs/data-sources.md` and the `examples/` folder (weather sensors, air quality, pollen). Check that the examples contain no personal data (coordinates, entity names, locations).
+10. Close milestone v1.0.0 in the backlog with the release link.
+
+## Release 1.1.0
+- [x] Test task passed (T-195), changelog and docs updated, version 1.1.0, screenshots refreshed (`tools/screenshots`).
+- [ ] Commit, tag `v1.1.0`, push (only on the owner's instruction); check the workflow and the release asset.
+- [ ] GitHub release text: `docs/release-notes-1.1.0.md` (points to data sources and `examples/`).
+- [ ] Close milestone "MeteoNexa v1.1.0" in the backlog with the release link; announcement drafts in the project folder.
+

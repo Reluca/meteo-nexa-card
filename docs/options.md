@@ -40,6 +40,42 @@ option can be set. Options of the original card are unchanged.
 | `forecast.wind_warning` | boolean | `false` | yes | Colour wind speed by Beaufort scale. |
 | `forecast.compact_precipitation_labels` | boolean | auto | yes | Short precipitation labels; automatic with more than 12 slots. |
 
+## Moon, air quality and comparison (new in MeteoNexa Card)
+
+| Name | Type | Default | Editor | Description |
+|---|---|---|---|---|
+| `show_moon` | boolean | `false` | yes | Moon phase (icon, name, illumination in %) in the sun column. Calculated in the card from the date, no integration needed. Hidden in compact mode. |
+| `show_moon_events` | boolean | `false` (large view: `true`) | yes | Date of the next full moon and the next new moon below the phase. |
+| `moon` | entity | – | yes | Optional sensor of the Home Assistant Moon integration; its phase replaces the calculated one. |
+| `air_quality` | entity | – | yes | `air_quality.*` entity (state = index, attributes = fine dust and gases) or a sensor with the AQI. Shows a chip with level and colour. Tap opens more info. |
+| `aqi_scale` | `eu` / `us` | `eu` | yes | Scale of the index: European EAQI (0-20 good, 20-40 fair, 40-60 moderate, 60-80 poor, 80-100 very poor, above 100 extremely poor) or US AQI (0-50 good, up to 100 moderate, 150 sensitive groups, 200 unhealthy, 300 very unhealthy, above hazardous). |
+| `pm25`, `pm10`, `ozone`, `no2`, `so2` | entity | – | yes | Sensors for the details. They override the attributes of the `air_quality` entity. |
+| `pollen` | list of entities | – | yes | Pollen sensors, listed with their friendly name and unit. |
+| `show_air_quality_details` | boolean | `false` (large view: `true`) | yes | Show fine dust, gases and pollen next to the chip (hidden in compact mode). |
+| `forecast.compare_entity` | weather entity | – | yes | Second weather source. Its temperature appears as dashed lines (high and low for daily, temperature for hourly) with a legend and a "Difference" line in the tooltip. |
+| `forecast.compare_color` | colour | `rgba(171, 130, 255, 1.0)` | no | Colour of the comparison lines. |
+
+| `measured_temperature` | entity | – | yes | Own outdoor temperature sensor. A chip shows measured value, forecast value for now and the deviation (for example `+1.2°`). The forecast value is the hourly entry closest to now (at most 90 minutes away); °C and °F are converted. Tap opens more info. |
+| `forecast.show_table` | boolean | `false` (large view: `true`) | yes | Scrollable table of the visible entries below the chart: time, condition, temperature (high / low), precipitation, probability, wind, humidity. Columns appear only when the source delivers the values. |
+| `forecast.zoom` | boolean | `false` (large view: `true`) | yes | Buttons to zoom in and out, move earlier or later and show all. The zoom applies to chart, icon rows, wind row and table together and is reset when you switch between daily and hourly. |
+
+A note under the chart ("The source delivers only 7 days") appears automatically when `forecast.days`, `forecast.hours`
+or `forecast.number_of_forecasts` ask for more entries than the weather entity delivers.
+
+The comparison uses the same units as the main source. Days are matched by calendar day, hours by hour. If the second
+source is unavailable or has no forecast of the current type, a notice appears instead of the lines. Where to get air
+quality sensors: [data sources](data-sources.md).
+
+## Large view (new in MeteoNexa Card)
+
+| Name | Type | Default | Editor | Description |
+|---|---|---|---|---|
+| `expanded` | object / `true` | off | yes | Switches the large view on. Every card option can be set inside this block. See [large view](large-view.md). |
+| `expanded.trigger` | list | `[icon]` | yes | How it opens: `icon` (expand icon top right) and/or `double_tap` (double click on free areas). |
+| `expanded.inherit` | boolean | `true` | yes | `false`: the large view starts from defaults instead of taking over unset options of the small card. |
+| `expanded.enabled` | boolean | `true` | no | `false` switches the large view off without deleting the block. |
+| `tap_action` / `hold_action` / `double_tap_action` | `action: expand` | – | yes | Opens the large view from the main section or the icon row. |
+
 ## Original options
 
 All options of weather-chart-card 2.4.11 / 2.5.0 keep their names and defaults: `entity`, `temp`, `press`, `humid`,
@@ -54,6 +90,10 @@ wind_direction, wind_speed, feels_like, dew_point, wind_gust_speed, visibility, 
 the descriptions.
 
 ## Behaviour worth knowing
+
+- Where to get feels like, dew point, gusts, UV, pressure, humidity and air quality as sensors: [data sources](data-sources.md) with ready-to-use YAML.
+
+- `forecast.days`, `forecast.hours` and `number_of_forecasts` only limit the display. The card never shows more than the weather entity delivers (for example 7 days if the integration supplies 7). Check the delivered count with the action `weather.get_forecasts`, see [large view](large-view.md#how-many-days-or-hours-can-be-shown).
 
 - Explicit options always win over the defaults of compact mode (for example `show_wind_forecast: true`).
 - The new texts are translated into all 23 supported languages. The translations are machine-made and not reviewed by native speakers; corrections are welcome as issues.

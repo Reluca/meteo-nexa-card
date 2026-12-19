@@ -1,0 +1,87 @@
+# Air quality and pollen from Open-Meteo (free, no API key) as REST sensors.
+# Put this file into /config/rest_integrations/ and add this line to configuration.yaml (once):
+#   rest: !include_dir_merge_list rest_integrations/
+# The location comes from the zone "home". The model updates hourly. 600 s is a good interval:
+# after a restart the first request can run before the zone is ready (sensors stay "unknown"),
+# a short interval repairs that within minutes. Open-Meteo allows far more requests per day.
+# European AQI: 0-20 good, 20-40 fair, 40-60 moderate, 60-80 poor, 80-100 very poor, above 100 extremely poor.
+- resource_template: >-
+    https://air-quality-api.open-meteo.com/v1/air-quality?latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&current=european_aqi,us_aqi,pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide&timezone=auto
+  scan_interval: 600
+  sensor:
+    - name: "Air Quality EU AQI"
+      unique_id: "air_quality_eu_aqi"
+      value_template: "{{ value_json.current.european_aqi }}"
+      icon: mdi:air-filter
+      state_class: measurement
+    - name: "Air Quality US AQI"
+      unique_id: "air_quality_us_aqi"
+      value_template: "{{ value_json.current.us_aqi }}"
+      icon: mdi:air-filter
+      state_class: measurement
+    - name: "Air Quality PM2.5"
+      unique_id: "air_quality_pm2_5"
+      value_template: "{{ value_json.current.pm2_5 }}"
+      unit_of_measurement: "µg/m³"
+      device_class: pm25
+      state_class: measurement
+    - name: "Air Quality PM10"
+      unique_id: "air_quality_pm10"
+      value_template: "{{ value_json.current.pm10 }}"
+      unit_of_measurement: "µg/m³"
+      device_class: pm10
+      state_class: measurement
+    - name: "Air Quality Ozone"
+      unique_id: "air_quality_ozone"
+      value_template: "{{ value_json.current.ozone }}"
+      unit_of_measurement: "µg/m³"
+      device_class: ozone
+      state_class: measurement
+    - name: "Air Quality NO2"
+      unique_id: "air_quality_no2"
+      value_template: "{{ value_json.current.nitrogen_dioxide }}"
+      unit_of_measurement: "µg/m³"
+      device_class: nitrogen_dioxide
+      state_class: measurement
+    - name: "Air Quality SO2"
+      unique_id: "air_quality_so2"
+      value_template: "{{ value_json.current.sulphur_dioxide }}"
+      unit_of_measurement: "µg/m³"
+      device_class: sulphur_dioxide
+      state_class: measurement
+
+# Pollen (grains/m³). Europe only, and only in the season; outside the season the values are 0.
+- resource_template: >-
+    https://air-quality-api.open-meteo.com/v1/air-quality?latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&current=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,ragweed_pollen&timezone=auto
+  scan_interval: 1800
+  sensor:
+    - name: "Pollen Alder"
+      unique_id: "pollen_alder"
+      value_template: "{{ value_json.current.alder_pollen | float(0) }}"
+      unit_of_measurement: "grains/m³"
+      icon: mdi:flower-pollen
+      state_class: measurement
+    - name: "Pollen Birch"
+      unique_id: "pollen_birch"
+      value_template: "{{ value_json.current.birch_pollen | float(0) }}"
+      unit_of_measurement: "grains/m³"
+      icon: mdi:flower-pollen
+      state_class: measurement
+    - name: "Pollen Grass"
+      unique_id: "pollen_grass"
+      value_template: "{{ value_json.current.grass_pollen | float(0) }}"
+      unit_of_measurement: "grains/m³"
+      icon: mdi:flower-pollen
+      state_class: measurement
+    - name: "Pollen Mugwort"
+      unique_id: "pollen_mugwort"
+      value_template: "{{ value_json.current.mugwort_pollen | float(0) }}"
+      unit_of_measurement: "grains/m³"
+      icon: mdi:flower-pollen
+      state_class: measurement
+    - name: "Pollen Ragweed"
+      unique_id: "pollen_ragweed"
+      value_template: "{{ value_json.current.ragweed_pollen | float(0) }}"
+      unit_of_measurement: "grains/m³"
+      icon: mdi:flower-pollen
+      state_class: measurement

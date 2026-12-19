@@ -21,11 +21,35 @@ import {
   speedToKmh, windArrowIcon,
 } from './units.js';
 import {cardStyles} from './styles.js';
+import {ExpandedView, buildExpandedConfig, expandedOptions, expandedTriggers} from './expanded.js';
+import {MOON_ICONS, MOON_PHASE_KEYS, moonPhase, nextMoonEvents, phaseFromSensor} from './moon.js';
+import {aqiLevel, readAir} from './air.js';
+import {alignForecast} from './compare.js';
+import {measuredDeviation} from './measured.js';
 Chart.register(...registerables, ChartDataLabels, crosshairPlugin, nowPlugin, nightPlugin);
 
 const MODES = ['detailed', 'compact', 'auto'];
 const BRAND_ACCENT = '#00dcc8';
 const DENSE_FORECAST = 14;
+
+function validateConfig(config) {
+  if (!config || typeof config.entity !== 'string' || !config.entity.startsWith('weather.')) {
+    throw new Error('Please, define a weather entity in the card config');
+  }
+  if (config.forecast?.type && !['daily', 'hourly'].includes(config.forecast.type)) {
+    throw new Error('Forecast type must be daily or hourly');
+  }
+  if (config.mode && !MODES.includes(config.mode)) {
+    throw new Error('Mode must be detailed, compact or auto');
+  }
+  const compare = config.forecast?.compare_entity;
+  if (compare !== undefined && compare !== '' && (typeof compare !== 'string' || !compare.startsWith('weather.'))) {
+    throw new Error('forecast.compare_entity must be a weather entity');
+  }
+  if (config.aqi_scale && !['eu', 'us'].includes(config.aqi_scale)) {
+    throw new Error('aqi_scale must be eu or us');
+  }
+}
 
 function withAlpha(color, alpha) {
   const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(color || '');
@@ -112,19 +136,20 @@ static getStubConfig(hass, unusedEntities, allEntities) {
       _typeOverride: { state: true },
       _compact: { state: true },
       _warnings: { state: true },
+      _air: { state: true },
+      _zoom: { state: true },
+      compareForecasts: { type: Array },
     };
   }
 
 setConfig(config) {
-  if (!config || typeof config.entity !== 'string' || !config.entity.startsWith('weather.')) {
-    throw new Error('Please, define a weather entity in the card config');
+  validateConfig(config);
+  if (config.expanded !== undefined && config.expanded !== null && typeof config.expanded !== 'boolean'
+    && !expandedOptions(config)) {
+    throw new Error('expanded must be true, false or an object with options of the large view');
   }
-  if (config.forecast?.type && !['daily', 'hourly'].includes(config.forecast.type)) {
-    throw new Error('Forecast type must be daily or hourly');
-  }
-  if (config.mode && !MODES.includes(config.mode)) {
-    throw new Error('Mode must be detailed, compact or auto');
-  }
+  if (expandedOptions(config)) validateConfig(buildExpandedConfig(config));
+  this._rawConfig = config;
   const cardConfig = {
     mode: 'detailed',
     compact_width: 400,
@@ -161,6 +186,7 @@ setConfig(config) {
       '12hourformat': false,
       interactive: true,
       show_now_marker: true,
+      compare_color: 'rgba(171, 130, 255, 1.0)',
       ...config.forecast,
     },
     units: {
@@ -173,12 +199,14 @@ setConfig(config) {
 
   this._userForecast = { ...(config.forecast || {}) };
   this._typeOverride = null;
+  this._zoom = { start: 0, count: 0 };
   this._mainActions?.cleanup();
   this._rowActions?.cleanup();
   this._mainActions = actionHandlers(this, { tap: { action: 'more-info' } });
   this._rowActions = actionHandlers(this, { tap: { action: 'more-info' } });
   this.config = cardConfig;
   if (this._hass) this.hass = this._hass;
+  this._expanded?.reconfigure();
 }
 
 set hass(hass) {
@@ -210,10 +238,14 @@ set hass(hass) {
   this.wind_gust_speed = value('wind_gust_speed', 'wind_gust_speed');
   this.visibility = value('visibility', 'visibility');
   this.description = value('description', 'description', false);
+  this.moonSensor = this.config.moon ? hass.states[this.config.moon]?.state : undefined;
+  const air = readAir(hass.states, this.config);
+  if (JSON.stringify(air) !== JSON.stringify(this._air || null)) this._air = air;
   const warnings = this.config.warning_entities?.length
     ? parseWarnings(hass.states, this.config.warning_entities) : [];
   if (JSON.stringify(warnings) !== JSON.stringify(this._warnings || [])) this._warnings = warnings;
   this.subscribeForecastEvents();
+  this._expanded?.sync();
 }
 
 get weatherAvailable() {
@@ -273,6 +305,19 @@ supportsType(type) {
   return this.supportsFeature(type === 'hourly' ? WeatherEntityFeature.FORECAST_HOURLY : WeatherEntityFeature.FORECAST_DAILY);
 }
 
+/** Second weather entity for the comparison line, null when not configured or the same as the main entity. */
+get compareEntity() {
+  const id = this.config?.forecast?.compare_entity;
+  return id && id !== this.config.entity ? id : null;
+}
+
+compareSupports(type) {
+  const state = this._hass?.states?.[this.compareEntity];
+  if (!state?.attributes || ['unavailable', 'unknown'].includes(state.state)) return false;
+  const feature = type === 'hourly' ? WeatherEntityFeature.FORECAST_HOURLY : WeatherEntityFeature.FORECAST_DAILY;
+  return ((state.attributes.supported_features || 0) & feature) !== 0;
+}
+
 subscribeForecastEvents() {
   const connection = this._hass?.connection;
   if (!this.isConnected || !connection || !this.config || !this.weatherAvailable) {
@@ -286,55 +331,61 @@ subscribeForecastEvents() {
     this.forecastError = `This weather entity does not support ${type} forecasts.`;
     return;
   }
-  const wanted = new Set([type]);
-  if (this.config.show_hints && this.supportsType('hourly')) wanted.add('hourly');
+  // Requests are keyed by forecast type; the comparison source uses "cmp:<type>".
+  const wanted = new Map([[type, entity]]);
+  if ((this.config.show_hints || this.config.measured_temperature) && this.supportsType('hourly')) wanted.set('hourly', entity);
+  if (this.compareEntity && this.compareSupports(type)) wanted.set(`cmp:${type}`, this.compareEntity);
   for (const [key, request] of this._requests) {
-    if (!wanted.has(key) || request.connection !== connection || request.entity !== entity) this.unsubscribeType(key);
+    if (!wanted.has(key) || request.connection !== connection || request.entity !== wanted.get(key)) this.unsubscribeType(key);
   }
   this.forecastError = '';
-  for (const key of wanted) {
-    if (!this._requests.has(key)) this.subscribeType(key, connection, entity);
+  for (const [key, wantedEntity] of wanted) {
+    if (!this._requests.has(key)) this.subscribeType(key, connection, wantedEntity);
   }
   this.forecasts = this._requests.get(type)?.items || [];
   this.hourlyForecasts = this._requests.get('hourly')?.items || [];
+  this.compareForecasts = this._requests.get(`cmp:${type}`)?.items || this._noCompare;
 }
 
-subscribeType(type, connection, entity) {
+subscribeType(key, connection, entity) {
+  const type = key.replace('cmp:', '');
   const request = { connection, entity, type, unsubscribe: null, items: [] };
-  this._requests.set(type, request);
+  this._requests.set(key, request);
   // subscribeMessage can resolve after the card has disconnected or changed config.
   Promise.resolve().then(() => {
-    if (this._requests.get(type) !== request) return;
+    if (this._requests.get(key) !== request) return;
     return connection.subscribeMessage(event => {
-      if (this._requests.get(type) !== request || !this.isConnected) return;
+      if (this._requests.get(key) !== request || !this.isConnected) return;
       request.items = Array.isArray(event?.forecast) ? event.forecast.filter(item =>
         item && Number.isFinite(Date.parse(item.datetime))) : [];
-      if (type === this.forecastType) { this.forecasts = request.items; this.forecastError = ''; }
-      if (type === 'hourly') this.hourlyForecasts = request.items;
+      if (key === this.forecastType) { this.forecasts = request.items; this.forecastError = ''; }
+      if (key === 'hourly') this.hourlyForecasts = request.items;
+      if (key === `cmp:${this.forecastType}`) this.compareForecasts = request.items;
     }, { type: 'weather/subscribe_forecast', forecast_type: type, entity_id: entity });
   }).then(unsubscribe => {
-    if (this._requests.get(type) === request) request.unsubscribe = unsubscribe;
+    if (this._requests.get(key) === request) request.unsubscribe = unsubscribe;
     else if (typeof unsubscribe === 'function') unsubscribe();
   }).catch(() => {
-    if (this._requests.get(type) !== request) return;
-    this._requests.delete(type);
-    if (type === this.forecastType) {
+    if (this._requests.get(key) !== request) return;
+    this._requests.delete(key);
+    if (key === this.forecastType) {
       this.forecastError = 'Forecast unavailable. Waiting for the next update to retry.';
       this.forecasts = [];
     }
   });
 }
 
-unsubscribeType(type) {
-  const request = this._requests.get(type);
-  this._requests.delete(type);
+unsubscribeType(key) {
+  const request = this._requests.get(key);
+  this._requests.delete(key);
   if (request?.unsubscribe) request.unsubscribe();
 }
 
 unsubscribeForecastEvents() {
-  for (const type of [...this._requests.keys()]) this.unsubscribeType(type);
+  for (const key of [...this._requests.keys()]) this.unsubscribeType(key);
   if (this.forecasts?.length) this.forecasts = [];
   if (this.hourlyForecasts?.length) this.hourlyForecasts = [];
+  if (this.compareForecasts?.length) this.compareForecasts = this._noCompare;
 }
 
 supportsFeature(feature) {
@@ -345,12 +396,22 @@ constructor() {
   super();
   this.forecasts = [];
   this.hourlyForecasts = [];
+  this._noCompare = [];
+  this.compareForecasts = this._noCompare;
   this.forecastError = '';
   this.forecastItems = 1;
   this._requests = new Map();
   this._typeOverride = null;
   this._compact = false;
   this._warnings = [];
+  this._air = null;
+  this._zoom = { start: 0, count: 0 };
+  this._expanded = new ExpandedView(this);
+}
+
+/** Opens the large view (expand icon, double click, or the `expand` action). */
+openExpanded() {
+  this._expanded.open();
 }
 
 connectedCallback() {
@@ -378,6 +439,7 @@ disconnectedCallback() {
   this._rotateTimer = null;
   this._mainActions?.cleanup();
   this._rowActions?.cleanup();
+  this._expanded?.close();
   this.destroyChart();
 }
 
@@ -419,6 +481,7 @@ updateClock() {
 selectType(type, byUser = false) {
   if (!this.supportsType(type) || type === this.forecastType) return;
   this._typeOverride = type;
+  this._zoom = { start: 0, count: 0 };
   this.forecasts = this._requests.get(type)?.items || [];
   this.subscribeForecastEvents();
   if (byUser) this.syncRotation();
@@ -450,7 +513,7 @@ updated(changed) {
   }
   if (changed.has('weather') && this.config?.forecast?.auto_rotate_seconds && !this._rotateTimer) this.syncRotation();
   const themeChanged = changed.has('_hass') && changed.get('_hass')?.themes !== this._hass?.themes;
-  if (themeChanged || ['config', 'weather', 'forecasts', 'forecastItems', 'language', '_compact', '_typeOverride', 'sun']
+  if (themeChanged || ['config', 'weather', 'forecasts', 'compareForecasts', 'forecastItems', 'language', '_compact', '_typeOverride', 'sun', '_zoom']
     .some(key => changed.has(key))) {
     this.drawChart();
   }
@@ -758,6 +821,25 @@ drawChart({ config, language, weather } = this) {
     });
   }
 
+  const compareDataset = (kind, label, values) => ({
+    mnKind: 'compare', label, type: 'line', yAxisID: 'TempAxis', data: values, borderColor: f.compare_color,
+    backgroundColor: f.compare_color, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 4,
+    datalabels: { display: false },
+  });
+  if (data.compareHigh.some(value => value != null)) {
+    datasets.push(compareDataset('high', `${this.compareName} ${this.ll('tempHi')}`, data.compareHigh));
+    if (data.compareLow.some(value => value != null)) {
+      datasets.push(compareDataset('low', `${this.compareName} ${this.ll('tempLo')}`, data.compareLow));
+    }
+  }
+  const differenceFormatter = new Intl.NumberFormat(language, { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+  const differenceLines = index => {
+    const mine = data.tempHigh[index];
+    const other = data.compareHigh[index];
+    if (mine == null || other == null) return [];
+    return [`${this.ll('difference')}: ${differenceFormatter.format(mine - other)}°`];
+  };
+
   const chart_text_color = (f.chart_text_color === 'auto') ? textColor : f.chart_text_color;
 
   if (f.style === 'style2') {
@@ -915,7 +997,7 @@ drawChart({ config, language, weather } = this) {
               timeZone: this.timeZone,
             }),
             label: tooltipLabel,
-            afterBody: (items) => this.tooltipDetails(data.forecast[items[0].dataIndex], { skipWind: showWind }),
+            afterBody: (items) => [...this.tooltipDetails(data.forecast[items[0].dataIndex], { skipWind: showWind }), ...differenceLines(items[0].dataIndex)],
           },
         },
       },
@@ -939,7 +1021,8 @@ tooltipDetails(item, { skipWind = false } = {}) {
   return lines;
 }
 
-get visibleForecasts() {
+/** Forecast entries after the period options (hours, days, number), before zooming. */
+get baseForecasts() {
   const type = this.forecastType;
   const f = this.config.forecast;
   const cutoff = (type === 'hourly' ? 1 : 24) * 3600000;
@@ -956,6 +1039,40 @@ get visibleForecasts() {
   return items.slice(0, this.forecastItems);
 }
 
+/** Entries shown now: the period options, narrowed by the zoom buttons. */
+get visibleForecasts() {
+  const all = this.baseForecasts;
+  const { start, count } = this._zoom;
+  if (!count || count >= all.length) return all;
+  const from = Math.max(0, Math.min(start, all.length - count));
+  return all.slice(from, from + count);
+}
+
+get zoomed() {
+  return this._zoom.count > 0 && this._zoom.count < this.baseForecasts.length;
+}
+
+/** Zoom in (factor < 1) or out (factor > 1) around the centre of the visible part. */
+zoomBy(factor) {
+  const total = this.baseForecasts.length;
+  const current = this._zoom.count && this._zoom.count < total ? this._zoom.count : total;
+  const next = Math.max(3, Math.min(total, Math.round(current * factor)));
+  const start = (this._zoom.count ? this._zoom.start : 0) + Math.floor((current - next) / 2);
+  this._zoom = next >= total ? { start: 0, count: 0 } : { start: Math.max(0, Math.min(start, total - next)), count: next };
+}
+
+panBy(direction) {
+  const total = this.baseForecasts.length;
+  const count = this._zoom.count;
+  if (!count || count >= total) return;
+  const step = Math.max(1, Math.floor(count / 2));
+  this._zoom = { start: Math.max(0, Math.min(this._zoom.start + direction * step, total - count)), count };
+}
+
+resetZoom() {
+  this._zoom = { start: 0, count: 0 };
+}
+
 computeForecastData({ config } = this) {
   const forecast = this.visibleForecasts;
   const f = this.ef;
@@ -966,12 +1083,18 @@ computeForecastData({ config } = this) {
   };
   const tempHigh = forecast.map(item => temperature(item.temperature));
   const tempLow = forecast.map(item => temperature(item.templow));
-  const temperatures = [...tempHigh, ...tempLow].filter(value => value != null);
+  const matched = this.compareEntity && this.compareForecasts?.length
+    ? alignForecast(forecast, this.compareForecasts, this.forecastType === 'hourly', this.timeZone) : [];
+  const compareHigh = matched.map(item => item ? temperature(item.temperature) : null);
+  const compareLow = matched.map(item => item ? temperature(item.templow) : null);
+  const temperatures = [...tempHigh, ...tempLow, ...compareHigh, ...compareLow].filter(value => value != null);
   return {
     forecast,
     dateTime: forecast.map(item => item.datetime),
     tempHigh,
     tempLow,
+    compareHigh,
+    compareLow,
     precip: forecast.map(item => number(f.precipitation_type === 'probability'
       ? item.precipitation_probability : item.precipitation)),
     windSpeed: forecast.map(item => this.speed(item.wind_speed) ?? null),
@@ -998,6 +1121,7 @@ computeForecastData({ config } = this) {
       `;
     }
     const f = this.ef;
+    const expandIcon = expandedTriggers(config).includes('icon');
     const style = [
       `--mn-icon-size:${config.icons_size}px`,
       `--mn-temp-size:${config.current_temp_size}px`,
@@ -1008,25 +1132,207 @@ computeForecastData({ config } = this) {
       `--mn-label-size:${Number(f.labels_font_size) || 11}px`,
     ].join(';');
     return html`
-      <ha-card header=${ifDefined(config.title)} class=${this.compact ? 'compact' : ''}>
+      <ha-card header=${ifDefined(config.title)} class=${[this.compact ? 'compact' : '', expandIcon ? 'has-expand' : ''].join(' ').trim()}
+        @dblclick=${this.onDoubleClick}>
+        ${expandIcon ? html`
+          <button type="button" class="expand-button" aria-label=${this.ll('expandLabel')} title=${this.ll('expandLabel')}
+            @click=${() => this.openExpanded()}>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 2h5v5M7 16H2v-5M16 2l-5.5 5.5M2 16l5.5-5.5"/></svg>
+          </button>` : nothing}
         <div class="card" style=${style}>
           ${this.renderWarnings()}
           ${this.renderMain()}
           ${this.renderHintsRow()}
           ${this.renderAttributes()}
+          ${this.renderMoon()}
+          ${this.renderAir()}
+          ${this.renderMeasured()}
           ${this.forecastError || !this.visibleForecasts.length ? html`
             <div class="forecast-status" role="status">${this.forecastError || 'No forecast data available.'}</div>
           ` : ''}
+          ${this.renderZoom()}
           <div class="chart-container" ?hidden=${!this.visibleForecasts.length}>
             <canvas id="forecastChart"></canvas>
           </div>
+          ${this.renderLimitNotice()}
+          ${this.renderCompare()}
           ${this.renderForecastConditionIcons()}
           ${this.renderWind()}
+          ${this.renderTable()}
           ${this.renderLastUpdated()}
         </div>
       </ha-card>
     `;
   }
+
+/** Double click on free areas (not on the main section or the icon rows, which have their own actions). */
+onDoubleClick = event => {
+  if (!expandedTriggers(this.config).includes('double_tap')) return;
+  const own = event.composedPath().some(node => node.classList
+    && (node.classList.contains('main') || node.classList.contains('conditions') || node.classList.contains('expand-button')));
+  if (!own) this.openExpanded();
+};
+
+/** Text when the source delivers fewer days or hours than the options ask for, otherwise null. */
+get limitNotice() {
+  const f = this.config.forecast;
+  const items = this.forecasts || [];
+  if (!items.length || this.forecastError) return null;
+  const hourly = this.forecastType === 'hourly';
+  const asked = Math.max(Number(f.number_of_forecasts) || 0, Number(hourly ? f.hours : f.days) || 0);
+  const delivered = hourly ? items.filter(item => Date.parse(item.datetime) >= Date.now() - 3600000).length : items.length;
+  return asked > delivered ? this.text(hourly ? 'limitHours' : 'limitDays', { count: delivered }) : null;
+}
+
+renderLimitNotice() {
+  const notice = this.limitNotice;
+  return notice ? html`<div class="forecast-note" role="note">${notice}</div>` : nothing;
+}
+
+renderZoom() {
+  if (this.config.forecast.zoom !== true || this.baseForecasts.length < 4) return nothing;
+  const total = this.baseForecasts.length;
+  const { start, count } = this._zoom;
+  const zoomed = this.zoomed;
+  const button = (label, icon, action, disabled) => html`
+    <button type="button" class="zoom-button" aria-label=${this.ll(label)} title=${this.ll(label)}
+      ?disabled=${disabled} @click=${action}><ha-icon icon=${icon}></ha-icon></button>`;
+  return html`<div class="zoom-bar" role="group" aria-label=${this.ll('zoomIn')}>
+    ${button('panBack', 'mdi:chevron-left', () => this.panBy(-1), !zoomed || start <= 0)}
+    ${button('zoomOut', 'mdi:magnify-minus-outline', () => this.zoomBy(2), !zoomed)}
+    ${button('zoomIn', 'mdi:magnify-plus-outline', () => this.zoomBy(0.5), (zoomed ? count : total) <= 3)}
+    ${button('panForward', 'mdi:chevron-right', () => this.panBy(1), !zoomed || start + count >= total)}
+    ${button('zoomReset', 'mdi:fit-to-screen-outline', () => this.resetZoom(), !zoomed)}
+  </div>`;
+}
+
+renderTable() {
+  const f = this.ef;
+  const items = this.visibleForecasts;
+  if (f.show_table !== true || !items.length) return nothing;
+  const hourly = this.forecastType === 'hourly';
+  const has = key => items.some(item => item[key] != null && item[key] !== '');
+  const number = (value, digits = 1) => {
+    if (value == null || value === '' || !Number.isFinite(Number(value))) return '—';
+    const factor = 10 ** digits;
+    return String(Math.round(Number(value) * factor) / factor);
+  };
+  const temperature = value => number(value, f.round_temp ? 0 : 1);
+  const when = item => {
+    const date = new Date(item.datetime);
+    const day = date.toLocaleDateString(this.language, { weekday: 'short', timeZone: this.timeZone });
+    return hourly ? `${day} ${this.formatTime(date)}`
+      : `${day} ${date.toLocaleDateString(this.language, { day: 'numeric', month: 'short', timeZone: this.timeZone })}`;
+  };
+  const columns = {
+    condition: has('condition'), precipitation: has('precipitation'), probability: has('precipitation_probability'),
+    wind: has('wind_speed'), humidity: has('humidity'),
+  };
+  const precipUnit = this.weather.attributes.precipitation_unit || '';
+  return html`
+    <div class="forecast-table" tabindex="0" role="region" aria-label=${this.ll('forecast')}>
+      <table>
+        <thead><tr>
+          <th></th>
+          ${columns.condition ? html`<th></th>` : ''}
+          <th>${this.ll('tempHi')}</th>
+          ${columns.precipitation ? html`<th>${this.ll('precip')}${precipUnit ? html` <span class="unit">${precipUnit}</span>` : ''}</th>` : ''}
+          ${columns.probability ? html`<th>${this.ll('probability')}</th>` : ''}
+          ${columns.wind ? html`<th>${this.ll('wind')} <span class="unit">${this.speedLabel()}</span></th>` : ''}
+          ${columns.humidity ? html`<th>${this.ll('humidity')}</th>` : ''}
+        </tr></thead>
+        <tbody>${items.map(item => html`<tr>
+          <th scope="row">${when(item)}</th>
+          ${columns.condition ? html`<td class="condition">${item.condition ? (this.ll(item.condition) !== item.condition ? this.ll(item.condition) : item.condition) : '—'}</td>` : ''}
+          <td>${temperature(item.temperature)}°${has('templow') ? html` / ${temperature(item.templow)}°` : ''}</td>
+          ${columns.precipitation ? html`<td>${number(item.precipitation)}</td>` : ''}
+          ${columns.probability ? html`<td>${number(item.precipitation_probability, 0)} %</td>` : ''}
+          ${columns.wind ? html`<td>${(() => { const speed = this.speed(item.wind_speed); const dir = this.getWindDir(item.wind_bearing); return html`${Number.isFinite(speed) ? speed : '—'}${dir ? html` ${dir}` : ''}`; })()}</td>` : ''}
+          ${columns.humidity ? html`<td>${number(item.humidity, 0)} %</td>` : ''}
+        </tr>`)}</tbody>
+      </table>
+    </div>`;
+}
+
+renderMeasured() {
+  const id = this.config.measured_temperature;
+  if (!id) return nothing;
+  const state = this._hass?.states?.[id];
+  const hourly = this.hourlyForecasts?.length ? this.hourlyForecasts : (this.forecastType === 'hourly' ? this.forecasts : []);
+  const deviation = measuredDeviation({
+    state: state?.state, unit: state?.attributes?.unit_of_measurement, entityUnit: this.temperatureUnit, items: hourly, now: Date.now(),
+  });
+  if (!deviation) return nothing;
+  const sign = new Intl.NumberFormat(this.language, { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+  return html`
+    <div class="air">
+      <button type="button" class="air-chip measured-chip" @click=${() => this._fire('hass-more-info', { entityId: id })}>
+        <ha-icon icon="mdi:thermometer-check"></ha-icon>
+        <span>${this.ll('measured')} <b>${deviation.measured}°</b></span>
+        <span class="air-level">${this.ll('forecast')} ${deviation.forecast}°</span>
+        <b>${sign.format(deviation.delta)}°</b>
+      </button>
+    </div>`;
+}
+
+get compareName() {
+  const id = this.compareEntity;
+  return this._hass?.states?.[id]?.attributes?.friendly_name || id || '';
+}
+
+renderCompare() {
+  if (!this.compareEntity) return nothing;
+  if (!this.compareSupports(this.forecastType)) {
+    return html`<div class="forecast-status" role="status">${this.ll('compareUnavailable')}</div>`;
+  }
+  if (!this.compareForecasts?.length) return nothing;
+  return html`<div class="compare-legend">
+    <span class="compare-line" style="border-color:${this.config.forecast.compare_color}"></span>${this.compareName}</div>`;
+}
+
+renderAir() {
+  const air = this._air;
+  if (!air) return nothing;
+  const details = this.config.show_air_quality_details === true && !this.compact;
+  const level = air.value === undefined ? null : aqiLevel(air.value, air.scale);
+  const more = id => id && this._fire('hass-more-info', { entityId: id });
+  const item = entry => html`<span class="air-item" title=${entry.label}>
+    <span class="air-name">${entry.label}</span> ${entry.value === undefined ? '—' : html`${Math.round(entry.value * 10) / 10}${entry.unit ? html` <span class="air-unit">${entry.unit}</span>` : ''}`}
+  </span>`;
+  return html`
+    <div class="air">
+      ${air.entity ? html`
+        <button type="button" class="air-chip" aria-label=${this.ll('airQuality')} @click=${() => more(air.entity)}>
+          <span class="air-dot" style=${level ? `background:${level.color}` : ''}></span>
+          <span>${this.ll('airQuality')}</span>
+          <b>${level ? air.value : '—'}</b>
+          ${level ? html`<span class="air-level">${this.ll(level.key)}</span>` : ''}
+        </button>` : ''}
+      ${details ? html`${air.details.map(item)}${air.pollen.length ? html`<span class="air-group">${this.ll('pollen')}</span>${air.pollen.map(item)}` : ''}` : ''}
+    </div>`;
+}
+
+renderMoon() {
+  if (this.config.show_moon !== true || this.compact) return nothing;
+  const config = this.config;
+  const now = new Date();
+  const computed = moonPhase(now);
+  const fromSensor = phaseFromSensor(this.moonSensor);
+  const phase = fromSensor ?? computed.phase;
+  const dayMonth = date => date.toLocaleDateString(this.language, { weekday: 'short', day: 'numeric', month: 'short', timeZone: this.timeZone });
+  const events = config.show_moon_events === true && !this.compact ? nextMoonEvents(now) : null;
+  return html`
+    <div class="moon-row">
+      <div class="moon" title=${this.ll(MOON_PHASE_KEYS[phase])}>
+        <ha-icon icon=${MOON_ICONS[phase]}></ha-icon> ${this.ll(MOON_PHASE_KEYS[phase])}${fromSensor === undefined ? html` · ${computed.illumination} %` : ''}
+      </div>
+      ${events ? html`
+        <div class="moon-event" title=${this.ll('moonFull')}><ha-icon icon="mdi:moon-full"></ha-icon> ${dayMonth(events.full)}</div>
+        <div class="moon-event" title=${this.ll('moonNew')}><ha-icon icon="mdi:moon-new"></ha-icon> ${dayMonth(events.new)}</div>` : ''}
+    </div>`;
+}
 
 renderWarnings() {
   if (!this.config.warning_entities?.length || !this._warnings.length) return nothing;

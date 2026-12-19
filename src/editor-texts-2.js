@@ -31,6 +31,9 @@ export default {
     'Подсказки и предупреждения', 'Действия', 'Единицы', 'Альтернативные сущности', 'Единица давления',
     'Единица скорости ветра', 'По умолчанию из сущности погоды',
     'Показывать УФ-индекс',
+    'Крупный вид', 'Малая карточка', 'Показывать значок увеличения', 'Открывать двойным щелчком или двойным касанием', 'Наследовать незаданные параметры от малой карточки', 'У крупного вида свои настройки. Пустые поля следуют малой карточке, пока наследование не отключено.', 'Открыть крупный вид',
+    'Показывать фазу луны', 'Показывать ближайшее полнолуние и новолуние', 'Датчик фазы луны (необязательно, интеграция Moon)', 'Качество воздуха', 'Сущность качества воздуха или датчик AQI', 'Датчик мелких частиц PM2,5', 'Датчик мелких частиц PM10', 'Датчик озона', 'Датчик диоксида азота', 'Датчик диоксида серы', 'Датчики пыльцы (через запятую)', 'Шкала AQI', 'Европейская (EAQI)', 'США (AQI)', 'Показывать подробности о качестве воздуха', 'Сущность погоды для сравнения (второй источник)',
+    'Датчик измеренной температуры (сравнение с прогнозом)', 'Показывать таблицу прогноза', 'Показывать кнопки масштаба',
   ],
   sv: [
     'Visa huvuddel', 'Visa temperatur', 'Visa aktuellt väder', 'Visa attribut', 'Visa luftfuktighet',
@@ -63,6 +66,9 @@ export default {
     'Tips och varningar', 'Åtgärder', 'Enheter', 'Alternativa entiteter', 'Tryckenhet',
     'Enhet för vindhastighet', 'Väderentitetens standard',
     'Visa UV-index',
+    'Stor vy', 'Litet kort', 'Visa expandera-ikon', 'Öppna med dubbelklick eller dubbeltryck', 'Ärv ej angivna alternativ från det lilla kortet', 'Den stora vyn har egna inställningar. Tomma fält följer det lilla kortet så länge arv inte är avstängt.', 'Öppna stor vy',
+    'Visa månfas', 'Visa nästa fullmåne och nymåne', 'Sensor för månfas (valfri, Moon-integration)', 'Luftkvalitet', 'Luftkvalitetsentitet eller AQI-sensor', 'Sensor för partiklar PM2,5', 'Sensor för partiklar PM10', 'Ozonsensor', 'Kvävedioxidsensor', 'Svaveldioxidsensor', 'Pollensensorer (kommaseparerade)', 'AQI-skala', 'Europeisk (EAQI)', 'USA (AQI)', 'Visa detaljer om luftkvalitet', 'Jämförande väderentitet (andra källan)',
+    'Sensor för uppmätt temperatur (jämförelse med prognosen)', 'Visa prognostabell', 'Visa zoomknappar',
   ],
   fr: [
     'Afficher la section principale', 'Afficher la température', 'Afficher la condition actuelle', 'Afficher les attributs', 'Afficher l\'humidité',
@@ -95,6 +101,9 @@ export default {
     'Conseils et alertes', 'Actions', 'Unités', 'Entités alternatives', 'Unité de pression',
     'Unité de vitesse du vent', 'Par défaut de l\'entité météo',
     'Afficher l\'indice UV',
+    'Grande vue', 'Petite carte', 'Afficher l’icône d’agrandissement', 'Ouvrir par double clic ou double appui', 'Hériter de la petite carte les options non définies', 'La grande vue a ses propres réglages. Les champs vides suivent la petite carte tant que l’héritage n’est pas désactivé.', 'Ouvrir la grande vue',
+    'Afficher la phase de la lune', 'Afficher la prochaine pleine lune et nouvelle lune', 'Capteur de phase de la lune (facultatif, intégration Moon)', 'Qualité de l’air', 'Entité de qualité de l’air ou capteur AQI', 'Capteur de particules fines PM2,5', 'Capteur de particules fines PM10', 'Capteur d’ozone', 'Capteur de dioxyde d’azote', 'Capteur de dioxyde de soufre', 'Capteurs de pollen (séparés par des virgules)', 'Échelle AQI', 'Européenne (EAQI)', 'États-Unis (AQI)', 'Afficher les détails de la qualité de l’air', 'Entité météo de comparaison (seconde source)',
+    'Capteur de température mesurée (comparaison avec la prévision)', 'Afficher le tableau des prévisions', 'Afficher les boutons de zoom',
   ],
   pl: [
     'Pokaż sekcję główną', 'Pokaż temperaturę', 'Pokaż aktualne warunki', 'Pokaż atrybuty', 'Pokaż wilgotność',
@@ -127,6 +136,9 @@ export default {
     'Wskazówki i ostrzeżenia', 'Akcje', 'Jednostki', 'Encje alternatywne', 'Jednostka ciśnienia',
     'Jednostka prędkości wiatru', 'Domyślna z encji pogody',
     'Pokaż indeks UV',
+    'Duży widok', 'Mała karta', 'Pokaż ikonę powiększenia', 'Otwórz podwójnym kliknięciem lub dotknięciem', 'Przejmij nieustawione opcje z małej karty', 'Duży widok ma własne ustawienia. Puste pola podążają za małą kartą, dopóki dziedziczenie nie zostanie wyłączone.', 'Otwórz duży widok',
+    'Pokaż fazę księżyca', 'Pokaż następną pełnię i nów', 'Czujnik fazy księżyca (opcjonalny, integracja Moon)', 'Jakość powietrza', 'Encja jakości powietrza lub czujnik AQI', 'Czujnik pyłu PM2,5', 'Czujnik pyłu PM10', 'Czujnik ozonu', 'Czujnik dwutlenku azotu', 'Czujnik dwutlenku siarki', 'Czujniki pyłków (oddzielone przecinkami)', 'Skala AQI', 'Europejska (EAQI)', 'USA (AQI)', 'Pokaż szczegóły jakości powietrza', 'Encja pogody do porównania (drugie źródło)',
+    'Czujnik zmierzonej temperatury (porównanie z prognozą)', 'Pokaż tabelę prognozy', 'Pokaż przyciski powiększenia',
   ],
   nb: [
     'Vis hoveddel', 'Vis temperatur', 'Vis gjeldende vær', 'Vis attributter', 'Vis luftfuktighet',
@@ -159,6 +171,9 @@ export default {
     'Tips og varsler', 'Handlinger', 'Enheter', 'Alternative enheter', 'Trykkenhet',
     'Enhet for vindhastighet', 'Standard fra værenheten',
     'Vis UV-indeks',
+    'Stor visning', 'Lite kort', 'Vis utvid-ikon', 'Åpne med dobbeltklikk eller dobbelttrykk', 'Arv uangitte valg fra det lille kortet', 'Den store visningen har egne innstillinger. Tomme felt følger det lille kortet så lenge arv ikke er slått av.', 'Åpne stor visning',
+    'Vis månefase', 'Vis neste fullmåne og nymåne', 'Sensor for månefase (valgfri, Moon-integrasjon)', 'Luftkvalitet', 'Luftkvalitetsentitet eller AQI-sensor', 'Sensor for svevestøv PM2,5', 'Sensor for svevestøv PM10', 'Ozonsensor', 'Nitrogendioksidsensor', 'Svoveldioksidsensor', 'Pollensensorer (atskilt med komma)', 'AQI-skala', 'Europeisk (EAQI)', 'USA (AQI)', 'Vis detaljer om luftkvalitet', 'Sammenlignende værentitet (andre kilde)',
+    'Sensor for målt temperatur (sammenligning med prognosen)', 'Vis prognosetabell', 'Vis zoomknapper',
   ],
   da: [
     'Vis hovedafsnit', 'Vis temperatur', 'Vis aktuelt vejr', 'Vis attributter', 'Vis luftfugtighed',
@@ -191,6 +206,9 @@ export default {
     'Tips og varsler', 'Handlinger', 'Enheder', 'Alternative enheder', 'Trykenhed',
     'Enhed for vindhastighed', 'Standard fra vejrenheden',
     'Vis UV-indeks',
+    'Stor visning', 'Lille kort', 'Vis udvid-ikon', 'Åbn med dobbeltklik eller dobbelttryk', 'Arv ikke angivne indstillinger fra det lille kort', 'Den store visning har egne indstillinger. Tomme felter følger det lille kort, så længe arv ikke er slået fra.', 'Åbn stor visning',
+    'Vis månefase', 'Vis næste fuldmåne og nymåne', 'Sensor til månefase (valgfri, Moon-integration)', 'Luftkvalitet', 'Luftkvalitetsentitet eller AQI-sensor', 'Sensor til partikler PM2,5', 'Sensor til partikler PM10', 'Ozonsensor', 'Nitrogendioxidsensor', 'Svovldioxidsensor', 'Pollensensorer (adskilt med komma)', 'AQI-skala', 'Europæisk (EAQI)', 'USA (AQI)', 'Vis detaljer om luftkvalitet', 'Sammenlignende vejrentitet (anden kilde)',
+    'Sensor til målt temperatur (sammenligning med prognosen)', 'Vis prognosetabel', 'Vis zoomknapper',
   ],
   it: [
     'Mostra sezione principale', 'Mostra temperatura', 'Mostra condizione attuale', 'Mostra attributi', 'Mostra umidità',
@@ -223,5 +241,8 @@ export default {
     'Suggerimenti e allerte', 'Azioni', 'Unità', 'Entità alternative', 'Unità di pressione',
     'Unità della velocità del vento', 'Predefinito dell\'entità meteo',
     'Mostra indice UV',
+    'Vista ingrandita', 'Scheda piccola', 'Mostra icona di ingrandimento', 'Apri con doppio clic o doppio tocco', 'Eredita dalla scheda piccola le opzioni non impostate', 'La vista ingrandita ha impostazioni proprie. I campi vuoti seguono la scheda piccola finché l’ereditarietà non è disattivata.', 'Apri vista ingrandita',
+    'Mostra fase lunare', 'Mostra prossima luna piena e nuova', 'Sensore fase lunare (facoltativo, integrazione Moon)', 'Qualità dell’aria', 'Entità qualità dell’aria o sensore AQI', 'Sensore polveri PM2,5', 'Sensore polveri PM10', 'Sensore ozono', 'Sensore biossido di azoto', 'Sensore biossido di zolfo', 'Sensori polline (separati da virgole)', 'Scala AQI', 'Europea (EAQI)', 'USA (AQI)', 'Mostra dettagli qualità dell’aria', 'Entità meteo di confronto (seconda fonte)',
+    'Sensore della temperatura misurata (confronto con la previsione)', 'Mostra tabella delle previsioni', 'Mostra pulsanti di zoom',
   ],
 };

@@ -36,6 +36,9 @@ export const EN = [
   'Chart style', 'Settings pages', 'Main', 'Forecast', 'Chart',
   'Hints and warnings', 'Actions', 'Units', 'Alternate entities', 'Pressure unit',
   'Wind speed unit', 'Weather entity default', 'Show UV index',
+    'Large view', 'Small card', 'Show expand icon', 'Open on double click or double tap', 'Inherit unset options from the small card', 'The large view has its own settings. Fields left empty follow the small card unless inheriting is switched off.', 'Open large view',
+    'Show moon phase', 'Show next full and new moon', 'Moon phase sensor (optional, Moon integration)', 'Air quality', 'Air quality entity or AQI sensor', 'Fine dust PM2.5 sensor', 'Fine dust PM10 sensor', 'Ozone sensor', 'Nitrogen dioxide sensor', 'Sulphur dioxide sensor', 'Pollen sensors (separated by commas)', 'AQI scale', 'European (EAQI)', 'US (AQI)', 'Show air quality details', 'Comparison weather entity (second source)',
+    'Measured temperature sensor (compared with the forecast)', 'Show forecast table', 'Show zoom buttons',
 ];
 
 const TRANSLATIONS = { ...group1, ...group2, ...group3 };

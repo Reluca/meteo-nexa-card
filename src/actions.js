@@ -1,4 +1,4 @@
-// Tippen, Halten und Doppeltippen mit den Standardaktionen von Home Assistant.
+// Tippen, Halten und Doppeltippen mit den Standardaktionen von Home Assistant (plus `expand`: große Ansicht).
 const HOLD_MS = 500;
 const DOUBLE_MS = 250;
 
@@ -13,6 +13,9 @@ export function runAction(card, action) {
   switch (action.action) {
     case 'more-info':
       card._fire('hass-more-info', { entityId: entity });
+      break;
+    case 'expand':
+      card.openExpanded?.();
       break;
     case 'navigate':
       if (action.navigation_path) {

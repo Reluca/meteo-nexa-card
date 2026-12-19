@@ -1,6 +1,24 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.1.0 (2026-12-19)
+**Highlights:** large view, moon phase, air quality and pollen, comparison source, forecast table with zoom, measured
+temperature against forecast. New guide with ready-to-use YAML for the data sources. Everything is optional; existing
+configurations keep working unchanged.
+
+- New note under the chart when the weather entity delivers fewer days or hours than `days`, `hours` or `number_of_forecasts` ask for.
+- New **forecast table** (`forecast.show_table`) and **zoom buttons** (`forecast.zoom`), on by default in the large view.
+- New **measured against forecast** chip (`measured_temperature`): own sensor, forecast value for now and deviation.
+- New **moon phase** (`show_moon`): icon, name and illumination calculated in the card; next full and new moon (`show_moon_events`); optional sensor of the Moon integration (`moon`). Phase names in all languages.
+- New **air quality** (`air_quality`, `pm25`, `pm10`, `ozone`, `no2`, `so2`, `pollen`, `aqi_scale`, `show_air_quality_details`): chip with level and colour (European EAQI or US AQI), details for fine dust, gases and pollen. Editor page "Air quality".
+- New **comparison source** (`forecast.compare_entity`): temperature of a second weather entity as dashed lines with legend and difference in the tooltip.
+- The large view shows moon events and air quality details by default.
+- Docs: new page [data sources](docs/data-sources.md) with step-by-step instructions and ready-to-use YAML examples in `examples/` for extra weather sensors and for air quality and pollen (Open-Meteo, free, no API key). **Mention these examples in the release notes.**
+- Docs: note that `days`, `hours` and `number_of_forecasts` only limit the display; the weather entity decides how many entries exist.
+- New **large view**: expand icon (optional double click or double tap) opens a dialog with a second card that has its own settings in the `expanded:` block. Every card option can be set there; unset options follow the small card, or start from defaults with `expanded.inherit: false`. The small card is not changed.
+- New action `expand` for `tap_action`, `hold_action` and `double_tap_action`.
+- Editor: switch between "Small card" and "Large view" and edit all pages for either (all languages).
+
+## 1.0.0 (2026-12-18)
 - Modes `detailed`, `compact`, `auto` (by card width), responsive sizes.
 - Interactive chart: crosshair, enriched tooltip, "now" line, optional night shading.
 - Daily/hourly toggle, auto-rotation, `hours` / `days` ranges.
@@ -23,7 +41,7 @@
 - Credits for the animated icons (Meteocons, MIT; amCharts, CC BY 4.0).
 - Documentation: options, modes, audit, third-party licences, release checklist.
 
-## 0.1.0 (unreleased)
+## 0.1.0
 - First MeteoNexa Card build, based on VAdamec/weather-chart-card v2.5.0 (itself a fork of mlamberts78/weather-chart-card V2.4.11).
 - Renamed card type and elements to `meteo-nexa-card`; output file `dist/meteo-nexa-card.js`.
 - New icon, logo and banner (`images/`).
