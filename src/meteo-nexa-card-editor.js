@@ -131,11 +131,11 @@ class MeteoNexaCardEditor extends LitElement {
     this.emit(updateAt(this._config, this.path(key).split('.'), value === '' ? undefined : value));
   }
 
-  field(key, rawLabel, fallback = '', type = 'text', min = 0, max = undefined) {
+  field(key, rawLabel, fallback = '', type = 'text', min = 0, max = undefined, step = '1') {
     const label = this.t(rawLabel);
     return html`<label class="field">${label}
       <input name=${key} aria-label=${label} type=${type} .value=${String(this.value(key, fallback))}
-        min=${min} max=${max ?? ''} step=${type === 'number' ? '1' : 'any'}
+        min=${min} max=${max ?? ''} step=${type === 'number' ? step : 'any'}
         @change=${event => this.change(event, key)}>
     </label>`;
   }
@@ -164,6 +164,15 @@ class MeteoNexaCardEditor extends LitElement {
   renderMain() {
     return html`
       ${MAIN_SWITCHES.map(([key, label, fallback]) => this.toggle(key, label, fallback))}
+      ${this.select('header_layout', 'Header layout', [['default', 'Default'], ['classic', 'Classic (compact)']], 'default')}
+      ${this.value('show_last_changed', false) ? this.select('last_changed_source', 'Last changed source',
+        [['changed', 'Condition changed'], ['updated', 'Any attribute changed'], ['reported', 'Last reported']], 'changed') : ''}
+      ${this.value('show_sun', true) ? html`<div class="fields">
+        ${this.field('sun_latitude', 'Sun latitude (empty = Home Assistant)', '', 'number', -90, 90, 'any')}
+        ${this.field('sun_longitude', 'Sun longitude (empty = Home Assistant)', '', 'number', -180, 180, 'any')}
+        ${this.field('sun_timezone', 'Sun time zone (for example Europe/Berlin)')}
+      </div>` : ''}
+      ${this.toggle('show_hour_leading_zero', 'Show leading zero in hours', true)}
       ${this.value('show_time', false) ? html`
         ${this.toggle('show_time_seconds', 'Show seconds')}
         ${this.toggle('show_day', 'Show day')}
@@ -208,6 +217,7 @@ class MeteoNexaCardEditor extends LitElement {
       ${this.toggle('forecast.show_wind_direction_label', 'Show wind direction names')}
       ${this.toggle('forecast.show_wind_gust', 'Show wind gusts in forecast')}
       ${this.toggle('forecast.compact_precipitation_labels', 'Compact precipitation labels')}
+      ${this.toggle('forecast.highlight_today', 'Highlight today (daily forecast)')}
       ${this.toggle('forecast.round_temp', 'Round temperatures')}
       ${this.toggle('forecast.disable_animation', 'Disable chart animation')}
       ${this.select('forecast.precipitation_type', 'Precipitation type',
@@ -321,6 +331,7 @@ class MeteoNexaCardEditor extends LitElement {
     return html`
       <p>${this.t('Leave a field empty to use the weather entity. Enter a sensor entity ID or select a suggestion.')}</p>
       <datalist id="sensors">${sensors.map(id => html`<option value=${id}></option>`)}</datalist>
+      ${this.field('description_attribute', 'Description attribute (for example content)')}
       <div class="fields">${ALTERNATE_SENSORS.map(([key, label]) => html`
         <label class="field">${this.t(label)}
           <input name=${key} aria-label=${this.t(label)} list="sensors" .value=${this.value(key)}

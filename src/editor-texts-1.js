@@ -34,6 +34,7 @@ export default {
     'Große Ansicht', 'Kleine Karte', 'Erweiterungssymbol anzeigen', 'Mit Doppelklick oder Doppeltippen öffnen', 'Nicht gesetzte Optionen von der kleinen Karte übernehmen', 'Die große Ansicht hat eigene Einstellungen. Leere Felder folgen der kleinen Karte, solange die Übernahme nicht abgeschaltet ist.', 'Große Ansicht öffnen',
     'Mondphase anzeigen', 'Nächsten Voll- und Neumond anzeigen', 'Sensor für die Mondphase (optional, Moon-Integration)', 'Luftqualität', 'Luftqualitäts-Entity oder AQI-Sensor', 'Feinstaub-PM2,5-Sensor', 'Feinstaub-PM10-Sensor', 'Ozon-Sensor', 'Stickstoffdioxid-Sensor', 'Schwefeldioxid-Sensor', 'Pollen-Sensoren (durch Komma getrennt)', 'AQI-Skala', 'Europäisch (EAQI)', 'US (AQI)', 'Details zur Luftqualität anzeigen', 'Vergleichs-Wetterentity (zweite Quelle)',
     'Sensor für die gemessene Temperatur (Vergleich mit der Vorhersage)', 'Vorhersagetabelle anzeigen', 'Zoom-Schaltflächen anzeigen',
+    'Führende Null bei Stunden anzeigen', 'Quelle für „zuletzt geändert“', 'Zustand geändert', 'Beliebiges Attribut geändert', 'Zuletzt gemeldet', 'Breitengrad für Sonnenzeiten (leer = Home Assistant)', 'Längengrad für Sonnenzeiten (leer = Home Assistant)', 'Zeitzone für Sonnenzeiten (z. B. Europe/Berlin)', 'Kopfbereich-Layout', 'Klassisch (kompakt)', 'Heute hervorheben (Tagesvorhersage)', 'Attribut für die Beschreibung (z. B. content)',
   ],
   cs: [
     'Zobrazit hlavní část', 'Zobrazit teplotu', 'Zobrazit aktuální stav', 'Zobrazit atributy', 'Zobrazit vlhkost',
@@ -69,6 +70,7 @@ export default {
     'Velké zobrazení', 'Malá karta', 'Zobrazit ikonu rozbalení', 'Otevřít dvojitým kliknutím nebo klepnutím', 'Nenastavené volby převzít z malé karty', 'Velké zobrazení má vlastní nastavení. Prázdná pole se řídí malou kartou, pokud není převzetí vypnuto.', 'Otevřít velké zobrazení',
     'Zobrazit fázi měsíce', 'Zobrazit příští úplněk a nov', 'Senzor fáze měsíce (volitelný, integrace Moon)', 'Kvalita ovzduší', 'Entita kvality ovzduší nebo senzor AQI', 'Senzor jemného prachu PM2,5', 'Senzor jemného prachu PM10', 'Senzor ozonu', 'Senzor oxidu dusičitého', 'Senzor oxidu siřičitého', 'Senzory pylu (oddělené čárkami)', 'Škála AQI', 'Evropská (EAQI)', 'USA (AQI)', 'Zobrazit podrobnosti o kvalitě ovzduší', 'Srovnávací entita počasí (druhý zdroj)',
     'Senzor naměřené teploty (porovnání s předpovědí)', 'Zobrazit tabulku předpovědi', 'Zobrazit tlačítka zoomu',
+    'Zobrazit úvodní nulu u hodin', 'Zdroj pro „naposledy změněno“', 'Změněn stav', 'Změněn libovolný atribut', 'Naposledy nahlášeno', 'Zeměpisná šířka pro časy slunce (prázdné = Home Assistant)', 'Zeměpisná délka pro časy slunce (prázdné = Home Assistant)', 'Časové pásmo pro časy slunce (např. Europe/Berlin)', 'Rozvržení záhlaví', 'Klasické (kompaktní)', 'Zvýraznit dnešek (denní předpověď)', 'Atribut popisu (např. content)',
   ],
   sk: [
     'Zobraziť hlavnú časť', 'Zobraziť teplotu', 'Zobraziť aktuálny stav', 'Zobraziť atribúty', 'Zobraziť vlhkosť',
@@ -104,6 +106,7 @@ export default {
     'Veľké zobrazenie', 'Malá karta', 'Zobraziť ikonu rozbalenia', 'Otvoriť dvojitým kliknutím alebo ťuknutím', 'Nenastavené voľby prevziať z malej karty', 'Veľké zobrazenie má vlastné nastavenia. Prázdne polia sa riadia malou kartou, ak nie je preberanie vypnuté.', 'Otvoriť veľké zobrazenie',
     'Zobraziť fázu mesiaca', 'Zobraziť najbližší spln a nov', 'Senzor fázy mesiaca (voliteľný, integrácia Moon)', 'Kvalita ovzdušia', 'Entita kvality ovzdušia alebo senzor AQI', 'Senzor jemného prachu PM2,5', 'Senzor jemného prachu PM10', 'Senzor ozónu', 'Senzor oxidu dusičitého', 'Senzor oxidu siričitého', 'Senzory peľu (oddelené čiarkami)', 'Škála AQI', 'Európska (EAQI)', 'USA (AQI)', 'Zobraziť podrobnosti o kvalite ovzdušia', 'Porovnávacia entita počasia (druhý zdroj)',
     'Senzor nameranej teploty (porovnanie s predpoveďou)', 'Zobraziť tabuľku predpovede', 'Zobraziť tlačidlá priblíženia',
+    'Zobraziť úvodnú nulu pri hodinách', 'Zdroj pre „naposledy zmenené“', 'Zmenil sa stav', 'Zmenil sa ľubovoľný atribút', 'Naposledy nahlásené', 'Zemepisná šírka pre časy slnka (prázdne = Home Assistant)', 'Zemepisná dĺžka pre časy slnka (prázdne = Home Assistant)', 'Časové pásmo pre časy slnka (napr. Europe/Berlin)', 'Rozloženie hlavičky', 'Klasické (kompaktné)', 'Zvýrazniť dnešok (denná predpoveď)', 'Atribút popisu (napr. content)',
   ],
   nl: [
     'Hoofdgedeelte tonen', 'Temperatuur tonen', 'Huidige weersituatie tonen', 'Attributen tonen', 'Luchtvochtigheid tonen',
@@ -139,6 +142,7 @@ export default {
     'Grote weergave', 'Kleine kaart', 'Uitbreidingspictogram tonen', 'Openen met dubbelklik of dubbeltik', 'Niet ingestelde opties van de kleine kaart overnemen', 'De grote weergave heeft eigen instellingen. Lege velden volgen de kleine kaart, tenzij overnemen is uitgeschakeld.', 'Grote weergave openen',
     'Maanstand tonen', 'Volgende volle en nieuwe maan tonen', 'Sensor voor de maanstand (optioneel, Moon-integratie)', 'Luchtkwaliteit', 'Luchtkwaliteitsentiteit of AQI-sensor', 'Fijnstofsensor PM2,5', 'Fijnstofsensor PM10', 'Ozonsensor', 'Stikstofdioxidesensor', 'Zwaveldioxidesensor', 'Pollensensoren (gescheiden door komma\'s)', 'AQI-schaal', 'Europees (EAQI)', 'VS (AQI)', 'Details over luchtkwaliteit tonen', 'Vergelijkende weerentiteit (tweede bron)',
     'Sensor voor gemeten temperatuur (vergelijking met voorspelling)', 'Voorspellingstabel tonen', 'Zoomknoppen tonen',
+    'Voorloopnul bij uren tonen', 'Bron voor „laatst gewijzigd“', 'Toestand gewijzigd', 'Willekeurig attribuut gewijzigd', 'Laatst gemeld', 'Breedtegraad voor zonnetijden (leeg = Home Assistant)', 'Lengtegraad voor zonnetijden (leeg = Home Assistant)', 'Tijdzone voor zonnetijden (bijv. Europe/Berlin)', 'Indeling van de kop', 'Klassiek (compact)', 'Vandaag markeren (dagverwachting)', 'Attribuut voor de beschrijving (bijv. content)',
   ],
   es: [
     'Mostrar sección principal', 'Mostrar temperatura', 'Mostrar condición actual', 'Mostrar atributos', 'Mostrar humedad',
@@ -174,6 +178,7 @@ export default {
     'Vista ampliada', 'Tarjeta pequeña', 'Mostrar icono de ampliar', 'Abrir con doble clic o doble toque', 'Heredar de la tarjeta pequeña las opciones sin definir', 'La vista ampliada tiene sus propios ajustes. Los campos vacíos siguen a la tarjeta pequeña mientras no se desactive la herencia.', 'Abrir vista ampliada',
     'Mostrar fase lunar', 'Mostrar próxima luna llena y nueva', 'Sensor de fase lunar (opcional, integración Moon)', 'Calidad del aire', 'Entidad de calidad del aire o sensor AQI', 'Sensor de partículas PM2,5', 'Sensor de partículas PM10', 'Sensor de ozono', 'Sensor de dióxido de nitrógeno', 'Sensor de dióxido de azufre', 'Sensores de polen (separados por comas)', 'Escala AQI', 'Europea (EAQI)', 'EE. UU. (AQI)', 'Mostrar detalles de la calidad del aire', 'Entidad meteorológica de comparación (segunda fuente)',
     'Sensor de temperatura medida (comparación con el pronóstico)', 'Mostrar tabla de pronóstico', 'Mostrar botones de zoom',
+    'Mostrar cero inicial en las horas', 'Origen de «último cambio»', 'Estado cambiado', 'Cualquier atributo cambiado', 'Último informe', 'Latitud para las horas del sol (vacío = Home Assistant)', 'Longitud para las horas del sol (vacío = Home Assistant)', 'Zona horaria para las horas del sol (p. ej. Europe/Berlin)', 'Diseño de la cabecera', 'Clásico (compacto)', 'Resaltar hoy (previsión diaria)', 'Atributo de la descripción (p. ej. content)',
   ],
   fi: [
     'Näytä pääosio', 'Näytä lämpötila', 'Näytä nykyinen sää', 'Näytä attribuutit', 'Näytä kosteus',
@@ -209,6 +214,7 @@ export default {
     'Suuri näkymä', 'Pieni kortti', 'Näytä laajennuskuvake', 'Avaa kaksoisnapsautuksella tai kaksoisnäpäytyksellä', 'Peri asettamattomat asetukset pieneltä kortilta', 'Suurella näkymällä on omat asetuksensa. Tyhjät kentät seuraavat pientä korttia, ellei perintää ole poistettu käytöstä.', 'Avaa suuri näkymä',
     'Näytä kuun vaihe', 'Näytä seuraava täysikuu ja uusikuu', 'Kuun vaiheen anturi (valinnainen, Moon-integraatio)', 'Ilmanlaatu', 'Ilmanlaatuentiteetti tai AQI-anturi', 'Pienhiukkasanturi PM2,5', 'Pienhiukkasanturi PM10', 'Otsonianturi', 'Typpidioksidianturi', 'Rikkidioksidianturi', 'Siitepölyanturit (pilkulla erotettuina)', 'AQI-asteikko', 'Eurooppalainen (EAQI)', 'Yhdysvaltalainen (AQI)', 'Näytä ilmanlaadun tiedot', 'Vertailtava sääentiteetti (toinen lähde)',
     'Mitatun lämpötilan anturi (vertailu ennusteeseen)', 'Näytä ennustetaulukko', 'Näytä zoomauspainikkeet',
+    'Näytä tuntien etunolla', '„Viimeksi muuttunut“ -lähde', 'Tila muuttui', 'Mikä tahansa attribuutti muuttui', 'Viimeksi raportoitu', 'Leveysaste auringon ajoille (tyhjä = Home Assistant)', 'Pituusaste auringon ajoille (tyhjä = Home Assistant)', 'Aikavyöhyke auringon ajoille (esim. Europe/Berlin)', 'Yläosan asettelu', 'Klassinen (kompakti)', 'Korosta tämä päivä (päiväennuste)', 'Kuvauksen attribuutti (esim. content)',
   ],
   hu: [
     'Fő szakasz megjelenítése', 'Hőmérséklet megjelenítése', 'Aktuális állapot megjelenítése', 'Attribútumok megjelenítése', 'Páratartalom megjelenítése',
@@ -244,5 +250,6 @@ export default {
     'Nagy nézet', 'Kis kártya', 'Kibontás ikon megjelenítése', 'Megnyitás dupla kattintással vagy dupla koppintással', 'Be nem állított beállítások átvétele a kis kártyától', 'A nagy nézetnek saját beállításai vannak. Az üres mezők a kis kártyát követik, ha az átvétel nincs kikapcsolva.', 'Nagy nézet megnyitása',
     'Holdfázis megjelenítése', 'Következő telihold és újhold megjelenítése', 'Holdfázis-szenzor (opcionális, Moon integráció)', 'Levegőminőség', 'Levegőminőség-entitás vagy AQI-szenzor', 'PM2,5 szálló por szenzor', 'PM10 szálló por szenzor', 'Ózonszenzor', 'Nitrogén-dioxid szenzor', 'Kén-dioxid szenzor', 'Pollenszenzorok (vesszővel elválasztva)', 'AQI-skála', 'Európai (EAQI)', 'USA (AQI)', 'Levegőminőség részleteinek megjelenítése', 'Összehasonlító időjárás-entitás (második forrás)',
     'Mért hőmérséklet szenzor (összehasonlítás az előrejelzéssel)', 'Előrejelzési táblázat megjelenítése', 'Nagyítás gombok megjelenítése',
+    'Vezető nulla megjelenítése az óráknál', 'Az „utoljára változott” forrása', 'Az állapot változott', 'Bármely attribútum változott', 'Utoljára jelentve', 'Földrajzi szélesség a nap időpontjaihoz (üres = Home Assistant)', 'Földrajzi hosszúság a nap időpontjaihoz (üres = Home Assistant)', 'Időzóna a nap időpontjaihoz (pl. Europe/Berlin)', 'Fejléc elrendezése', 'Klasszikus (kompakt)', 'A mai nap kiemelése (napi előrejelzés)', 'A leírás attribútuma (pl. content)',
   ],
 };

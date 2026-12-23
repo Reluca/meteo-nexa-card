@@ -19,3 +19,11 @@ Nothing here is done automatically. The owner decides when.
 - [ ] GitHub release text: `docs/release-notes-1.1.0.md` (points to data sources and `examples/`).
 - [ ] Close milestone "MeteoNexa v1.1.0" in the backlog with the release link; announcement drafts in the project folder.
 
+
+## Release 1.2.0
+- [x] Test task passed (T-207), changelog and docs updated, version 1.2.0 (package.json, lock), new screenshots (`classic-header-*`, `extra-rows-*`).
+- [ ] Check the date in the changelog (2026-12-23) against the real release day.
+- [ ] Commit, tag `v1.2.0`, push (only on the owner's instruction); check the workflow and the release asset.
+- [ ] GitHub release text: `docs/release-notes-1.2.0.md`.
+- [ ] Close milestone "MeteoNexa v1.2.0" in the backlog with the release link; announcement draft in the project folder.
+- [ ] Reply in the issue of the fork author (draft in `Veröffentlichung/6_Update-1.2.0.md`).

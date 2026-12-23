@@ -24,6 +24,27 @@ The card is young and I am happy to take feedback in the short term: bugs, ideas
 simply "works for me with provider X". Please open an [issue](https://github.com/Reluca/meteo-nexa-card/issues).
 Please do not post personal data (addresses, tokens) in issues.
 
+## New in 1.2.0
+
+Everything is optional; existing configurations keep working unchanged. Full list: [options](docs/options.md#header-sun-and-text-options-new-in-120).
+
+| | |
+|---|---|
+| 🧭 **Classic header** | `header_layout: classic`: icon, temperature and clock, day and date in one compact line. |
+| ➕ **Extra values** | `extra_values`: additional entities or attributes in the header. |
+| 📊 **Extra rows** | `forecast.extra_rows`: one value per day under the daily forecast, from a list attribute of any entity (for example sunshine hours). |
+| 📅 **Highlight today** | `forecast.highlight_today`: soft band behind today's column and a bold weekday. |
+| ☀️ **Own sun position** | `sun_latitude`, `sun_longitude`, `sun_timezone`: sunrise and sunset calculated in the card, also without `sun.sun`. |
+| 🕒 **Last changed source** | `last_changed_source`: condition changed, any attribute changed or last reported. |
+| 📝 **Description from an attribute** | `description_attribute` (up to three lines). |
+| 0️⃣ **Leading zero** | `show_hour_leading_zero`: `09:05` or `9:05`. |
+
+Also: no row of dashes when a service delivers no wind values, and darker yellow tones for light themes.
+
+| Classic header, extra values | Extra rows and today highlighted (dark) |
+|---|---|
+| <img src="images/screenshots/classic-header-light.png" width="320"> | <img src="images/screenshots/extra-rows-dark.png" width="320"> |
+
 ## New in 1.1.0
 
 <p align="center"><img src="images/screenshots/large-view-light.png" alt="Large view" width="560"></p>

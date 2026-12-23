@@ -67,3 +67,24 @@ export const nightPlugin = {
     ctx.restore();
   },
 };
+
+/** Soft band behind today's column of a daily chart (options.index: category index, -1 = none). */
+export const todayPlugin = {
+  id: 'mnToday',
+  beforeDatasetsDraw(chart, _args, options) {
+    if (!options?.enabled || !(options.index >= 0)) return;
+    const scale = chart.scales.x;
+    const { top, bottom, left, right } = chart.chartArea;
+    const centre = scale.getPixelForValue(options.index);
+    const next = options.index + 1 < (options.count || 0) ? scale.getPixelForValue(options.index + 1) : undefined;
+    const previous = options.index > 0 ? scale.getPixelForValue(options.index - 1) : undefined;
+    const width = next !== undefined ? Math.abs(next - centre) : previous !== undefined ? Math.abs(centre - previous) : right - left;
+    const from = Math.max(left, centre - width / 2);
+    const to = Math.min(right, centre + width / 2);
+    const { ctx } = chart;
+    ctx.save();
+    ctx.fillStyle = options.color || 'rgba(127,127,127,0.12)';
+    ctx.fillRect(from, top, to - from, bottom - top);
+    ctx.restore();
+  },
+};

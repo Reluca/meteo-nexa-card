@@ -154,5 +154,25 @@ export const cardStyles = css`
   .wind-unit { font-size: 9px; margin-left: 1px; margin-inline-start: 1px; margin-inline-end: initial; }
   .wind-details.many .wind-unit { display: none; }
   .wind-gust, .wind-label { font-size: 10px; color: var(--secondary-text-color); }
+  .main .description {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25;
+  }
+  .extra-row { display: grid; align-items: center; margin: 2px 5px; font-size: 11px; font-weight: 300; text-align: center; }
+  .extra-cell { display: flex; justify-content: center; align-items: center; gap: 2px; min-height: 18px; min-width: 0; }
+  .extra-cell ha-icon { --mdc-icon-size: 14px; }
+  .extra-unit { font-size: 9px; color: var(--secondary-text-color); }
+  .extra-values { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; font-weight: 300; direction: ltr; }
+  .extra-value {
+    display: inline-flex; align-items: center; gap: 4px; padding: 0; font: inherit; color: inherit; cursor: pointer;
+    background: none; border: 0;
+  }
+  .extra-value ha-icon { --mdc-icon-size: 20px; }
+  .extra-value:focus-visible { outline: 2px solid var(--mn-accent, #00dcc8); outline-offset: 2px; }
+  /* Classic header: icon left, temperature next to it, clock at the right in the same line, day and date in one line */
+  ha-card.classic .main > div { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 10px; }
+  ha-card.classic .current-time { position: static; text-align: right; flex: none; white-space: nowrap; }
+  ha-card.classic .current-time .date-text { display: inline-block; font-size: var(--mn-day-size, 13px); }
+  ha-card.classic .current-time .date-text.day { margin-right: 6px; margin-inline-end: 6px; }
+  ha-card.classic.has-expand .current-time { margin-inline-end: 36px; }
   .updated { font-size: 13px; font-weight: 300; margin-bottom: 1px; padding-top: 4px; }
 `;

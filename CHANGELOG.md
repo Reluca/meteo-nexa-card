@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0 (2026-12-23)
+**Highlights:** closes the remaining gaps to other forks of the original card. Everything is optional; existing
+configurations keep working unchanged. Ideas were re-implemented from scratch, see `docs/audit-w4mhi.md`.
+
+- New `last_changed_source` (`changed`, `updated`, `reported`) for the "last changed" line.
+- New own position for the sun: `sun_latitude`, `sun_longitude`, `sun_timezone`. The times are calculated in the card; without `sun.sun` the Home Assistant home position is used.
+- New `forecast.extra_rows`: per-day values from a list attribute of any entity under the daily forecast.
+- New `forecast.highlight_today` and `highlight_today_color`.
+- New `description_attribute`, `show_hour_leading_zero`, `header_layout: classic` and `extra_values` (additional entities in the header).
+- A forecast without any wind values no longer shows a row of dashes.
+- Yellow tones of the comfort scale and the Beaufort colours darkened for light themes.
+- Editor: new fields in all languages.
+- Tests: new unit tests (sun, extra values) and browser tests (`tests/v12.spec.js`).
+- Docs: new section in `docs/options.md`; screenshots of the classic header and the extra rows. **Mention the new options in the release notes.**
+
 ## 1.1.0 (2026-12-19)
 **Highlights:** large view, moon phase, air quality and pollen, comparison source, forecast table with zoom, measured
 temperature against forecast. New guide with ready-to-use YAML for the data sources. Everything is optional; existing

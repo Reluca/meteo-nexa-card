@@ -63,7 +63,7 @@ export function compassIndex(bearing) {
   return degrees === undefined ? undefined : Math.floor((degrees + 11.25) / 22.5) % 16;
 }
 
-const BEAUFORT_COLORS = ['', '', '', '', '#8bc34a', '#cddc39', '#ffc107', '#ff9800', '#ff5722', '#e53935', '#c62828', '#8e0000', '#6a0000'];
+const BEAUFORT_COLORS = ['', '', '', '', '#8bc34a', '#9e9d24', '#e09b00', '#ff9800', '#ff5722', '#e53935', '#c62828', '#8e0000', '#6a0000'];
 export function beaufortColor(kmh) {
   const scale = beaufortFromKmh(kmh);
   return scale === undefined ? '' : BEAUFORT_COLORS[scale];
@@ -71,7 +71,7 @@ export function beaufortColor(kmh) {
 
 // Comfort colours (6 steps, thresholds in degrees Celsius).
 const COMFORT = [
-  [0, '#4f8df5'], [8, '#3bb8d9'], [16, '#43b581'], [23, '#e8c02a'], [29, '#f5862b'], [Infinity, '#e5483f'],
+  [0, '#4f8df5'], [8, '#3bb8d9'], [16, '#43b581'], [23, '#d19a00'], [29, '#f5862b'], [Infinity, '#e5483f'],
 ];
 export function comfortColor(temperature, unit = '°C') {
   const celsius = /f/i.test(unit) ? (Number(temperature) - 32) * 5 / 9 : Number(temperature);

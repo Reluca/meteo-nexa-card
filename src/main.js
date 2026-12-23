@@ -15,7 +15,9 @@ import ChartDataLabels from 'chartjs-plugin-datalabels';
 import {actionHandlers} from './actions.js';
 import {computeHints} from './hints.js';
 import {parseWarnings} from './warnings.js';
-import {crosshairPlugin, nowPlugin, nightPlugin} from './plugins.js';
+import {crosshairPlugin, nowPlugin, nightPlugin, todayPlugin} from './plugins.js';
+import {computeSun, coordinate} from './sun.js';
+import {extraRowValues, headerValues, todayIndex} from './extras.js';
 import {
   beaufortColor, comfortColor, compassIndex, convertPressure, convertSpeed,
   speedToKmh, windArrowIcon,
@@ -26,9 +28,10 @@ import {MOON_ICONS, MOON_PHASE_KEYS, moonPhase, nextMoonEvents, phaseFromSensor}
 import {aqiLevel, readAir} from './air.js';
 import {alignForecast} from './compare.js';
 import {measuredDeviation} from './measured.js';
-Chart.register(...registerables, ChartDataLabels, crosshairPlugin, nowPlugin, nightPlugin);
+Chart.register(...registerables, ChartDataLabels, crosshairPlugin, nowPlugin, nightPlugin, todayPlugin);
 
 const MODES = ['detailed', 'compact', 'auto'];
+const LAST_CHANGED_SOURCES = ['changed', 'updated', 'reported'];
 const BRAND_ACCENT = '#00dcc8';
 const DENSE_FORECAST = 14;
 
@@ -48,6 +51,28 @@ function validateConfig(config) {
   }
   if (config.aqi_scale && !['eu', 'us'].includes(config.aqi_scale)) {
     throw new Error('aqi_scale must be eu or us');
+  }
+  if (config.last_changed_source && !LAST_CHANGED_SOURCES.includes(config.last_changed_source)) {
+    throw new Error('last_changed_source must be changed, updated or reported');
+  }
+  if (config.header_layout && !['default', 'classic'].includes(config.header_layout)) {
+    throw new Error('header_layout must be default or classic');
+  }
+  const latitude = coordinate(config.sun_latitude, 90);
+  const longitude = coordinate(config.sun_longitude, 180);
+  const given = value => value !== undefined && value !== null && value !== '';
+  if ((given(config.sun_latitude) && latitude === undefined) || (given(config.sun_longitude) && longitude === undefined)) {
+    throw new Error('sun_latitude must be between -90 and 90 and sun_longitude between -180 and 180');
+  }
+  if ((latitude === undefined) !== (longitude === undefined)) {
+    throw new Error('sun_latitude and sun_longitude must be set together');
+  }
+  for (const key of ['extra_rows', 'extra_values']) {
+    const list = key === 'extra_rows' ? config.forecast?.extra_rows : config[key];
+    if (list !== undefined && list !== null && (!Array.isArray(list)
+      || list.some(row => !(typeof row === 'string' && key === 'extra_values') && typeof row?.entity !== 'string'))) {
+      throw new Error(`${key === 'extra_rows' ? 'forecast.extra_rows' : key} must be a list with an entity in each entry`);
+    }
   }
 }
 
@@ -213,7 +238,7 @@ set hass(hass) {
   this._hass = hass;
   if (!this.config) return;
   this.language = this.config.locale || hass.locale?.language || hass.selectedLanguage || hass.language || 'en';
-  this.sun = hass.states['sun.sun'] || null;
+  this.sun = this.resolveSun(hass);
   this.weather = hass.states[this.config.entity] || null;
   const attributes = this.weather?.attributes || {};
   this.unitSpeed = this.config.units.speed || attributes.wind_speed_unit;
@@ -237,7 +262,7 @@ set hass(hass) {
   this.dew_point = value('dew_point', 'dew_point');
   this.wind_gust_speed = value('wind_gust_speed', 'wind_gust_speed');
   this.visibility = value('visibility', 'visibility');
-  this.description = value('description', 'description', false);
+  this.description = this.readDescription(hass, value);
   this.moonSensor = this.config.moon ? hass.states[this.config.moon]?.state : undefined;
   const air = readAir(hass.states, this.config);
   if (JSON.stringify(air) !== JSON.stringify(this._air || null)) this._air = air;
@@ -288,9 +313,54 @@ get timeZone() {
 }
 
 formatTime(value, options = {}) {
-  return new Date(value).toLocaleTimeString(this.language, {
-    hour12: this.config.use_12hour_format, hour: 'numeric', minute: 'numeric', timeZone: this.timeZone, ...options,
+  const zero = this.config.show_hour_leading_zero;
+  const text = new Date(value).toLocaleTimeString(this.language, {
+    hour12: this.config.use_12hour_format, hour: zero === true ? '2-digit' : 'numeric', minute: 'numeric',
+    timeZone: this.timeZone, ...options,
   });
+  return zero === false ? text.replace(/(^|\D)0(\d(?::|\s|$))/, '$1$2') : text;
+}
+
+/** Time zone for the sun times when `sun_timezone` is set and valid. */
+get sunZone() {
+  const zone = this.config?.sun_timezone;
+  if (!zone) return undefined;
+  if (this._validSunZone?.zone !== zone) {
+    let valid = true;
+    try { new Intl.DateTimeFormat('en', { timeZone: zone }); } catch { valid = false; }
+    this._validSunZone = { zone, valid };
+  }
+  return this._validSunZone.valid ? zone : undefined;
+}
+
+/**
+ * Sun data in the shape of the sun entity. An own position (`sun_latitude`, `sun_longitude`) is calculated;
+ * otherwise the sun entity is used, and without it the position of the Home Assistant home.
+ */
+resolveSun(hass) {
+  const entity = hass.states['sun.sun'] || null;
+  let latitude = coordinate(this.config.sun_latitude, 90);
+  let longitude = coordinate(this.config.sun_longitude, 180);
+  const custom = latitude !== undefined && longitude !== undefined;
+  if (!custom) {
+    if (entity) return entity;
+    latitude = coordinate(hass.config?.latitude, 90);
+    longitude = coordinate(hass.config?.longitude, 180);
+    if (latitude === undefined || longitude === undefined) return null;
+  }
+  // Calculated at most every five minutes so the object (and the chart) stay unchanged in between.
+  const key = `${latitude},${longitude},${Math.floor(Date.now() / 300000)}`;
+  if (this._sunCache?.key !== key) this._sunCache = { key, value: computeSun(latitude, longitude) };
+  return this._sunCache.value;
+}
+
+/** Description text: the state of the description entity, or an attribute of it or of the weather entity. */
+readDescription(hass, value) {
+  const attribute = this.config.description_attribute;
+  if (!attribute) return value('description', 'description', false);
+  const source = this.config.description ? hass.states[this.config.description] : this.weather;
+  const raw = source?.attributes?.[attribute];
+  return raw == null || raw === '' || typeof raw === 'object' ? undefined : String(raw);
 }
 
 minutesOfDay(value) {
@@ -711,6 +781,7 @@ drawChart({ config, language, weather } = this) {
   const comfort = f.temperature_colors === 'comfort';
   const dashed = f.temperature_line === 'dashed' ? [6, 4] : [];
   const showWind = f.show_wind_in_chart === true;
+  const todayAt = !hourly && f.highlight_today === true ? todayIndex(data.forecast, Date.now(), this.timeZone) : -1;
   const showProbabilityLine = f.show_probability_line === true && data.forecast.some(item => item.precipitation_probability != null);
 
   let precipMax;
@@ -902,6 +973,7 @@ drawChart({ config, language, weather } = this) {
               maxRotation: 0,
               autoSkip: true,
               color: f.chart_datetime_color || textColor,
+              ...(todayAt >= 0 ? { font: tick => ({ weight: tick.index === todayAt ? 'bold' : 'normal' }) } : {}),
               padding: f.precipitation_type === 'rainfall' && f.show_probability && !hourly ? 4 : 10,
               callback: (value) => {
                   const datetime = this.forecastChart?.data.labels?.[value] ?? data.dateTime[value];
@@ -964,6 +1036,7 @@ drawChart({ config, language, weather } = this) {
           label: this.ll('now'),
           fontSize: Math.max(9, parseInt(f.labels_font_size) - 1),
         },
+        mnToday: { enabled: todayAt >= 0, index: todayAt, count, color: f.highlight_today_color || 'rgba(127, 127, 127, 0.12)' },
         mnNight: { night: hourly && f.night_shading === true ? data.night : [], color: withAlpha('#3c466e', 0.16) },
         datalabels: {
           display: showTemperatureLabel,
@@ -1132,7 +1205,7 @@ computeForecastData({ config } = this) {
       `--mn-label-size:${Number(f.labels_font_size) || 11}px`,
     ].join(';');
     return html`
-      <ha-card header=${ifDefined(config.title)} class=${[this.compact ? 'compact' : '', expandIcon ? 'has-expand' : ''].join(' ').trim()}
+      <ha-card header=${ifDefined(config.title)} class=${[this.compact ? 'compact' : '', expandIcon ? 'has-expand' : '', config.header_layout === 'classic' ? 'classic' : ''].join(' ').trim()}
         @dblclick=${this.onDoubleClick}>
         ${expandIcon ? html`
           <button type="button" class="expand-button" aria-label=${this.ll('expandLabel')} title=${this.ll('expandLabel')}
@@ -1144,6 +1217,7 @@ computeForecastData({ config } = this) {
         <div class="card" style=${style}>
           ${this.renderWarnings()}
           ${this.renderMain()}
+          ${this.renderExtraValues()}
           ${this.renderHintsRow()}
           ${this.renderAttributes()}
           ${this.renderMoon()}
@@ -1160,6 +1234,7 @@ computeForecastData({ config } = this) {
           ${this.renderCompare()}
           ${this.renderForecastConditionIcons()}
           ${this.renderWind()}
+          ${this.renderExtraRows()}
           ${this.renderTable()}
           ${this.renderLastUpdated()}
         </div>
@@ -1254,6 +1329,38 @@ renderTable() {
         </tr>`)}</tbody>
       </table>
     </div>`;
+}
+
+/** Extra per-day rows under the forecast (daily view): values from a list attribute of any entity. */
+renderExtraRows() {
+  const rows = this.config.forecast.extra_rows;
+  const items = this.visibleForecasts;
+  if (!Array.isArray(rows) || !rows.length || this.forecastType !== 'daily' || !items.length) return nothing;
+  const formatter = (value, decimals) => new Intl.NumberFormat(this.language,
+    decimals === undefined ? { maximumFractionDigits: 1 } : { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+  return html`${rows.map(row => {
+    const values = extraRowValues(row, this._hass.states, items, this.timeZone, formatter);
+    return html`
+      <div class="extra-row" style=${`grid-template-columns:repeat(${items.length}, minmax(0, 1fr))`}
+        title=${ifDefined(row.name)}>
+        ${values.map(text => html`<div class="extra-cell">${row.icon ? html`<ha-icon icon=${row.icon}
+          style=${ifDefined(row.icon_color ? `color:${row.icon_color}` : undefined)}></ha-icon>` : nothing}${text === null
+          ? html`<span class="extra-empty"></span>` : html`<span>${text}${row.unit ? html`<span class="extra-unit"> ${row.unit}</span>` : ''}</span>`}</div>`)}
+      </div>`;
+  })}`;
+}
+
+/** Additional values in the header: entities (or one attribute of them) shown as small items. */
+renderExtraValues() {
+  if (this.config.show_main === false) return nothing;
+  const formatter = (value, decimals) => new Intl.NumberFormat(this.language,
+    decimals === undefined ? { maximumFractionDigits: 2 } : { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+  const values = headerValues(this.config.extra_values, this._hass.states, formatter);
+  if (!values.length) return nothing;
+  return html`<div class="extra-values">${values.map(value => html`
+    <button type="button" class="extra-value" title=${value.name} @click=${() => this._fire('hass-more-info', { entityId: value.entity })}>
+      ${value.icon ? html`<ha-icon icon=${value.icon}></ha-icon>` : nothing}<span>${value.text}</span>
+    </button>`)}</div>`;
 }
 
 renderMeasured() {
@@ -1556,9 +1663,9 @@ renderSun({ sun } = this) {
 
   return html`
     <ha-icon icon="mdi:weather-sunset-up"></ha-icon>
-      ${this.formatTime(sun.attributes.next_rising)}<br>
+      ${this.formatTime(sun.attributes.next_rising, this.sunZone ? { timeZone: this.sunZone } : {})}<br>
     <ha-icon icon="mdi:weather-sunset-down"></ha-icon>
-      ${this.formatTime(sun.attributes.next_setting)}
+      ${this.formatTime(sun.attributes.next_setting, this.sunZone ? { timeZone: this.sunZone } : {})}
   `;
 }
 
@@ -1602,6 +1709,8 @@ renderWind() {
   }
   const forecast = this.visibleForecasts;
   const unit = this.speedLabel();
+  // Some services deliver no wind at all: no row of dashes then.
+  if (!forecast.some(item => Number.isFinite(this.speed(item.wind_speed)))) return html``;
 
   return html`
     <div class="wind-details ${forecast.length > 8 ? 'many' : ''}">
@@ -1628,8 +1737,9 @@ renderWind() {
 }
 
 renderLastUpdated() {
-  if (!this.config.show_last_changed || !Number.isFinite(Date.parse(this.weather.last_changed))) return html``;
-  const lastUpdatedString = this.weather.last_changed;
+  const source = { updated: 'last_updated', reported: 'last_reported' }[this.config.last_changed_source] || 'last_changed';
+  const lastUpdatedString = this.weather[source] ?? (source === 'last_changed' ? undefined : this.weather.last_updated);
+  if (!this.config.show_last_changed || !Number.isFinite(Date.parse(lastUpdatedString))) return html``;
   const lastUpdatedTimestamp = new Date(lastUpdatedString).getTime();
   const currentTimestamp = Date.now();
   const timeDifference = currentTimestamp - lastUpdatedTimestamp;

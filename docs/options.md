@@ -101,3 +101,68 @@ the descriptions.
 - The visual editor follows the Home Assistant language (not the `locale` option of the card).
 - The browser console shows `MeteoNexa Card <version>` when the card file is loaded (check the version in use).
 - If the Home Assistant profile uses the server time zone, the card uses it for weekday names and hours.
+
+## Header, sun and text options (new in 1.2.0)
+
+| Name | Type | Default | Editor | Description |
+|---|---|---|---|---|
+| `header_layout` | `default` / `classic` | `default` | yes | `classic`: compact header with the icon on the left, temperature next to it and the clock, day and date at the right in the same line (no free space between them). |
+| `extra_values` | list | none | no (YAML) | Additional values in the header, shown as small items below the main block. Each entry is an entity id or an object with `entity`, optional `attribute`, `name`, `icon`, `unit`, `decimals`. Without `attribute` the state is shown with the unit of the entity. Missing values show "—". Tap opens more info. |
+| `last_changed_source` | `changed` / `updated` / `reported` | `changed` | yes | Which timestamp the "last changed" line (`show_last_changed`) uses: the weather condition changed (`last_changed`), any attribute changed (`last_updated`) or Home Assistant last received a value (`last_reported`; falls back to `last_updated` where Home Assistant does not provide it). |
+| `sun_latitude`, `sun_longitude` | number | Home Assistant | yes | Own position for sunrise, sunset, sun elevation, day/night icons, night shading and the sun hints. Set both together (latitude -90 to 90, longitude -180 to 180). Without them the `sun.sun` entity is used. If `sun.sun` does not exist, the position of your Home Assistant home is used and the times are calculated in the card (accuracy about one minute). |
+| `sun_timezone` | string | time zone of the card | yes | Time zone for the displayed sunrise and sunset, for example `Europe/Berlin`. Invalid names are ignored. |
+| `show_hour_leading_zero` | boolean | language default | yes | `true`: `09:05`, `false`: `9:05`. Applies to the clock, the sun times, the chart labels and hints. |
+| `description_attribute` | string | none | yes | Read the description (`show_description`) from this attribute, for example `content`, of the `description` entity or of the weather entity. The text wraps and stops after three lines. |
+
+`forecast.show_toggle` (default off) is the equivalent of the `show_forecast_toggle` option of other forks of the card.
+
+## Daily forecast extras (new in 1.2.0)
+
+| Name | Type | Default | Editor | Description |
+|---|---|---|---|---|
+| `forecast.highlight_today` | boolean | `false` | yes | Soft band behind today's column and a bold weekday label (daily forecast only). |
+| `forecast.highlight_today_color` | colour | `rgba(127, 127, 127, 0.12)` | no | Colour of that band. |
+| `forecast.extra_rows` | list | none | no (YAML) | Additional rows with one value per day under the forecast (daily only, hidden in the hourly view). Each entry reads a list attribute of any entity. |
+
+Entries of `forecast.extra_rows`:
+
+| Key | Default | Description |
+|---|---|---|
+| `entity` | required | Entity with the list attribute. |
+| `attribute` | – | Name of the list attribute. |
+| `date_key` | `date` | Key of the date inside each list item (`YYYY-MM-DD` or a timestamp). |
+| `value_key` | `value` | Key of the value inside each list item. |
+| `unit` | – | Unit shown after the value. |
+| `decimals` | automatic | Number of decimals, a whole number from 0 to 6. Anything else is ignored. |
+| `icon`, `icon_color` | – | Icon in front of each value and its colour. |
+| `name` | – | Tooltip of the row. |
+
+Values are matched to the forecast days by calendar date. A day without a value stays empty, so the row stays aligned with the columns above.
+
+```yaml
+type: custom:meteo-nexa-card
+entity: weather.home
+header_layout: classic
+extra_values:
+  - sensor.outdoor_temperature
+  - entity: sensor.solar_forecast
+    attribute: power
+    name: Solar
+    icon: mdi:solar-power
+    unit: W
+forecast:
+  type: daily
+  highlight_today: true
+  extra_rows:
+    - entity: sensor.sunshine_forecast
+      attribute: days            # [{date: "2026-12-22", hours: 6}, ...]
+      value_key: hours
+      unit: h
+      icon: mdi:weather-sunny
+```
+
+## Behaviour notes (1.2.0)
+
+- A forecast that contains no wind values at all (some services, for example Environment Canada) shows no wind row instead of a row of dashes. Missing precipitation values show no bars.
+- The chart is redrawn when the forecast changes, so the temperature axis always fits the new values.
+- The yellow tones of the comfort scale and of the Beaufort colours were darkened so they stay readable on light themes.

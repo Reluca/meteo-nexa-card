@@ -34,6 +34,7 @@ export default {
     'Крупный вид', 'Малая карточка', 'Показывать значок увеличения', 'Открывать двойным щелчком или двойным касанием', 'Наследовать незаданные параметры от малой карточки', 'У крупного вида свои настройки. Пустые поля следуют малой карточке, пока наследование не отключено.', 'Открыть крупный вид',
     'Показывать фазу луны', 'Показывать ближайшее полнолуние и новолуние', 'Датчик фазы луны (необязательно, интеграция Moon)', 'Качество воздуха', 'Сущность качества воздуха или датчик AQI', 'Датчик мелких частиц PM2,5', 'Датчик мелких частиц PM10', 'Датчик озона', 'Датчик диоксида азота', 'Датчик диоксида серы', 'Датчики пыльцы (через запятую)', 'Шкала AQI', 'Европейская (EAQI)', 'США (AQI)', 'Показывать подробности о качестве воздуха', 'Сущность погоды для сравнения (второй источник)',
     'Датчик измеренной температуры (сравнение с прогнозом)', 'Показывать таблицу прогноза', 'Показывать кнопки масштаба',
+    'Показывать ведущий ноль в часах', 'Источник для «последнее изменение»', 'Изменилось состояние', 'Изменился любой атрибут', 'Последнее сообщение', 'Широта для времени солнца (пусто = Home Assistant)', 'Долгота для времени солнца (пусто = Home Assistant)', 'Часовой пояс для времени солнца (напр. Europe/Berlin)', 'Вид заголовка', 'Классический (компактный)', 'Выделить сегодня (прогноз по дням)', 'Атрибут описания (напр. content)',
   ],
   sv: [
     'Visa huvuddel', 'Visa temperatur', 'Visa aktuellt väder', 'Visa attribut', 'Visa luftfuktighet',
@@ -69,6 +70,7 @@ export default {
     'Stor vy', 'Litet kort', 'Visa expandera-ikon', 'Öppna med dubbelklick eller dubbeltryck', 'Ärv ej angivna alternativ från det lilla kortet', 'Den stora vyn har egna inställningar. Tomma fält följer det lilla kortet så länge arv inte är avstängt.', 'Öppna stor vy',
     'Visa månfas', 'Visa nästa fullmåne och nymåne', 'Sensor för månfas (valfri, Moon-integration)', 'Luftkvalitet', 'Luftkvalitetsentitet eller AQI-sensor', 'Sensor för partiklar PM2,5', 'Sensor för partiklar PM10', 'Ozonsensor', 'Kvävedioxidsensor', 'Svaveldioxidsensor', 'Pollensensorer (kommaseparerade)', 'AQI-skala', 'Europeisk (EAQI)', 'USA (AQI)', 'Visa detaljer om luftkvalitet', 'Jämförande väderentitet (andra källan)',
     'Sensor för uppmätt temperatur (jämförelse med prognosen)', 'Visa prognostabell', 'Visa zoomknappar',
+    'Visa inledande nolla i timmar', 'Källa för ”senast ändrad”', 'Tillstånd ändrat', 'Valfritt attribut ändrat', 'Senast rapporterat', 'Latitud för soltider (tom = Home Assistant)', 'Longitud för soltider (tom = Home Assistant)', 'Tidszon för soltider (t.ex. Europe/Berlin)', 'Layout för huvudet', 'Klassisk (kompakt)', 'Markera idag (dygnsprognos)', 'Attribut för beskrivningen (t.ex. content)',
   ],
   fr: [
     'Afficher la section principale', 'Afficher la température', 'Afficher la condition actuelle', 'Afficher les attributs', 'Afficher l\'humidité',
@@ -104,6 +106,7 @@ export default {
     'Grande vue', 'Petite carte', 'Afficher l’icône d’agrandissement', 'Ouvrir par double clic ou double appui', 'Hériter de la petite carte les options non définies', 'La grande vue a ses propres réglages. Les champs vides suivent la petite carte tant que l’héritage n’est pas désactivé.', 'Ouvrir la grande vue',
     'Afficher la phase de la lune', 'Afficher la prochaine pleine lune et nouvelle lune', 'Capteur de phase de la lune (facultatif, intégration Moon)', 'Qualité de l’air', 'Entité de qualité de l’air ou capteur AQI', 'Capteur de particules fines PM2,5', 'Capteur de particules fines PM10', 'Capteur d’ozone', 'Capteur de dioxyde d’azote', 'Capteur de dioxyde de soufre', 'Capteurs de pollen (séparés par des virgules)', 'Échelle AQI', 'Européenne (EAQI)', 'États-Unis (AQI)', 'Afficher les détails de la qualité de l’air', 'Entité météo de comparaison (seconde source)',
     'Capteur de température mesurée (comparaison avec la prévision)', 'Afficher le tableau des prévisions', 'Afficher les boutons de zoom',
+    'Afficher le zéro initial pour les heures', 'Source de « dernière modification »', 'État modifié', 'Attribut quelconque modifié', 'Dernier rapport', 'Latitude pour les heures du soleil (vide = Home Assistant)', 'Longitude pour les heures du soleil (vide = Home Assistant)', 'Fuseau horaire pour les heures du soleil (p. ex. Europe/Berlin)', 'Disposition de l’en-tête', 'Classique (compact)', 'Mettre aujourd’hui en évidence (prévisions quotidiennes)', 'Attribut de la description (p. ex. content)',
   ],
   pl: [
     'Pokaż sekcję główną', 'Pokaż temperaturę', 'Pokaż aktualne warunki', 'Pokaż atrybuty', 'Pokaż wilgotność',
@@ -139,6 +142,7 @@ export default {
     'Duży widok', 'Mała karta', 'Pokaż ikonę powiększenia', 'Otwórz podwójnym kliknięciem lub dotknięciem', 'Przejmij nieustawione opcje z małej karty', 'Duży widok ma własne ustawienia. Puste pola podążają za małą kartą, dopóki dziedziczenie nie zostanie wyłączone.', 'Otwórz duży widok',
     'Pokaż fazę księżyca', 'Pokaż następną pełnię i nów', 'Czujnik fazy księżyca (opcjonalny, integracja Moon)', 'Jakość powietrza', 'Encja jakości powietrza lub czujnik AQI', 'Czujnik pyłu PM2,5', 'Czujnik pyłu PM10', 'Czujnik ozonu', 'Czujnik dwutlenku azotu', 'Czujnik dwutlenku siarki', 'Czujniki pyłków (oddzielone przecinkami)', 'Skala AQI', 'Europejska (EAQI)', 'USA (AQI)', 'Pokaż szczegóły jakości powietrza', 'Encja pogody do porównania (drugie źródło)',
     'Czujnik zmierzonej temperatury (porównanie z prognozą)', 'Pokaż tabelę prognozy', 'Pokaż przyciski powiększenia',
+    'Pokaż zero wiodące w godzinach', 'Źródło dla „ostatnia zmiana”', 'Zmieniony stan', 'Zmieniony dowolny atrybut', 'Ostatnio zgłoszone', 'Szerokość geograficzna dla czasów słońca (puste = Home Assistant)', 'Długość geograficzna dla czasów słońca (puste = Home Assistant)', 'Strefa czasowa dla czasów słońca (np. Europe/Berlin)', 'Układ nagłówka', 'Klasyczny (kompaktowy)', 'Wyróżnij dzisiaj (prognoza dzienna)', 'Atrybut opisu (np. content)',
   ],
   nb: [
     'Vis hoveddel', 'Vis temperatur', 'Vis gjeldende vær', 'Vis attributter', 'Vis luftfuktighet',
@@ -174,6 +178,7 @@ export default {
     'Stor visning', 'Lite kort', 'Vis utvid-ikon', 'Åpne med dobbeltklikk eller dobbelttrykk', 'Arv uangitte valg fra det lille kortet', 'Den store visningen har egne innstillinger. Tomme felt følger det lille kortet så lenge arv ikke er slått av.', 'Åpne stor visning',
     'Vis månefase', 'Vis neste fullmåne og nymåne', 'Sensor for månefase (valgfri, Moon-integrasjon)', 'Luftkvalitet', 'Luftkvalitetsentitet eller AQI-sensor', 'Sensor for svevestøv PM2,5', 'Sensor for svevestøv PM10', 'Ozonsensor', 'Nitrogendioksidsensor', 'Svoveldioksidsensor', 'Pollensensorer (atskilt med komma)', 'AQI-skala', 'Europeisk (EAQI)', 'USA (AQI)', 'Vis detaljer om luftkvalitet', 'Sammenlignende værentitet (andre kilde)',
     'Sensor for målt temperatur (sammenligning med prognosen)', 'Vis prognosetabell', 'Vis zoomknapper',
+    'Vis innledende null i timer', 'Kilde for «sist endret»', 'Tilstand endret', 'Hvilken som helst attributt endret', 'Sist rapportert', 'Breddegrad for soltider (tom = Home Assistant)', 'Lengdegrad for soltider (tom = Home Assistant)', 'Tidssone for soltider (f.eks. Europe/Berlin)', 'Oppsett av toppfeltet', 'Klassisk (kompakt)', 'Utheve i dag (dagsvarsel)', 'Attributt for beskrivelsen (f.eks. content)',
   ],
   da: [
     'Vis hovedafsnit', 'Vis temperatur', 'Vis aktuelt vejr', 'Vis attributter', 'Vis luftfugtighed',
@@ -209,6 +214,7 @@ export default {
     'Stor visning', 'Lille kort', 'Vis udvid-ikon', 'Åbn med dobbeltklik eller dobbelttryk', 'Arv ikke angivne indstillinger fra det lille kort', 'Den store visning har egne indstillinger. Tomme felter følger det lille kort, så længe arv ikke er slået fra.', 'Åbn stor visning',
     'Vis månefase', 'Vis næste fuldmåne og nymåne', 'Sensor til månefase (valgfri, Moon-integration)', 'Luftkvalitet', 'Luftkvalitetsentitet eller AQI-sensor', 'Sensor til partikler PM2,5', 'Sensor til partikler PM10', 'Ozonsensor', 'Nitrogendioxidsensor', 'Svovldioxidsensor', 'Pollensensorer (adskilt med komma)', 'AQI-skala', 'Europæisk (EAQI)', 'USA (AQI)', 'Vis detaljer om luftkvalitet', 'Sammenlignende vejrentitet (anden kilde)',
     'Sensor til målt temperatur (sammenligning med prognosen)', 'Vis prognosetabel', 'Vis zoomknapper',
+    'Vis foranstillet nul i timer', 'Kilde til „sidst ændret“', 'Tilstand ændret', 'Vilkårlig attribut ændret', 'Sidst rapporteret', 'Breddegrad til soltider (tom = Home Assistant)', 'Længdegrad til soltider (tom = Home Assistant)', 'Tidszone til soltider (f.eks. Europe/Berlin)', 'Layout af overskriften', 'Klassisk (kompakt)', 'Fremhæv i dag (dagsprognose)', 'Attribut til beskrivelsen (f.eks. content)',
   ],
   it: [
     'Mostra sezione principale', 'Mostra temperatura', 'Mostra condizione attuale', 'Mostra attributi', 'Mostra umidità',
@@ -244,5 +250,6 @@ export default {
     'Vista ingrandita', 'Scheda piccola', 'Mostra icona di ingrandimento', 'Apri con doppio clic o doppio tocco', 'Eredita dalla scheda piccola le opzioni non impostate', 'La vista ingrandita ha impostazioni proprie. I campi vuoti seguono la scheda piccola finché l’ereditarietà non è disattivata.', 'Apri vista ingrandita',
     'Mostra fase lunare', 'Mostra prossima luna piena e nuova', 'Sensore fase lunare (facoltativo, integrazione Moon)', 'Qualità dell’aria', 'Entità qualità dell’aria o sensore AQI', 'Sensore polveri PM2,5', 'Sensore polveri PM10', 'Sensore ozono', 'Sensore biossido di azoto', 'Sensore biossido di zolfo', 'Sensori polline (separati da virgole)', 'Scala AQI', 'Europea (EAQI)', 'USA (AQI)', 'Mostra dettagli qualità dell’aria', 'Entità meteo di confronto (seconda fonte)',
     'Sensore della temperatura misurata (confronto con la previsione)', 'Mostra tabella delle previsioni', 'Mostra pulsanti di zoom',
+    'Mostra lo zero iniziale nelle ore', 'Origine di «ultima modifica»', 'Stato modificato', 'Qualsiasi attributo modificato', 'Ultima segnalazione', 'Latitudine per gli orari del sole (vuoto = Home Assistant)', 'Longitudine per gli orari del sole (vuoto = Home Assistant)', 'Fuso orario per gli orari del sole (es. Europe/Berlin)', 'Layout dell’intestazione', 'Classico (compatto)', 'Evidenzia oggi (previsione giornaliera)', 'Attributo della descrizione (es. content)',
   ],
 };
